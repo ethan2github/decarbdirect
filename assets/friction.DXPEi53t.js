@@ -1,0 +1,1 @@
+function e(e,t){return e<2300?64/e:.25/Math.log10(t/3.7+5.74/e**.9)**2}export{e as t};
