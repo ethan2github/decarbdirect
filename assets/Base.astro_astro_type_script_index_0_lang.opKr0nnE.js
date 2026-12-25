@@ -1,1 +1,0 @@
-import{t}from"./i18n.C1xp41-4.js";t();var e=document.querySelector(`nav`),n=e?.querySelector(`a.on`);e&&n&&(e.scrollLeft+=n.getBoundingClientRect().left-e.getBoundingClientRect().left-e.clientWidth/3);
