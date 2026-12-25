@@ -1,1 +1,0 @@
-import{t}from"./i18n.y_wCVmC3.js";t();var e=document.querySelector(`nav`),n=e?.querySelector(`a.on`);e&&n&&(e.scrollLeft+=n.getBoundingClientRect().left-e.getBoundingClientRect().left-e.clientWidth/3);
