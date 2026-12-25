@@ -1,0 +1,1 @@
+import{t}from"./i18n.DNBpd-Rf.js";t();var e=document.querySelector(`nav`),n=e?.querySelector(`a.on`);e&&n&&(e.scrollLeft+=n.getBoundingClientRect().left-e.getBoundingClientRect().left-e.clientWidth/3);
