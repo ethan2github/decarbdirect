@@ -1,0 +1,1 @@
+import{t as e}from"./i18n.DXmo9sMZ.js";e();
