@@ -1,0 +1,1 @@
+import{t as e}from"./i18n.Ch4_X8YI.js";e();
