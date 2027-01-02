@@ -1,0 +1,691 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sequence of operation, control narratives and I/O lists | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 15 of 24</span><span data-l="zh-TW">第 15 篇，共 24 篇</span><span data-l="vi">Bài 15 / 24</span></p><h1><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></h1><p class="lead"><span data-l="en">A control narrative, an I/O list and a P&amp;ID describe one skid three times. Let AI draft the narrative, then check it against the list with code. Includes the answers to note 14.</span><span data-l="zh-TW">控制說明、I/O 清單與 P&amp;ID 把同一個底座描述了三次。讓 AI 起草控制說明，再用程式碼對照清單檢查。內含第 14 篇的解答。</span><span data-l="vi">Thuyết minh điều khiển, danh sách I/O và P&amp;ID mô tả cùng một skid ba lần. Hãy để AI soạn thuyết minh, rồi dùng mã để đối chiếu với danh sách. Có đáp án của bài 14.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><a href="ai-05-python-units.html"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></a></li><li><a href="ai-06-mass-balance.html"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></a></li><li><a href="ai-07-hydraulics.html"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></a></li><li><a href="ai-08-membrane-projections.html"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></a></li><li><a href="ai-09-watertap-idaes.html"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></a></li><li><a href="ai-10-qsdsan-biology.html"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></a></li><li><a href="ai-11-networks-stormwater.html"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></a></li><li><a href="ai-12-process-simulators.html"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></a></li><li><a href="ai-13-pid-review.html"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></a></li><li><a href="ai-14-lists-boq-quotes.html"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></a></li><li><strong><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></strong></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>A control narrative, an I/O list and a P&amp;ID describe one skid three times. They have to agree.</li>
+<li>AI drafts a narrative that is good enough to start from. It does not know your tags unless you give them.</li>
+<li>Write the narrative as a table of rules, then check the table against the I/O list with code.</li>
+<li>The example finds a missing tag, a step that waits on the wrong signal, and a pump with no feedback.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>控制說明、I/O 清單與 P&amp;ID 把同一個底座描述了三次。三者必須一致。</li>
+<li>AI 起草的控制說明夠當起點。除非你給它，它不知道你的標籤。</li>
+<li>把控制說明寫成規則表，再用程式碼對照 I/O 清單檢查。</li>
+<li>範例找出一個缺少的標籤、一個等錯訊號的步驟，以及一台沒有回授的泵浦。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>Thuyết minh điều khiển, danh sách I/O và P&amp;ID mô tả cùng một skid ba lần. Ba tài liệu phải khớp nhau.</li>
+<li>AI soạn thuyết minh đủ tốt để làm điểm xuất phát. Nó không biết tag của bạn nếu bạn không đưa.</li>
+<li>Viết thuyết minh thành bảng quy tắc, rồi dùng mã đối chiếu bảng với danh sách I/O.</li>
+<li>Ví dụ tìm ra một tag bị thiếu, một bước chờ nhầm tín hiệu và một bơm không có phản hồi.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-14-lists-boq-quotes.html"><span data-l="en">note 14</span><span data-l="zh-TW">第 14 篇</span><span data-l="vi">bài 14</span></a></h2><div data-l="en">
+<p>All answers were recomputed in Python.</p>
+<ol>
+<li><b>Convert.</b> Quote D:
+<ul>
+<li>150 gpm × 0.2271 = <b>34.1 m³/h</b>.</li>
+<li>90 ft × 0.3048 = <b>27.4 m</b>.</li>
+<li>10 hp × 0.7457 = <b>7.46 kW</b>.</li>
+<li>84 days / 7 = <b>12.0 weeks</b>.</li>
+</ul>
+It meets the flow (20 m³/h) and the lead time (12 weeks at most, exactly on the limit). It fails the head: 27.4 m against 35 m. Wetted material, VFD, freight and warranty are not stated, so each one is a question to the vendor.</li>
+<li><b>Adjust the price.</b> E: 38,900 + 4,200 + 1,800 + 2,500 = <b>47,400</b>. B: 36,500 + 4,200 + 1,800 = <b>42,500</b>. A stays at 41,000.
+<ul>
+<li>Ranking: A (41,000), B (42,500), E (47,400).</li>
+<li>E had the second-lowest front-page price and ends last.</li>
+</ul></li>
+<li><b>Check the arithmetic.</b> Correct line totals: 2 × 9,800 = 19,600; 12 × 310 = <b>3,720</b>; 6 × 1,150 = 6,900; skid 8,400.
+<ul>
+<li>The valve line says 3,270. The digits were swapped, and the right value is 3,720.</li>
+<li>The corrected total is 19,600 + 3,720 + 6,900 + 8,400 = <b>38,620</b>.</li>
+<li>The stated total of 38,500 matches neither the corrected sum nor the sum of the printed lines (38,170). Ask the vendor which one is binding.</li>
+</ul></li>
+<li><b>Find the bug.</b> 378.5 is litres per minute, because 100 gpm × 3.785 L/gal = 378.5 L/min. The assistant forgot to convert litres to cubic metres and minutes to hours. The right value is <b>22.7 m³/h</b>.
+<ul>
+<li>A quick check: 1 m³/h is about 4.4 gpm, so 100 gpm is about 23 m³/h.</li>
+<li>Any pump of this size with a flow of hundreds of m³/h should look wrong at once.</li>
+</ul></li>
+<li><b>Lead time.</b> X: 12 weeks. Y: 10 + 3 = <b>13 weeks</b>. X is faster by <b>1 week</b>.
+<ul>
+<li>Ask both in writing which date starts the clock, and what happens to the date if drawing approval takes longer.</li>
+<li>Ask whether the lead time covers shipping.</li>
+</ul></li>
+<li><b>Open-ended.</b> No single answer. Five examples, with where to look:
+<ul>
+<li>Price validity: the terms page or the cover letter.</li>
+<li>Exclusions such as commissioning, training and spare parts: the scope section or the footnotes.</li>
+<li>Freight and insurance basis (ex-works or delivered): the commercial terms.</li>
+<li>Price escalation for long lead times: the payment terms.</li>
+<li>Limits on warranty, such as operating hours or water quality: the warranty clause.</li>
+</ul></li>
+</ol>
+</div><div data-l="zh-TW">
+<p>所有答案都在 Python 中重算過。</p>
+<ol>
+<li><b>換算。</b>報價 D：
+<ul>
+<li>150 gpm × 0.2271 = <b>34.1 m³/h</b>。</li>
+<li>90 ft × 0.3048 = <b>27.4 m</b>。</li>
+<li>10 hp × 0.7457 = <b>7.46 kW</b>。</li>
+<li>84 天 / 7 = <b>12.0 週</b>。</li>
+</ul>
+它符合流量（20 m³/h）與交期（最多 12 週，剛好在上限）。揚程不符：27.4 m 對 35 m。接液材質、VFD、運費與保固都沒有寫，所以每一項都要向廠商提問。</li>
+<li><b>調整價格。</b>E：38,900 + 4,200 + 1,800 + 2,500 = <b>47,400</b>。B：36,500 + 4,200 + 1,800 = <b>42,500</b>。A 維持 41,000。
+<ul>
+<li>排名：A（41,000）、B（42,500）、E（47,400）。</li>
+<li>E 的首頁價格是第二低，最後排到最後。</li>
+</ul></li>
+<li><b>檢查算術。</b>正確的行小計：2 × 9,800 = 19,600；12 × 310 = <b>3,720</b>；6 × 1,150 = 6,900；底座 8,400。
+<ul>
+<li>閥那一行寫 3,270。數字顛倒了，正確值是 3,720。</li>
+<li>修正後的總價是 19,600 + 3,720 + 6,900 + 8,400 = <b>38,620</b>。</li>
+<li>標示的總價 38,500 既不等於修正後的總和，也不等於印出各行的總和（38,170）。要問廠商以哪一個為準。</li>
+</ul></li>
+<li><b>找出錯誤。</b>378.5 是每分鐘公升數，因為 100 gpm × 3.785 L/gal = 378.5 L/min。助手忘了把公升換成立方公尺、把分鐘換成小時。正確的值是 <b>22.7 m³/h</b>。
+<ul>
+<li>快速檢查：1 m³/h 約等於 4.4 gpm，所以 100 gpm 約 23 m³/h。</li>
+<li>這種大小的泵浦如果流量是幾百 m³/h，應該一眼就覺得不對。</li>
+</ul></li>
+<li><b>交期。</b>X：12 週。Y：10 + 3 = <b>13 週</b>。X 快 <b>1 週</b>。
+<ul>
+<li>用書面問兩家，從哪一天開始計時，以及圖面核准拖得更久時交期怎麼算。</li>
+<li>問交期是否包含運送。</li>
+</ul></li>
+<li><b>開放題。</b>沒有唯一答案。五個例子，以及該看哪裡：
+<ul>
+<li>報價有效期限：條款頁或封面信。</li>
+<li>試車、教育訓練與備品等排除項目：範圍章節或註腳。</li>
+<li>運費與保險的基準（工廠交貨或送達）：商務條款。</li>
+<li>交期很長時的價格調整：付款條件。</li>
+<li>保固的限制，例如運轉時數或水質：保固條款。</li>
+</ul></li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi đáp án đều được tính lại bằng Python.</p>
+<ol>
+<li><b>Quy đổi.</b> Báo giá D:
+<ul>
+<li>150 gpm × 0.2271 = <b>34.1 m³/h</b>.</li>
+<li>90 ft × 0.3048 = <b>27.4 m</b>.</li>
+<li>10 hp × 0.7457 = <b>7.46 kW</b>.</li>
+<li>84 ngày / 7 = <b>12.0 tuần</b>.</li>
+</ul>
+Báo giá này đạt lưu lượng (20 m³/h) và thời gian giao hàng (tối đa 12 tuần, đúng bằng giới hạn). Cột áp không đạt: 27.4 m so với 35 m. Vật liệu tiếp xúc nước, VFD, cước vận chuyển và bảo hành đều không được nêu, nên mỗi mục là một câu hỏi gửi nhà cung cấp.</li>
+<li><b>Điều chỉnh giá.</b> E: 38,900 + 4,200 + 1,800 + 2,500 = <b>47,400</b>. B: 36,500 + 4,200 + 1,800 = <b>42,500</b>. A giữ 41,000.
+<ul>
+<li>Xếp hạng: A (41,000), B (42,500), E (47,400).</li>
+<li>E có giá trang đầu thấp thứ hai và cuối cùng xếp chót.</li>
+</ul></li>
+<li><b>Kiểm tra phép tính.</b> Tổng dòng đúng: 2 × 9,800 = 19,600; 12 × 310 = <b>3,720</b>; 6 × 1,150 = 6,900; skid 8,400.
+<ul>
+<li>Dòng van ghi 3,270. Các chữ số bị đảo, giá trị đúng là 3,720.</li>
+<li>Tổng đã sửa là 19,600 + 3,720 + 6,900 + 8,400 = <b>38,620</b>.</li>
+<li>Tổng ghi 38,500 không khớp với tổng đã sửa, cũng không khớp với tổng các dòng đã in (38,170). Hãy hỏi nhà cung cấp số nào có hiệu lực.</li>
+</ul></li>
+<li><b>Tìm lỗi.</b> 378.5 là lít trên phút, vì 100 gpm × 3.785 L/gal = 378.5 L/min. Trợ lý quên đổi lít sang mét khối và phút sang giờ. Giá trị đúng là <b>22.7 m³/h</b>.
+<ul>
+<li>Kiểm tra nhanh: 1 m³/h xấp xỉ 4.4 gpm, nên 100 gpm xấp xỉ 23 m³/h.</li>
+<li>Một bơm cỡ này mà có lưu lượng hàng trăm m³/h thì phải thấy sai ngay.</li>
+</ul></li>
+<li><b>Thời gian giao hàng.</b> X: 12 tuần. Y: 10 + 3 = <b>13 tuần</b>. X nhanh hơn <b>1 tuần</b>.
+<ul>
+<li>Hỏi cả hai bằng văn bản ngày nào bắt đầu tính giờ, và ngày đó thay đổi thế nào nếu việc duyệt bản vẽ kéo dài hơn.</li>
+<li>Hỏi xem thời gian giao hàng có gồm vận chuyển không.</li>
+</ul></li>
+<li><b>Câu mở.</b> Không có đáp án duy nhất. Năm ví dụ, kèm nơi cần tìm:
+<ul>
+<li>Thời hạn hiệu lực của giá: trang điều khoản hoặc thư gửi kèm.</li>
+<li>Các hạng mục loại trừ như chạy thử, đào tạo và phụ tùng: phần phạm vi hoặc chú thích cuối trang.</li>
+<li>Cơ sở cước vận chuyển và bảo hiểm (giao tại xưởng hay giao đến nơi): điều khoản thương mại.</li>
+<li>Điều chỉnh giá khi thời gian giao hàng dài: điều khoản thanh toán.</li>
+<li>Giới hạn bảo hành, như số giờ vận hành hoặc chất lượng nước: điều khoản bảo hành.</li>
+</ul></li>
+</ol>
+</div></section><div data-l="en"><h2>What this note covers</h2>
+<p>Note 14 compared tables of quotes. This note checks a sequence of operation (SOO, also called a control narrative) against the I/O list.</p>
+<p>The skid is made up: a small RO skid with 21 points. No client data is in it.</p>
+
+<h2>Three documents, one skid</h2>
+<ul>
+<li>The P&amp;ID shows which instruments and valves exist.</li>
+<li>The I/O list gives each signal a tag, a type and a channel.</li>
+<li>The SOO says what the controller does with those signals.</li>
+</ul>
+<p>A mistake in one shows up as a mismatch in another. On paper a mismatch costs minutes to find. During commissioning it costs a day.</p>
+<p>Note 13 checked tags on the drawing. Note 14 put tables into code. This note joins the two, so read <a href="ai-13-pid-review.html">note 13</a> and <a href="ai-14-lists-boq-quotes.html">note 14</a> first if you have not.</p>
+
+<h2>What a narrative should cover</h2>
+<p>This list is my own, from general practice. It is not from a standard.</p>
+<ol>
+<li>Modes: off, manual, auto, and who can change them.</li>
+<li>Permissives: what must be true before a start.</li>
+<li>Start sequence: each command, the feedback that proves it, and a timeout.</li>
+<li>Normal run: control loops, setpoints, alarms.</li>
+<li>Stop sequence: normal and after a trip.</li>
+<li>Trips and interlocks: the trigger, the action, and the reset.</li>
+<li>Loss of a signal: what the controller does when a transmitter reads out of range.</li>
+<li>Restart after a power loss.</li>
+</ol>
+<p>ISA-88 defines modes and states in a fuller model. I only saw its table of contents, so I do not quote it here.</p>
+
+<h2>Where AI helps and where it slips</h2>
+<p>It helps with these:</p>
+<ul>
+<li>A first draft with the steps in a sensible order.</li>
+<li>Rewriting prose as a table of trigger, condition and action.</li>
+<li>Listing cases you forgot, such as power restore or a valve that does not move.</li>
+</ul>
+<p>It slips on these:</p>
+<ul>
+<li>It invents tags and setpoints when you give it none.</li>
+<li>It waits on the wrong signal. The example below has one.</li>
+<li>It starts a pump and never checks that the pump started.</li>
+</ul>
+
+<h2>What published work says</h2>
+<p>I found three papers on AI and control logic. All three test PLC code or logic graphs, not water plant narratives.</p>
+<ul>
+<li>ABB researchers tried 100 prompts in 10 categories on GPT-4. They report correct Structured Text in many cases.</li>
+<li>The LLM4PLC authors report that GPT-4 and LLaMa2 failed to produce valid PLC programs without checkers. With a checker loop, success rose from 47% to 72% on one test bed.</li>
+<li>A later ABB paper reports 98.6% correct connections in control strategies, on an open dataset.</li>
+</ul>
+<p>I read search summaries of these papers. The arXiv site was not reachable from this session. The LLM4PLC gain came from a checker in the loop, and that is what the example does.</p>
+
+<h2>Example: check a draft SOO against the I/O list</h2>
+<p>The script holds the I/O list as a table and the draft SOO as rules. Each rule names the tags it reads and the tags it drives. Card sizes and the 20% spare are my own choices.</p>
+<pre data-notranslate><code>import math, re
+import pandas as pd
+
+# 1. The I/O list of a made-up RO skid.
+io = pd.DataFrame([
+    ("LIT-201", "AI", "Feed tank level"),
+    ("PIT-101", "AI", "Pressure after cartridge filter"),
+    ("PIT-102", "AI", "RO inlet pressure"),
+    ("PDIT-101", "AI", "Cartridge filter differential pressure"),
+    ("FIT-101", "AI", "Feed flow"),
+    ("FIT-102", "AI", "Permeate flow"),
+    ("AIT-101", "AI", "Permeate conductivity"),
+    ("SC-101", "AO", "Feed pump speed command"),
+    ("LSLL-201", "DI", "Feed tank low-low level"),
+    ("PSHH-102", "DI", "RO inlet pressure switch, high-high"),
+    ("XS-101", "DI", "Feed pump running"),
+    ("XA-101", "DI", "Feed pump drive fault"),
+    ("ZSO-101", "DI", "Feed valve open"),
+    ("ZSC-101", "DI", "Feed valve closed"),
+    ("ZSC-102", "DI", "Flush valve closed"),
+    ("HS-901", "DI", "Emergency stop healthy"),
+    ("YS-101", "DO", "Feed pump run"),
+    ("XY-101", "DO", "Feed valve open"),
+    ("XY-102", "DO", "Flush valve open"),
+    ("YS-201", "DO", "Antiscalant pump run"),
+    ("HN-901", "DO", "Horn"),
+], columns=["tag", "type", "service"])
+
+# 2. Channel count with 20 % spare (my choice), then whole cards.
+spare = 0.20
+per_card = {"AI": 8, "AO": 4, "DI": 16, "DO": 16}   # card sizes are my choice, not a vendor's
+n = io.type.value_counts()
+for t in ["AI", "AO", "DI", "DO"]:
+    need = math.ceil(n[t] * (1 + spare))
+    cards = math.ceil(need / per_card[t])
+    print(t, "used", n[t], "need", need, "cards", cards, "free after cards", cards * per_card[t] - n[t])
+
+# 3. The draft sequence of operation, as data: each rule names the tags it reads and the tags it drives.
+rules = [
+    ("I-1", "Tank low-low trips the feed pump",          ["LSLL-201"], ["YS-101"]),
+    ("I-2", "RO inlet pressure high-high trips the pump", ["PSHH-102"], ["YS-101"]),
+    ("I-3", "Emergency stop trips the pump, closes the feed valve", ["HS-901"], ["YS-101", "XY-101"]),
+    ("I-4", "Filter dP high sounds the horn",            ["PDIT-101"], ["HN-901"]),
+    ("I-5", "Conductivity high opens the divert valve",   ["AIT-101"], ["XY-103"]),
+    ("S-1", "Start: open feed valve and wait for open",   ["ZSC-101"], ["XY-101"]),
+    ("S-2", "Start pump and wait for running feedback",   ["XS-101"], ["YS-101"]),
+    ("S-3", "Ramp the speed",                             ["PIT-102", "FIT-101"], ["SC-101"]),
+    ("S-4", "Start antiscalant after flow is proven",     ["FIT-101"], ["YS-201"]),
+]
+known = set(io.tag)
+used = set()
+for rid, text, reads, drives in rules:
+    for tag in reads + drives:
+        used.add(tag)
+        if tag not in known:
+            print(f"{rid}: tag {tag} is not in the I/O list")
+print("in the list, used by no rule:", sorted(known - used))
+
+# 4. Every output that moves equipment needs a feedback input. Here the pairs are typed in by hand.
+feedback = {"YS-101": ["XS-101"], "XY-101": ["ZSO-101", "ZSC-101"], "XY-102": ["ZSC-102"], "YS-201": []}
+for out, fb in feedback.items():
+    if len(fb) == 0:
+        print(f"{out}: no feedback input, so a failure to start cannot be seen")
+
+# 5. A step that waits for "open" must read an input whose service says "open".
+service = dict(zip(io.tag, io.service))
+for rid, text, reads, drives in rules:
+    if "wait for open" in text:
+        for tag in reads:
+            if "open" not in service[tag].lower():
+                print(f"{rid}: waits for open but reads {tag} ({service[tag]})")</code></pre>
+<p>It printed:</p>
+<pre data-notranslate><code>AI used 7 need 9 cards 2 free after cards 9
+AO used 1 need 2 cards 1 free after cards 3
+DI used 8 need 10 cards 1 free after cards 8
+DO used 5 need 6 cards 1 free after cards 11
+I-5: tag XY-103 is not in the I/O list
+in the list, used by no rule: ['FIT-102', 'LIT-201', 'PIT-101', 'XA-101', 'XY-102', 'ZSC-102', 'ZSO-101']
+YS-201: no feedback input, so a failure to start cannot be seen
+S-1: waits for open but reads ZSC-101 (Feed valve closed)</code></pre>
+<ul>
+<li>The list has 21 points: 7 analog in, 1 analog out, 8 digital in and 5 digital out.</li>
+<li>With 20% spare and whole cards, analog in needs 2 cards with 9 channels free. The other three types need 1 card each.</li>
+<li>Rule I-5 drives XY-103, and the list has no XY-103. Either the valve is missing from the list or from the P&amp;ID.</li>
+<li>Step S-1 says to wait for the feed valve to open, and it reads ZSC-101, the closed switch. That is true at the start, so the pump would start against a closed valve.</li>
+<li>YS-201, the antiscalant pump, has no feedback input. A failure to start would go unseen.</li>
+<li>Seven points are used by no rule. FIT-102, PIT-101 and LIT-201 can be monitor-only. The drive fault XA-101 needs a rule, and the flush valve XY-102 has no step at all.</li>
+</ul>
+
+<h2>What the code cannot check</h2>
+<ul>
+<li>Whether a setpoint or a timeout is right.</li>
+<li>Whether the sequence is safe. Trips and safety functions need their own review under your project's procedure. This series does not cover it.</li>
+<li>Whether the P&amp;ID is right. The check only finds that two documents disagree.</li>
+<li>Whether the operator can understand the narrative.</li>
+</ul>
+
+<h2>Steps for a real draft</h2>
+<ol>
+<li>Read <a href="ai-04-own-documents.html">note 4</a> before you paste a project list into a public tool.</li>
+<li>Give the assistant the I/O list as text, and tell it to use only those tags.</li>
+<li>Ask for a table of rules with a timeout on every step.</li>
+<li>Ask it to mark every value you did not give as ASSUMED.</li>
+<li>Run the checks from the example on the table.</li>
+<li>Read each rule against the P&amp;ID, as in <a href="ai-03-verification.html">note 3</a>.</li>
+<li>Send the ASSUMED values to the process engineer.</li>
+</ol>
+
+<h2>Open and licensed tools</h2>
+<p>pandas is free and its licence is listed below. The script needs nothing else.</p>
+<p>IEC 61131-3 is a licensed standard for PLC languages. PLC vendor software is licensed too. I opened none of them and ran no controller code, so I make no claim about what they do.</p>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>Below is the I/O list of a skid (tag, type, service) and a short description of the P&ID.
+Draft the sequence of operation as a table with one row per rule: id, trigger (tags and condition), action (tags),
+timeout, and what happens when the timeout passes. Use only tags from the list.
+If you need a tag, a setpoint or a time that I did not give, write ASSUMED in that cell and say what you assumed.
+Cover: modes, permissives, start, run, stop, trips, alarms, loss of a signal, restart after power loss.
+Then list every tag in the I/O list that no row uses.</code></pre>
+<p>Run it on the demo list first. A good answer uses the 21 tags and flags anything it adds.</p>
+
+<h2>Next step</h2>
+<p>Take one SOO you wrote or reviewed and are allowed to use. Type its rules into a table like the one above and run the checks. Note 16 moves to <a href="ai-16-codes-regulations.html">codes, standards and regulations</a>, where the check is a clause number instead of a tag.</p>
+</div><div data-l="zh-TW"><h2>本篇內容</h2>
+<p>第 14 篇比較報價表。本篇把動作順序（SOO，也叫控制說明）對照 I/O 清單檢查。</p>
+<p>這個底座是虛構的：一座有 21 個點的小型 RO 底座。裡面沒有客戶資料。</p>
+
+<h2>三份文件，一個底座</h2>
+<ul>
+<li>P&amp;ID 顯示有哪些儀器與閥。</li>
+<li>I/O 清單給每個訊號一個標籤、一個類型與一個通道。</li>
+<li>SOO 說明控制器如何使用這些訊號。</li>
+</ul>
+<p>一份文件的錯誤，會在另一份文件裡表現成不一致。在紙上找出不一致只要幾分鐘。到試車時要花一天。</p>
+<p>第 13 篇檢查圖面上的標籤。第 14 篇把表格放進程式碼。本篇把兩者接起來，所以還沒讀的話，請先讀<a href="ai-13-pid-review.html">第 13 篇</a>與<a href="ai-14-lists-boq-quotes.html">第 14 篇</a>。</p>
+
+<h2>控制說明應涵蓋什麼</h2>
+<p>這份清單是我依一般做法自己列的，不是來自某個標準。</p>
+<ol>
+<li>模式：停止、手動、自動，以及誰能切換。</li>
+<li>許可條件：啟動前必須成立的事。</li>
+<li>啟動程序：每個指令、證明它完成的回授，以及逾時時間。</li>
+<li>正常運轉：控制迴路、設定值、警報。</li>
+<li>停機程序：正常停機與跳脫後停機。</li>
+<li>跳脫與連鎖：觸發條件、動作與復歸。</li>
+<li>訊號消失：變送器讀值超出範圍時控制器怎麼做。</li>
+<li>停電後重新啟動。</li>
+</ol>
+<p>ISA-88 用更完整的模型定義模式與狀態。我只看過它的目錄，所以這裡不引用。</p>
+
+<h2>AI 哪裡有用，哪裡會出錯</h2>
+<p>它在這些地方有用：</p>
+<ul>
+<li>第一版草稿，步驟順序合理。</li>
+<li>把敘述改寫成觸發、條件與動作的表格。</li>
+<li>列出你忘了的情況，例如電力恢復或閥不動。</li>
+</ul>
+<p>它在這些地方會出錯：</p>
+<ul>
+<li>你沒給標籤與設定值時，它會自己編。</li>
+<li>它等錯訊號。下面的範例就有一個。</li>
+<li>它啟動一台泵浦，卻從不確認泵浦有沒有啟動。</li>
+</ul>
+
+<h2>已發表的研究怎麼說</h2>
+<p>我找到三篇談 AI 與控制邏輯的論文。三篇測的都是 PLC 程式碼或邏輯圖，沒有水廠的控制說明。</p>
+<ul>
+<li>ABB 的研究人員在 GPT-4 上試了 10 類共 100 個提示詞。他們回報在許多情況下得到正確的結構化文字程式碼。</li>
+<li>LLM4PLC 的作者回報，沒有檢查器時 GPT-4 與 LLaMa2 無法產生有效的 PLC 程式。加上檢查迴路後，在一個測試平台上成功率從 47% 升到 72%。</li>
+<li>ABB 後來的一篇論文回報，在一個開放資料集上，控制策略連線的正確率為 98.6%。</li>
+</ul>
+<p>我讀的是這些論文的搜尋摘要。這個工作階段連不上 arXiv 網站。LLM4PLC 的進步來自迴路中的檢查器，範例做的也是這件事。</p>
+
+<h2>範例：把 SOO 草稿對照 I/O 清單檢查</h2>
+<p>程式把 I/O 清單放成一張表，把 SOO 草稿放成一組規則。每條規則列出它讀取的標籤與它驅動的標籤。卡片大小與 20% 備用量是我自己的選擇。</p>
+<pre data-notranslate><code>import math, re
+import pandas as pd
+
+# 1. The I/O list of a made-up RO skid.
+io = pd.DataFrame([
+    ("LIT-201", "AI", "Feed tank level"),
+    ("PIT-101", "AI", "Pressure after cartridge filter"),
+    ("PIT-102", "AI", "RO inlet pressure"),
+    ("PDIT-101", "AI", "Cartridge filter differential pressure"),
+    ("FIT-101", "AI", "Feed flow"),
+    ("FIT-102", "AI", "Permeate flow"),
+    ("AIT-101", "AI", "Permeate conductivity"),
+    ("SC-101", "AO", "Feed pump speed command"),
+    ("LSLL-201", "DI", "Feed tank low-low level"),
+    ("PSHH-102", "DI", "RO inlet pressure switch, high-high"),
+    ("XS-101", "DI", "Feed pump running"),
+    ("XA-101", "DI", "Feed pump drive fault"),
+    ("ZSO-101", "DI", "Feed valve open"),
+    ("ZSC-101", "DI", "Feed valve closed"),
+    ("ZSC-102", "DI", "Flush valve closed"),
+    ("HS-901", "DI", "Emergency stop healthy"),
+    ("YS-101", "DO", "Feed pump run"),
+    ("XY-101", "DO", "Feed valve open"),
+    ("XY-102", "DO", "Flush valve open"),
+    ("YS-201", "DO", "Antiscalant pump run"),
+    ("HN-901", "DO", "Horn"),
+], columns=["tag", "type", "service"])
+
+# 2. Channel count with 20 % spare (my choice), then whole cards.
+spare = 0.20
+per_card = {"AI": 8, "AO": 4, "DI": 16, "DO": 16}   # card sizes are my choice, not a vendor's
+n = io.type.value_counts()
+for t in ["AI", "AO", "DI", "DO"]:
+    need = math.ceil(n[t] * (1 + spare))
+    cards = math.ceil(need / per_card[t])
+    print(t, "used", n[t], "need", need, "cards", cards, "free after cards", cards * per_card[t] - n[t])
+
+# 3. The draft sequence of operation, as data: each rule names the tags it reads and the tags it drives.
+rules = [
+    ("I-1", "Tank low-low trips the feed pump",          ["LSLL-201"], ["YS-101"]),
+    ("I-2", "RO inlet pressure high-high trips the pump", ["PSHH-102"], ["YS-101"]),
+    ("I-3", "Emergency stop trips the pump, closes the feed valve", ["HS-901"], ["YS-101", "XY-101"]),
+    ("I-4", "Filter dP high sounds the horn",            ["PDIT-101"], ["HN-901"]),
+    ("I-5", "Conductivity high opens the divert valve",   ["AIT-101"], ["XY-103"]),
+    ("S-1", "Start: open feed valve and wait for open",   ["ZSC-101"], ["XY-101"]),
+    ("S-2", "Start pump and wait for running feedback",   ["XS-101"], ["YS-101"]),
+    ("S-3", "Ramp the speed",                             ["PIT-102", "FIT-101"], ["SC-101"]),
+    ("S-4", "Start antiscalant after flow is proven",     ["FIT-101"], ["YS-201"]),
+]
+known = set(io.tag)
+used = set()
+for rid, text, reads, drives in rules:
+    for tag in reads + drives:
+        used.add(tag)
+        if tag not in known:
+            print(f"{rid}: tag {tag} is not in the I/O list")
+print("in the list, used by no rule:", sorted(known - used))
+
+# 4. Every output that moves equipment needs a feedback input. Here the pairs are typed in by hand.
+feedback = {"YS-101": ["XS-101"], "XY-101": ["ZSO-101", "ZSC-101"], "XY-102": ["ZSC-102"], "YS-201": []}
+for out, fb in feedback.items():
+    if len(fb) == 0:
+        print(f"{out}: no feedback input, so a failure to start cannot be seen")
+
+# 5. A step that waits for "open" must read an input whose service says "open".
+service = dict(zip(io.tag, io.service))
+for rid, text, reads, drives in rules:
+    if "wait for open" in text:
+        for tag in reads:
+            if "open" not in service[tag].lower():
+                print(f"{rid}: waits for open but reads {tag} ({service[tag]})")</code></pre>
+<p>它印出：</p>
+<pre data-notranslate><code>AI used 7 need 9 cards 2 free after cards 9
+AO used 1 need 2 cards 1 free after cards 3
+DI used 8 need 10 cards 1 free after cards 8
+DO used 5 need 6 cards 1 free after cards 11
+I-5: tag XY-103 is not in the I/O list
+in the list, used by no rule: ['FIT-102', 'LIT-201', 'PIT-101', 'XA-101', 'XY-102', 'ZSC-102', 'ZSO-101']
+YS-201: no feedback input, so a failure to start cannot be seen
+S-1: waits for open but reads ZSC-101 (Feed valve closed)</code></pre>
+<ul>
+<li>清單有 21 個點：7 個類比輸入、1 個類比輸出、8 個數位輸入、5 個數位輸出。</li>
+<li>留 20% 備用並取整張卡片，類比輸入需要 2 張卡，剩 9 個通道。其他三種各需要 1 張卡。</li>
+<li>規則 I-5 驅動 XY-103，而清單裡沒有 XY-103。不是清單漏了這個閥，就是 P&amp;ID 漏了。</li>
+<li>步驟 S-1 寫著等進料閥開啟，卻讀了 ZSC-101，也就是關閉開關。啟動時它本來就成立，所以泵浦會在閥關著的情況下啟動。</li>
+<li>YS-201，也就是防垢劑泵浦，沒有回授輸入。啟動失敗不會被看見。</li>
+<li>有七個點沒有任何規則使用。FIT-102、PIT-101 與 LIT-201 可以只做監視。驅動器故障 XA-101 需要一條規則，沖洗閥 XY-102 則完全沒有步驟。</li>
+</ul>
+
+<h2>程式碼檢查不到的事</h2>
+<ul>
+<li>設定值或逾時時間對不對。</li>
+<li>順序是否安全。跳脫與安全功能要依你專案的程序另外審查。本系列不涵蓋這部分。</li>
+<li>P&amp;ID 對不對。檢查只能發現兩份文件不一致。</li>
+<li>操作人員能不能看懂控制說明。</li>
+</ul>
+
+<h2>實際草稿的步驟</h2>
+<ol>
+<li>把專案清單貼進公開工具之前，先讀<a href="ai-04-own-documents.html">第 4 篇</a>。</li>
+<li>把 I/O 清單以文字交給助手，並要求它只用這些標籤。</li>
+<li>要求一張規則表，每個步驟都有逾時時間。</li>
+<li>要求它把你沒有給的每個值標為 ASSUMED。</li>
+<li>對這張表執行範例中的檢查。</li>
+<li>像<a href="ai-03-verification.html">第 3 篇</a>那樣，把每條規則對照 P&amp;ID 閱讀。</li>
+<li>把 ASSUMED 的值送給製程工程師。</li>
+</ol>
+
+<h2>開源與授權工具</h2>
+<p>pandas 免費，授權列在下面。這支程式不需要其他東西。</p>
+<p>IEC 61131-3 是 PLC 語言的授權標準。PLC 廠商的軟體也是授權的。我沒有打開其中任何一個，也沒有執行控制器程式碼，所以不評論它們做什麼。</p>
+
+<h2>起手的提示詞</h2>
+<pre data-notranslate><code>Below is the I/O list of a skid (tag, type, service) and a short description of the P&ID.
+Draft the sequence of operation as a table with one row per rule: id, trigger (tags and condition), action (tags),
+timeout, and what happens when the timeout passes. Use only tags from the list.
+If you need a tag, a setpoint or a time that I did not give, write ASSUMED in that cell and say what you assumed.
+Cover: modes, permissives, start, run, stop, trips, alarms, loss of a signal, restart after power loss.
+Then list every tag in the I/O list that no row uses.</code></pre>
+<p>先用示範清單執行。好的答案會用到那 21 個標籤，並標出它自己加進去的東西。</p>
+
+<h2>下一步</h2>
+<p>找一份你寫過或審過、而且可以使用的 SOO。把它的規則打進像上面那樣的表，然後執行檢查。第 16 篇轉向<a href="ai-16-codes-regulations.html">法規、標準與規範</a>，在那裡要檢查的是條文編號，不是標籤。</p>
+</div><div data-l="vi"><h2>Bài này nói về gì</h2>
+<p>Bài 14 so sánh các bảng báo giá. Bài này kiểm tra trình tự vận hành (SOO, còn gọi là thuyết minh điều khiển) đối chiếu với danh sách I/O.</p>
+<p>Skid này là tự đặt ra: một skid RO nhỏ có 21 điểm. Không có dữ liệu của khách hàng.</p>
+
+<h2>Ba tài liệu, một skid</h2>
+<ul>
+<li>P&amp;ID cho thấy có những thiết bị đo và van nào.</li>
+<li>Danh sách I/O gán cho mỗi tín hiệu một tag, một loại và một kênh.</li>
+<li>SOO nói bộ điều khiển làm gì với các tín hiệu đó.</li>
+</ul>
+<p>Một lỗi ở tài liệu này hiện ra thành sự không khớp ở tài liệu khác. Trên giấy, tìm chỗ không khớp mất vài phút. Khi chạy thử thì mất một ngày.</p>
+<p>Bài 13 kiểm tra tag trên bản vẽ. Bài 14 đưa các bảng vào mã. Bài này nối hai việc đó, nên nếu chưa đọc hãy đọc <a href="ai-13-pid-review.html">bài 13</a> và <a href="ai-14-lists-boq-quotes.html">bài 14</a> trước.</p>
+
+<h2>Thuyết minh cần bao gồm gì</h2>
+<p>Danh sách này do tôi tự lập từ thực hành chung. Nó không lấy từ một tiêu chuẩn.</p>
+<ol>
+<li>Chế độ: dừng, tay, tự động, và ai được đổi chế độ.</li>
+<li>Điều kiện cho phép: những gì phải đúng trước khi khởi động.</li>
+<li>Trình tự khởi động: từng lệnh, phản hồi chứng minh lệnh đã thực hiện, và thời gian chờ tối đa.</li>
+<li>Vận hành bình thường: vòng điều khiển, giá trị đặt, cảnh báo.</li>
+<li>Trình tự dừng: dừng bình thường và dừng sau khi ngắt.</li>
+<li>Ngắt và liên động: điều kiện kích hoạt, hành động và cách reset.</li>
+<li>Mất tín hiệu: bộ điều khiển làm gì khi bộ phát tín hiệu đọc ngoài dải.</li>
+<li>Khởi động lại sau khi mất điện.</li>
+</ol>
+<p>ISA-88 định nghĩa chế độ và trạng thái bằng một mô hình đầy đủ hơn. Tôi chỉ xem được mục lục của nó, nên không trích dẫn ở đây.</p>
+
+<h2>AI giúp được gì và trượt ở đâu</h2>
+<p>Nó giúp ở những việc này:</p>
+<ul>
+<li>Bản nháp đầu tiên với các bước theo thứ tự hợp lý.</li>
+<li>Viết lại đoạn văn thành bảng gồm điều kiện kích hoạt, điều kiện và hành động.</li>
+<li>Liệt kê các trường hợp bạn quên, như có điện trở lại hoặc van không chuyển động.</li>
+</ul>
+<p>Nó trượt ở những việc này:</p>
+<ul>
+<li>Nó tự bịa tag và giá trị đặt khi bạn không đưa.</li>
+<li>Nó chờ nhầm tín hiệu. Ví dụ bên dưới có một lỗi như vậy.</li>
+<li>Nó khởi động bơm mà không bao giờ kiểm tra bơm đã chạy chưa.</li>
+</ul>
+
+<h2>Các nghiên cứu đã công bố nói gì</h2>
+<p>Tôi tìm được ba bài báo về AI và logic điều khiển. Cả ba đều thử trên mã PLC hoặc đồ thị logic, không phải thuyết minh của nhà máy nước.</p>
+<ul>
+<li>Các nhà nghiên cứu ABB thử 100 câu lệnh trong 10 nhóm trên GPT-4. Họ báo cáo có mã Structured Text đúng trong nhiều trường hợp.</li>
+<li>Các tác giả LLM4PLC báo cáo rằng GPT-4 và LLaMa2 không tạo được chương trình PLC hợp lệ nếu không có bộ kiểm tra. Với vòng kiểm tra, tỷ lệ thành công tăng từ 47% lên 72% trên một bệ thử.</li>
+<li>Một bài báo sau đó của ABB báo cáo 98.6% kết nối đúng trong các chiến lược điều khiển, trên một tập dữ liệu mở.</li>
+</ul>
+<p>Tôi đọc các bản tóm tắt tìm kiếm của những bài báo này. Phiên làm việc này không truy cập được trang arXiv. Mức cải thiện của LLM4PLC đến từ bộ kiểm tra nằm trong vòng lặp, và ví dụ bên dưới làm đúng việc đó.</p>
+
+<h2>Ví dụ: kiểm tra bản nháp SOO đối chiếu với danh sách I/O</h2>
+<p>Đoạn mã giữ danh sách I/O dưới dạng bảng và bản nháp SOO dưới dạng các quy tắc. Mỗi quy tắc nêu các tag nó đọc và các tag nó điều khiển. Cỡ card và mức dự phòng 20% là lựa chọn của tôi.</p>
+<pre data-notranslate><code>import math, re
+import pandas as pd
+
+# 1. The I/O list of a made-up RO skid.
+io = pd.DataFrame([
+    ("LIT-201", "AI", "Feed tank level"),
+    ("PIT-101", "AI", "Pressure after cartridge filter"),
+    ("PIT-102", "AI", "RO inlet pressure"),
+    ("PDIT-101", "AI", "Cartridge filter differential pressure"),
+    ("FIT-101", "AI", "Feed flow"),
+    ("FIT-102", "AI", "Permeate flow"),
+    ("AIT-101", "AI", "Permeate conductivity"),
+    ("SC-101", "AO", "Feed pump speed command"),
+    ("LSLL-201", "DI", "Feed tank low-low level"),
+    ("PSHH-102", "DI", "RO inlet pressure switch, high-high"),
+    ("XS-101", "DI", "Feed pump running"),
+    ("XA-101", "DI", "Feed pump drive fault"),
+    ("ZSO-101", "DI", "Feed valve open"),
+    ("ZSC-101", "DI", "Feed valve closed"),
+    ("ZSC-102", "DI", "Flush valve closed"),
+    ("HS-901", "DI", "Emergency stop healthy"),
+    ("YS-101", "DO", "Feed pump run"),
+    ("XY-101", "DO", "Feed valve open"),
+    ("XY-102", "DO", "Flush valve open"),
+    ("YS-201", "DO", "Antiscalant pump run"),
+    ("HN-901", "DO", "Horn"),
+], columns=["tag", "type", "service"])
+
+# 2. Channel count with 20 % spare (my choice), then whole cards.
+spare = 0.20
+per_card = {"AI": 8, "AO": 4, "DI": 16, "DO": 16}   # card sizes are my choice, not a vendor's
+n = io.type.value_counts()
+for t in ["AI", "AO", "DI", "DO"]:
+    need = math.ceil(n[t] * (1 + spare))
+    cards = math.ceil(need / per_card[t])
+    print(t, "used", n[t], "need", need, "cards", cards, "free after cards", cards * per_card[t] - n[t])
+
+# 3. The draft sequence of operation, as data: each rule names the tags it reads and the tags it drives.
+rules = [
+    ("I-1", "Tank low-low trips the feed pump",          ["LSLL-201"], ["YS-101"]),
+    ("I-2", "RO inlet pressure high-high trips the pump", ["PSHH-102"], ["YS-101"]),
+    ("I-3", "Emergency stop trips the pump, closes the feed valve", ["HS-901"], ["YS-101", "XY-101"]),
+    ("I-4", "Filter dP high sounds the horn",            ["PDIT-101"], ["HN-901"]),
+    ("I-5", "Conductivity high opens the divert valve",   ["AIT-101"], ["XY-103"]),
+    ("S-1", "Start: open feed valve and wait for open",   ["ZSC-101"], ["XY-101"]),
+    ("S-2", "Start pump and wait for running feedback",   ["XS-101"], ["YS-101"]),
+    ("S-3", "Ramp the speed",                             ["PIT-102", "FIT-101"], ["SC-101"]),
+    ("S-4", "Start antiscalant after flow is proven",     ["FIT-101"], ["YS-201"]),
+]
+known = set(io.tag)
+used = set()
+for rid, text, reads, drives in rules:
+    for tag in reads + drives:
+        used.add(tag)
+        if tag not in known:
+            print(f"{rid}: tag {tag} is not in the I/O list")
+print("in the list, used by no rule:", sorted(known - used))
+
+# 4. Every output that moves equipment needs a feedback input. Here the pairs are typed in by hand.
+feedback = {"YS-101": ["XS-101"], "XY-101": ["ZSO-101", "ZSC-101"], "XY-102": ["ZSC-102"], "YS-201": []}
+for out, fb in feedback.items():
+    if len(fb) == 0:
+        print(f"{out}: no feedback input, so a failure to start cannot be seen")
+
+# 5. A step that waits for "open" must read an input whose service says "open".
+service = dict(zip(io.tag, io.service))
+for rid, text, reads, drives in rules:
+    if "wait for open" in text:
+        for tag in reads:
+            if "open" not in service[tag].lower():
+                print(f"{rid}: waits for open but reads {tag} ({service[tag]})")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>AI used 7 need 9 cards 2 free after cards 9
+AO used 1 need 2 cards 1 free after cards 3
+DI used 8 need 10 cards 1 free after cards 8
+DO used 5 need 6 cards 1 free after cards 11
+I-5: tag XY-103 is not in the I/O list
+in the list, used by no rule: ['FIT-102', 'LIT-201', 'PIT-101', 'XA-101', 'XY-102', 'ZSC-102', 'ZSO-101']
+YS-201: no feedback input, so a failure to start cannot be seen
+S-1: waits for open but reads ZSC-101 (Feed valve closed)</code></pre>
+<ul>
+<li>Danh sách có 21 điểm: 7 đầu vào tương tự, 1 đầu ra tương tự, 8 đầu vào số và 5 đầu ra số.</li>
+<li>Với dự phòng 20% và làm tròn lên số card nguyên, đầu vào tương tự cần 2 card, còn trống 9 kênh. Ba loại còn lại cần 1 card mỗi loại.</li>
+<li>Quy tắc I-5 điều khiển XY-103, và danh sách không có XY-103. Hoặc danh sách thiếu van này, hoặc P&amp;ID thiếu.</li>
+<li>Bước S-1 ghi là chờ van cấp mở, nhưng lại đọc ZSC-101, công tắc đóng. Điều kiện đó đúng ngay từ đầu, nên bơm sẽ khởi động khi van còn đóng.</li>
+<li>YS-201, bơm chống cặn, không có đầu vào phản hồi. Việc không khởi động được sẽ không ai thấy.</li>
+<li>Có bảy điểm không quy tắc nào dùng. FIT-102, PIT-101 và LIT-201 có thể chỉ để giám sát. Lỗi biến tần XA-101 cần một quy tắc, và van xả XY-102 hoàn toàn không có bước nào.</li>
+</ul>
+
+<h2>Mã không kiểm tra được gì</h2>
+<ul>
+<li>Giá trị đặt hoặc thời gian chờ có đúng không.</li>
+<li>Trình tự có an toàn không. Các chức năng ngắt và an toàn cần được soát xét riêng theo quy trình của dự án. Loạt bài này không đề cập.</li>
+<li>P&amp;ID có đúng không. Phép kiểm tra chỉ phát hiện hai tài liệu không khớp nhau.</li>
+<li>Người vận hành có hiểu được thuyết minh không.</li>
+</ul>
+
+<h2>Các bước cho một bản nháp thật</h2>
+<ol>
+<li>Đọc <a href="ai-04-own-documents.html">bài 4</a> trước khi dán danh sách của dự án vào một công cụ công cộng.</li>
+<li>Đưa danh sách I/O cho trợ lý dưới dạng văn bản, và bảo nó chỉ dùng các tag đó.</li>
+<li>Yêu cầu một bảng quy tắc có thời gian chờ ở mỗi bước.</li>
+<li>Yêu cầu nó đánh dấu ASSUMED cho mọi giá trị bạn không đưa.</li>
+<li>Chạy các phép kiểm tra trong ví dụ trên bảng đó.</li>
+<li>Đọc từng quy tắc đối chiếu với P&amp;ID, như trong <a href="ai-03-verification.html">bài 3</a>.</li>
+<li>Gửi các giá trị ASSUMED cho kỹ sư quy trình.</li>
+</ol>
+
+<h2>Công cụ mở và có bản quyền</h2>
+<p>pandas miễn phí và giấy phép của nó được ghi bên dưới. Đoạn mã không cần gì khác.</p>
+<p>IEC 61131-3 là tiêu chuẩn có bản quyền về ngôn ngữ PLC. Phần mềm của nhà sản xuất PLC cũng có bản quyền. Tôi không mở cái nào và không chạy mã bộ điều khiển nào, nên không nhận định gì về việc chúng làm được gì.</p>
+
+<h2>Câu lệnh để bắt đầu</h2>
+<pre data-notranslate><code>Below is the I/O list of a skid (tag, type, service) and a short description of the P&ID.
+Draft the sequence of operation as a table with one row per rule: id, trigger (tags and condition), action (tags),
+timeout, and what happens when the timeout passes. Use only tags from the list.
+If you need a tag, a setpoint or a time that I did not give, write ASSUMED in that cell and say what you assumed.
+Cover: modes, permissives, start, run, stop, trips, alarms, loss of a signal, restart after power loss.
+Then list every tag in the I/O list that no row uses.</code></pre>
+<p>Hãy chạy trên danh sách mẫu trước. Một câu trả lời tốt dùng đủ 21 tag và chỉ ra mọi thứ nó tự thêm vào.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Lấy một bản SOO bạn đã viết hoặc đã soát xét và được phép dùng. Gõ các quy tắc của nó vào một bảng như trên rồi chạy các phép kiểm tra. Bài 16 chuyển sang <a href="ai-16-codes-regulations.html">quy chuẩn, tiêu chuẩn và quy định</a>, nơi cần kiểm tra là số điều khoản thay vì tag.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 16, not yet published.</span><span data-l="zh-TW">解答在第 16 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 16 (chưa đăng).</span></p><ol data-l="en"><li><b>Count the channels.</b> A skid has 14 analog in, 3 analog out, 22 digital in and 9 digital out. Use 20% spare, rounded up, and cards of 8, 4, 16 and 16 channels. How many channels does each type need, how many cards, and how many channels are free after the cards?</li><li><b>Find the missing tags.</b> A draft SOO names LSLL-201, PIT-102, XY-101, XY-103, YS-101 and AIT-102. Which of them are not in the example I/O list, and what do you ask the drafter?</li><li><b>Read the signal.</b> LIT-201 measures 0 to 4 m on a 4 to 20 mA signal, and the low-low trip is at 0.4 m. What current is the trip point? What level is a 7.2 mA reading? What should the logic do at 0 mA?</li><li><b>Add up the start time.</b> The feed valve takes 20 s to open, the pump proves running after 3 s, the drive ramps from 30 to 45 Hz at 0.5 Hz/s, and the antiscalant pump starts 10 s after the ramp ends. How long from the start command to the antiscalant start? What should happen if the valve has not reported open after 30 s?</li><li><b>Re-run the check.</b> A tenth rule is added: the flush valve XY-102 opens for 60 s after a stop, and the rule reads ZSC-102. Which of the 7 unused points leave the list, and how many remain?</li><li><b>Open-ended.</b> List five cases that a draft sequence of operation often leaves out, and for each say which tag or signal would show the case.</li></ol><ol data-l="zh-TW"><li><b>計算通道數。</b>一個底座有 14 個類比輸入、3 個類比輸出、22 個數位輸入與 9 個數位輸出。備用 20%，無條件進位，卡片分別為 8、4、16 與 16 個通道。每種類型需要多少通道、幾張卡，用完卡片後還有多少空通道？</li><li><b>找出缺少的標籤。</b>一份 SOO 草稿提到 LSLL-201、PIT-102、XY-101、XY-103、YS-101 與 AIT-102。其中哪些不在範例的 I/O 清單裡？你要問起草的人什麼？</li><li><b>讀懂訊號。</b>LIT-201 量測 0 到 4 m，訊號為 4 到 20 mA，低低位跳脫設在 0.4 m。跳脫點的電流是多少？7.2 mA 的讀值是多高的水位？邏輯在 0 mA 時應該怎麼做？</li><li><b>加總啟動時間。</b>進料閥開啟需要 20 s，泵浦在 3 s 後證明運轉，驅動器以 0.5 Hz/s 從 30 Hz 升到 45 Hz，防垢劑泵浦在升速結束 10 s 後啟動。從啟動指令到防垢劑泵浦啟動要多久？如果閥在 30 s 後仍沒有回報開啟，應該發生什麼事？</li><li><b>重跑檢查。</b>加入第十條規則：停機後沖洗閥 XY-102 開啟 60 s，這條規則讀取 ZSC-102。7 個未使用的點中有哪些會從清單移除，還剩幾個？</li><li><b>開放題。</b>列出五種動作順序草稿常漏掉的情況，並說明每一種要用哪個標籤或訊號才看得出來。</li></ol><ol data-l="vi"><li><b>Đếm kênh.</b> Một skid có 14 đầu vào tương tự, 3 đầu ra tương tự, 22 đầu vào số và 9 đầu ra số. Dùng dự phòng 20%, làm tròn lên, và card có 8, 4, 16 và 16 kênh. Mỗi loại cần bao nhiêu kênh, bao nhiêu card, và còn bao nhiêu kênh trống sau khi lắp card?</li><li><b>Tìm tag bị thiếu.</b> Một bản nháp SOO nêu LSLL-201, PIT-102, XY-101, XY-103, YS-101 và AIT-102. Tag nào không có trong danh sách I/O của ví dụ, và bạn hỏi người soạn điều gì?</li><li><b>Đọc tín hiệu.</b> LIT-201 đo từ 0 đến 4 m trên tín hiệu 4 đến 20 mA, và ngưỡng ngắt mức thấp-thấp là 0.4 m. Dòng điện tại ngưỡng ngắt là bao nhiêu? Giá trị đọc 7.2 mA ứng với mức nào? Logic nên làm gì khi đọc 0 mA?</li><li><b>Cộng thời gian khởi động.</b> Van cấp mở mất 20 s, bơm chứng minh đang chạy sau 3 s, biến tần tăng từ 30 lên 45 Hz với tốc độ 0.5 Hz/s, và bơm chống cặn khởi động 10 s sau khi kết thúc tăng tốc. Từ lệnh khởi động đến khi bơm chống cặn chạy mất bao lâu? Nếu van chưa báo mở sau 30 s thì nên xảy ra điều gì?</li><li><b>Chạy lại phép kiểm tra.</b> Thêm quy tắc thứ mười: van xả XY-102 mở 60 s sau khi dừng, và quy tắc này đọc ZSC-102. Trong 7 điểm chưa dùng, điểm nào rời khỏi danh sách, và còn lại bao nhiêu?</li><li><b>Câu mở.</b> Liệt kê năm trường hợp mà bản nháp trình tự vận hành hay bỏ sót, và với mỗi trường hợp nói tag hoặc tín hiệu nào sẽ cho thấy nó.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://pypi.org/project/pandas/" rel="noopener" target="_blank">pandas: Python data analysis library (PyPI)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed version 3.0.5 and ran the example with it. Licence read from the installed package metadata: BSD 3-Clause.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://arxiv.org/abs/2305.15809" rel="noopener" target="_blank">Koziolek, Gruener, Ashiwal, ChatGPT for PLC/DCS Control Logic Generation (arXiv 2305.15809)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Search summary only: 100 prompts in 10 categories tested on GPT-4 through ChatGPT, correct IEC 61131-3 Structured Text in many cases. The arXiv host was not reachable from this session, so I did not read the paper.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://arxiv.org/abs/2401.05443" rel="noopener" target="_blank">Fakih et al., LLM4PLC: Harnessing Large Language Models for Verifiable Programming of PLCs (arXiv 2401.05443)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Search summary only: GPT-4 and LLaMa2 failed to produce valid PLC programs without checkers, and a checker loop raised success from 47% to 72% on one test bed. I did not open the paper.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://arxiv.org/abs/2510.04519" rel="noopener" target="_blank">Koziolek et al., Spec2Control: control-logic engineering from natural language requirements (arXiv 2510.04519)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Search summary only: a workflow that generates graphical control logic, with 98.6% of control strategy connections correct on an open dataset. I did not open the paper.</small></li><li><span class="k licensed"><span data-l="en">Licensed</span><span data-l="zh-TW">商用授權</span><span data-l="vi">Có bản quyền</span></span> <a href="https://www.isa.org/documents/d/isa-public/isa-88-00-01-toc" rel="noopener" target="_blank">ISA-88.00.01 batch control, models and terminology (ISA)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Only search results describing the table of contents and a preview. I did not read the standard and quote nothing from it.</small></li><li><span class="k licensed"><span data-l="en">Licensed</span><span data-l="zh-TW">商用授權</span><span data-l="vi">Có bản quyền</span></span> <a href="https://webstore.iec.ch/publication/4552" rel="noopener" target="_blank">IEC 61131-3 programmable controllers, programming languages (IEC webstore)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Only the store listing through a search result: the 2013 edition, five languages. I did not read the standard, and the listing shows a newer edition exists.</small></li></ul><p class="pager"><a href="ai-14-lists-boq-quotes.html">← <span data-l="en">Note 14: previous</span><span data-l="zh-TW">第 14 篇：上一篇</span><span data-l="vi">Bài 14: bài trước</span></a><span class="off"><span data-l="en">Note 16: pending</span><span data-l="zh-TW">第 16 篇：待發布</span><span data-l="vi">Bài 16: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-15" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
