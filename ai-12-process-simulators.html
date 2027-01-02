@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>General process simulators: DWSIM for stripping, degassing and gas-liquid duty | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 12 of 24</span><span data-l="zh-TW">第 12 篇，共 24 篇</span><span data-l="vi">Bài 12 / 24</span></p><h1><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></h1><p class="lead"><span data-l="en">A process simulator solves mass, energy and phase equilibrium together. Build the hand model of an ammonia stripper first, see what it leaves out, and use it to audit a DWSIM result. Includes the answers to note 11.</span><span data-l="zh-TW">製程模擬器同時求解質量、能量與相平衡。先建立氨汽提塔的手算模型，看它漏掉什麼，再用它來檢核 DWSIM 的結果。內含第 11 篇的解答。</span><span data-l="vi">Phần mềm mô phỏng quy trình giải đồng thời cân bằng khối lượng, năng lượng và cân bằng pha. Hãy lập mô hình tính tay cho tháp tách amoniac trước, xem nó bỏ sót gì, rồi dùng nó để kiểm tra kết quả DWSIM. Có đáp án của bài 11.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><a href="ai-05-python-units.html"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></a></li><li><a href="ai-06-mass-balance.html"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></a></li><li><a href="ai-07-hydraulics.html"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></a></li><li><a href="ai-08-membrane-projections.html"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></a></li><li><a href="ai-09-watertap-idaes.html"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></a></li><li><a href="ai-10-qsdsan-biology.html"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></a></li><li><a href="ai-11-networks-stormwater.html"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></a></li><li><strong><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></strong></li><li><span class="off"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>A process simulator solves mass, energy and phase equilibrium in one go. A hand model usually solves one of them.</li>
+<li>DWSIM is the open option. I could not run it in this session, so this note has no DWSIM output.</li>
+<li>Build the hand model first. It tells you what the simulator must return.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>製程模擬器一次求解質量、能量與相平衡。手算模型通常只解其中一項。</li>
+<li>DWSIM 是開源的選項。我在這次作業中沒能執行它，所以本篇沒有 DWSIM 的輸出。</li>
+<li>先建手算模型。它告訴你模擬器應該回傳什麼。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>Phần mềm mô phỏng quy trình giải cân bằng khối lượng, năng lượng và cân bằng pha cùng một lúc. Mô hình tính tay thường chỉ giải một trong ba.</li>
+<li>DWSIM là lựa chọn mã nguồn mở. Tôi không chạy được nó trong phiên này, nên bài này không có kết quả DWSIM.</li>
+<li>Lập mô hình tính tay trước. Nó cho bạn biết phần mềm mô phỏng phải trả về gì.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-11-networks-stormwater.html"><span data-l="en">note 11</span><span data-l="zh-TW">第 11 篇</span><span data-l="vi">bài 11</span></a></h2><div data-l="en">
+<p>All numbers below were recomputed in Python, and the SWMM runs used the script from note 11.</p>
+<ol>
+<li><b>Head loss.</b> 10.67 × 1,609.3 × 0.020<sup>1.852</sup> / (100<sup>1.852</sup> × 0.254<sup>4.87</sup>) gives <b>1.92 m</b>.
+<ul>
+<li>At 40 L/s the loss is 6.92 m.</li>
+<li>The factor is 2<sup>1.852</sup> = <b>3.61</b>. Doubling the flow more than triples the loss.</li>
+</ul></li>
+<li><b>Tank drain.</b> The tank area is π/4 × 15.39² = 186.0 m², so the usable volume is 186.0 × (38.41 − 30.48) = 1,475 m³.
+<ul>
+<li>Demand from hour 2 to hour 4 is 2 × 299.9 = 599.8 m³. From hour 4 to hour 6 it is 2 × 349.9 = 699.8 m³. That totals 1,299.6 m³.</li>
+<li>175.6 m³ is left at hour 6. At 399.6 m³/h that lasts 0.44 h, so the tank reaches its minimum at <b>6.44 h</b>.</li>
+<li>From 6.44 h to the restart at hour 8, the demand of 0.56 × 399.6 + 399.6 is unserved: <b>624 m³</b>.</li>
+</ul></li>
+<li><b>Pipe capacity.</b> Full-pipe flow by Manning is <b>0.704 m³/s</b>.
+<ul>
+<li>The pipe runs full at 0.704 / 30,000 m² = <b>84.5 mm/h</b>.</li>
+<li>At 100 mm/h the inflow is 0.833 m³/s. The excess is (0.833 − 0.704) × 3,600 = <b>465 m³</b> in the hour.</li>
+</ul></li>
+<li><b>Find the bug.</b> WNTR time options are in seconds. A duration of 24 is a 24-second run.
+<ul>
+<li>The hydraulic step is 3,600 s, so the result holds one row, at t = 0.</li>
+<li>The "daily maximum" is the pressure at time zero. You see it in <code>res.node["pressure"].shape</code>, which has one row.</li>
+<li>The fix is <code>24 * 3600</code>.</li>
+</ul></li>
+<li><b>Flooding threshold.</b> The friction head is 0.005 × (Q / Q full)² × 100 m. Setting it to 1.0 m gives Q / Q full = 1.414.
+<ul>
+<li>Q = 1.414 × 0.4342 = 0.614 m³/s, which is <b>110.5 mm/h</b> on 2 ha.</li>
+<li>SWMM runs with the 1.0 m manhole: 110 mm/h gives a water depth of 0.97 m and no flooding. 112 mm/h gives 1.00 m and 8 m³ flooded. 115 mm/h floods 53 m³ and 120 mm/h floods 135 m³.</li>
+<li>So SWMM starts to flood between 110 and 112 mm/h. The hand value sits just above the lower end because the formula runs about 2 % high on depth.</li>
+</ul></li>
+<li><b>Open-ended.</b> No single answer. A reasonable split:
+<ul>
+<li>On the model: node and pipe counts against the GIS, diameters, roughness, pump curves, demand patterns, units and the time step.</li>
+<li>On the results: flow balance, a hand head loss in two pipes, base pressures, one scenario by hand, and pressures that look too high or too low.</li>
+</ul></li>
+</ol>
+</div><div data-l="zh-TW">
+<p>以下所有數字都用 Python 重算過，SWMM 的執行使用第 11 篇的程式碼。</p>
+<ol>
+<li><b>水頭損失。</b>10.67 × 1,609.3 × 0.020<sup>1.852</sup> / (100<sup>1.852</sup> × 0.254<sup>4.87</sup>) 得 <b>1.92 m</b>。
+<ul>
+<li>流量 40 L/s 時損失為 6.92 m。</li>
+<li>倍數是 2<sup>1.852</sup> = <b>3.61</b>。流量加倍，損失會超過三倍。</li>
+</ul></li>
+<li><b>水塔放空。</b>水塔面積是 π/4 × 15.39² = 186.0 m²，所以可用體積是 186.0 × (38.41 − 30.48) = 1,475 m³。
+<ul>
+<li>第 2 到第 4 小時的需水量是 2 × 299.9 = 599.8 m³。第 4 到第 6 小時是 2 × 349.9 = 699.8 m³。合計 1,299.6 m³。</li>
+<li>第 6 小時還剩 175.6 m³。以 399.6 m³/h 計可撐 0.44 h，所以水塔在 <b>6.44 h</b> 降到最低水位。</li>
+<li>從 6.44 h 到第 8 小時泵重啟，沒有被供應的需水量是 0.56 × 399.6 + 399.6 = <b>624 m³</b>。</li>
+</ul></li>
+<li><b>管道容量。</b>以 Manning 公式計算，滿管流量是 <b>0.704 m³/s</b>。
+<ul>
+<li>管道在 0.704 / 30,000 m² = <b>84.5 mm/h</b> 時滿管。</li>
+<li>在 100 mm/h 時入流為 0.833 m³/s。那一小時超出容量的量是 (0.833 − 0.704) × 3,600 = <b>465 m³</b>。</li>
+</ul></li>
+<li><b>找出錯誤。</b>WNTR 的時間選項以秒為單位。持續時間設 24 就是 24 秒的模擬。
+<ul>
+<li>水力時間步長是 3,600 s，所以結果只有一列，在 t = 0。</li>
+<li>所謂「每日最大值」其實是時間零的壓力。看 <code>res.node["pressure"].shape</code> 就能發現，它只有一列。</li>
+<li>修正方式是 <code>24 * 3600</code>。</li>
+</ul></li>
+<li><b>淹水門檻。</b>摩擦水頭是 0.005 × (Q / Q 滿管)² × 100 m。令它等於 1.0 m，得 Q / Q 滿管 = 1.414。
+<ul>
+<li>Q = 1.414 × 0.4342 = 0.614 m³/s，在 2 ha 上相當於 <b>110.5 mm/h</b>。</li>
+<li>SWMM 用 1.0 m 人孔執行：110 mm/h 的水深為 0.97 m，沒有淹水。112 mm/h 的水深為 1.00 m，淹水 8 m³。115 mm/h 淹水 53 m³，120 mm/h 淹水 135 m³。</li>
+<li>所以 SWMM 在 110 到 112 mm/h 之間開始淹水。手算值略高於下限，因為該公式對水深約高估 2 %。</li>
+</ul></li>
+<li><b>開放題。</b>沒有唯一答案。一種合理的分法：
+<ul>
+<li>檢查模型：節點與管段數量對照 GIS、管徑、粗糙度、泵曲線、需水量型態、單位與時間步長。</li>
+<li>檢查結果：流量平衡、兩條管的手算水頭損失、基準壓力、一個手算情境，以及看起來過高或過低的壓力。</li>
+</ul></li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi số dưới đây đều được tính lại bằng Python, và các lần chạy SWMM dùng mã của bài 11.</p>
+<ol>
+<li><b>Tổn thất cột áp.</b> 10.67 × 1,609.3 × 0.020<sup>1.852</sup> / (100<sup>1.852</sup> × 0.254<sup>4.87</sup>) cho <b>1.92 m</b>.
+<ul>
+<li>Ở 40 L/s tổn thất là 6.92 m.</li>
+<li>Hệ số là 2<sup>1.852</sup> = <b>3.61</b>. Lưu lượng tăng gấp đôi thì tổn thất tăng hơn gấp ba.</li>
+</ul></li>
+<li><b>Bể tháo cạn.</b> Diện tích bể là π/4 × 15.39² = 186.0 m², nên thể tích dùng được là 186.0 × (38.41 − 30.48) = 1,475 m³.
+<ul>
+<li>Nhu cầu từ giờ 2 đến giờ 4 là 2 × 299.9 = 599.8 m³. Từ giờ 4 đến giờ 6 là 2 × 349.9 = 699.8 m³. Tổng cộng 1,299.6 m³.</li>
+<li>Đến giờ 6 còn 175.6 m³. Với 399.6 m³/h thì đủ dùng 0.44 h, nên bể chạm mức thấp nhất lúc <b>6.44 h</b>.</li>
+<li>Từ 6.44 h đến khi bơm chạy lại ở giờ 8, nhu cầu không được cấp là 0.56 × 399.6 + 399.6 = <b>624 m³</b>.</li>
+</ul></li>
+<li><b>Công suất ống.</b> Lưu lượng đầy ống theo Manning là <b>0.704 m³/s</b>.
+<ul>
+<li>Ống chạy đầy ở 0.704 / 30,000 m² = <b>84.5 mm/h</b>.</li>
+<li>Ở 100 mm/h lưu lượng vào là 0.833 m³/s. Phần vượt công suất là (0.833 − 0.704) × 3,600 = <b>465 m³</b> trong giờ đó.</li>
+</ul></li>
+<li><b>Tìm lỗi.</b> Các tùy chọn thời gian của WNTR tính bằng giây. Thời lượng 24 là một lần chạy 24 giây.
+<ul>
+<li>Bước thủy lực là 3,600 s, nên kết quả chỉ có một dòng, tại t = 0.</li>
+<li>"Giá trị lớn nhất trong ngày" thực ra là áp suất tại thời điểm không. Bạn thấy điều này ở <code>res.node["pressure"].shape</code>, chỉ có một dòng.</li>
+<li>Cách sửa là <code>24 * 3600</code>.</li>
+</ul></li>
+<li><b>Ngưỡng ngập.</b> Cột áp ma sát là 0.005 × (Q / Q đầy ống)² × 100 m. Cho nó bằng 1.0 m thì Q / Q đầy ống = 1.414.
+<ul>
+<li>Q = 1.414 × 0.4342 = 0.614 m³/s, tương đương <b>110.5 mm/h</b> trên 2 ha.</li>
+<li>SWMM chạy với hố ga 1.0 m: 110 mm/h cho độ sâu nước 0.97 m và không ngập. 112 mm/h cho 1.00 m và ngập 8 m³. 115 mm/h ngập 53 m³ và 120 mm/h ngập 135 m³.</li>
+<li>Vậy SWMM bắt đầu ngập giữa 110 và 112 mm/h. Giá trị tính tay nằm hơi trên cận dưới vì công thức cho độ sâu cao hơn khoảng 2 %.</li>
+</ul></li>
+<li><b>Câu mở.</b> Không có đáp án duy nhất. Một cách chia hợp lý:
+<ul>
+<li>Trên mô hình: số nút và số ống so với GIS, đường kính, độ nhám, đường đặc tính bơm, mẫu nhu cầu, đơn vị và bước thời gian.</li>
+<li>Trên kết quả: cân bằng lưu lượng, tổn thất cột áp tính tay ở hai ống, áp suất cơ sở, một kịch bản tính tay, và những áp suất trông quá cao hoặc quá thấp.</li>
+</ul></li>
+</ol>
+</div></section><div data-l="en"><h2>What this note covers</h2>
+<p>Earlier notes checked one calculation at a time. A flowsheet links many units, and the links hide errors.</p>
+<p>The example is an ammonia air stripper. I computed the hand model in Python and looked at what it leaves out.</p>
+
+<h2>The tools</h2>
+<ul>
+<li>DWSIM: the SourceForge page calls it an open source, CAPE-OPEN compliant chemical process simulator for Windows, Linux and macOS, with steady-state and dynamic modes, a unit operations library and a 400+ compound library. The repository README says GPL version 3.</li>
+<li>DWSIM Pro: the same page calls it a commercial sibling built on open-source software.</li>
+<li>Thermo (Python): open-source package for chemical constants, properties and phase equilibrium. MIT licence.</li>
+<li>Henry's law constants: the Sander compilation, at henrys-law.org.</li>
+</ul>
+<p>I read the DWSIM README and its SourceForge page, and the Thermo README and licence. I did not open the DWSIM manuals or its column models.</p>
+<p>I did not install DWSIM. This session had no .NET runtime and the download host was blocked. The numbers below come from my own Python, and any DWSIM run you make should be compared with them.</p>
+
+<h2>Example: the hand model of an ammonia stripper</h2>
+<p>Water at pH 11.5 and 25 °C, clean air, a packed tower with counterflow, and 90 % removal of ammonia nitrogen. The water is dilute, so Henry's law is a straight line and the feed concentration does not matter.</p>
+<ol>
+<li>Only free NH3 strips. At pH 11.5 the free share is 0.9945. The pKa formula is from my background knowledge and I did not check it against a source.</li>
+<li>Sander lists kH = 0.59 mol/(m³ Pa) at 25 °C with a temperature coefficient of 4,200 K. Converted, H = 1 / (kH R T) = 6.84 × 10<sup>−4</sup> as gas concentration over water concentration.</li>
+<li>With infinite stages, the least air is the removal divided by H<sub>eff</sub>: 0.9 / 0.000680 = 1,324 m³ of air per m³ of water.</li>
+<li>For a real tower, the Kremser equation gives removal = (S<sup>N+1</sup> − S) / (S<sup>N+1</sup> − 1), with S = H<sub>eff</sub> × air/water.</li>
+</ol>
+<p>The search summary did not print the unit of 0.59. I assumed Sander's usual mol/(m³ Pa). The answer fits my memory of about 60 mol/L per atm and of design ratios in the thousands, but I did not confirm the unit on the page.</p>
+
+<h2>What one Henry constant leaves out</h2>
+<p>The air takes water vapour with it, and the water cools. Colder water holds ammonia more tightly, so the constant drops as the tower runs.</p>
+<p>I added an energy balance. The air enters with the humidity given and leaves saturated at the outlet water temperature. That is a crude assumption and I did not test it against a tower.</p>
+<pre data-notranslate><code>import math
+from thermo import Chemical
+
+R, T0, KH0, C = 8.314, 298.15, 0.59, 4200.0      # Sander compilation: kH 0.59 mol/(m3 Pa) at 25 C, C = 4200 K
+
+def h_nh3(tc):                                    # gas conc / water conc for the NH3 species, dimensionless
+    t = tc + 273.15
+    return 1 / (KH0 * math.exp(C * (1 / t - 1 / T0)) * R * t)
+
+def frac_nh3(ph, tc):                             # free NH3 share of total ammonia N, background pKa formula
+    return 1 / (1 + 10 ** (0.09018 + 2729.92 / (tc + 273.15) - ph))
+
+def h_eff(tc, ph):                                # gas NH3 conc per unit of total ammonia N in the water
+    return frac_nh3(ph, tc) * h_nh3(tc)
+
+def stages(S, removal):                           # Kremser, clean air, countercurrent, S = H G/L &gt; removal
+    r = 1 / (1 - removal)
+    return math.log(r * (1 - 1 / S) + 1 / S) / math.log(S)
+
+def removal(S, n):
+    return (S ** (n + 1) - S) / (S ** (n + 1) - 1)
+
+print("H at 25 C", round(h_nh3(25), 6), " NH3 share at pH 11.5", round(frac_nh3(11.5, 25), 4))
+print("\ntemp C  H_eff   least air for 90 % removal, m3 air per m3 water")
+for tc in (10, 15, 25, 35):
+    print(f"{tc:6d} {h_eff(tc, 11.5):8.6f} {0.9 / h_eff(tc, 11.5):8.0f}")
+
+he = h_eff(25, 11.5)
+print("\nair/water  S     stages for 90 %   removal with 6 stages")
+for gl in (1500, 2000, 3000, 4000):
+    S = he * gl
+    print(f"{gl:9d} {S:5.2f} {stages(S, 0.9):12.2f} {removal(S, 6) * 100:18.1f} %")
+
+def psat(tc):                                     # Antoine, water, 1 to 100 C, mmHg to Pa
+    return 10 ** (8.07131 - 1730.63 / (233.426 + tc)) * 133.322
+print("\nvapour pressure of water, Pa: Antoine vs thermo")
+for tc in (15, 25, 35):
+    print(tc, round(psat(tc)), round(Chemical("water", T=tc + 273.15).Psat))
+
+def wsat(tc): p = psat(tc); return 0.622 * p / (101325 - p)
+def hair(tc, w): return 1.006 * tc + w * (2501 + 1.86 * tc)
+
+def water_out(gl, tw, ta, rh):                    # air leaves saturated at the water outlet temperature
+    gd = gl * 1.17                                # kg dry air per m3 water
+    hin = hair(ta, rh * wsat(ta))
+    lo, hi = 0.0, tw
+    for _ in range(60):
+        t = (lo + hi) / 2
+        taken = gd * (hair(t, wsat(t)) - hin)     # kJ the air takes from one m3 of water
+        given = 1000 * 4.18 * (tw - t)            # kJ the water gives up
+        lo, hi = (lo, t) if taken &gt; given else (t, hi)
+    return lo
+
+print("\ncase              air/water  water out C  mean C  S at mean  removal with 6 stages  air for 90 % at mean T")
+for name, tw, ta, rh in (("summer 25/25/50%", 25, 25, 0.5), ("winter 12/5/80%", 12, 5, 0.8)):
+    gl = 3000
+    tout = water_out(gl, tw, ta, rh)
+    tm = (tw + tout) / 2
+    S = h_eff(tm, 11.5) * gl
+    print(f"{name:17s} {gl:8d} {tout:11.1f} {tm:7.1f} {S:10.2f} {removal(S, 6) * 100:17.1f} % {0.9 / h_eff(tm, 11.5):16.0f}")</code></pre>
+<p>It printed:</p>
+<pre data-notranslate><code>H at 25 C 0.000684  NH3 share at pH 11.5 0.9945
+
+temp C  H_eff   least air for 90 % removal, m3 air per m3 water
+    10 0.000336     2681
+    15 0.000429     2098
+    25 0.000680     1324
+    35 0.001042      864
+
+air/water  S     stages for 90 %   removal with 6 stages
+     1500  1.02         8.21               86.5 %
+     2000  1.36         3.96               95.3 %
+     3000  2.04         2.41               99.3 %
+     4000  2.72         1.90               99.8 %
+
+vapour pressure of water, Pa: Antoine vs thermo
+15 1698 1706
+25 3158 3170
+35 5609 5629
+
+case              air/water  water out C  mean C  S at mean  removal with 6 stages  air for 90 % at mean T
+summer 25/25/50%      3000        19.9    22.4       1.82              98.7 %             1485
+winter 12/5/80%       3000         6.8     9.4       0.98              84.6 %             2767</code></pre>
+<ul>
+<li>At 25 °C the least air for 90 % is 1,324 m³/m³. At 10 °C it is 2,681, about twice as much.</li>
+<li>When S is below 0.9, no tower height reaches 90 %. At 1,500 m³/m³, S is 1.02 and 6 stages give only 86.5 %.</li>
+<li>In summer the water leaves at 19.9 °C and six stages still give 98.7 %.</li>
+<li>In winter (12 °C water, 5 °C air at 80 % RH) the water leaves at 6.8 °C. S at the mean temperature falls to 0.98 and six stages give 84.6 %. The same tower and air flow miss the target.</li>
+<li>About 15.8 kg of water per m³ evaporates in the summer case. That is 1.6 % of the flow.</li>
+</ul>
+<p>Antoine constants for water vapour pressure (from my memory, 1 to 100 °C) agree with Thermo within 0.5 % at the three temperatures I tried.</p>
+
+<h2>What a simulator adds</h2>
+<p>A flowsheet simulator handles these in one model. This is my view from how such programs are described, not something I tested in DWSIM.</p>
+<ul>
+<li>It solves the energy balance with the mass balance, so the cooling above comes out by itself.</li>
+<li>It uses a thermodynamic model for the liquid. For ammonia, and more for solvents like IPA that do not behave ideally, that matters.</li>
+<li>It links units. A stripper, a scrubber and a heat exchanger can share one set of streams.</li>
+</ul>
+<p>Use the hand model as the test. If DWSIM returns a different air ratio, find out which of the two made an assumption the other did not.</p>
+
+<h2>How to audit a simulator result</h2>
+<ol>
+<li>Check the feed: flow, temperature, pH or composition, and units.</li>
+<li>Read which property package the flowsheet uses, and why.</li>
+<li>Compare the required air with your hand value. It should be at least the hand value, and close to it when the stages are many.</li>
+<li>Check the outlet water temperature against your energy balance.</li>
+<li>Check that mass closes: ammonia in equals ammonia in the water plus in the air.</li>
+<li>Change one input, for example the temperature, and see that the result moves the way the hand model says.</li>
+</ol>
+
+<h2>Mistakes I made, and ones to expect</h2>
+<ul>
+<li>My first energy balance returned 0 °C for the water outlet. The bisection had its test the wrong way round. A result at the edge of the search range is a flag.</li>
+<li>To expect: using 0.59 as if it were the dimensionless H. The air ratio then comes out as 1.5 m³/m³, about 900 times too small.</li>
+<li>Henry's constants come in several forms. Check whether a table gives solubility or volatility, and the unit.</li>
+<li>To expect: the temperature coefficient belongs to the solubility constant. Applied to H with the same sign, it makes cold water strip better.</li>
+<li>My first pass ignored the free-ammonia share. At pH 10 it is 0.85 and the air need goes up by 17 %.</li>
+</ul>
+
+<h2>Open and licensed tools</h2>
+<p>DWSIM and Thermo are free to use and the source is public. DWSIM Pro and other commercial simulators exist. I did not open their documentation, so I say nothing about what they do.</p>
+<p>My view, not a finding: an open simulator suits checks and small flowsheets. A licensed one suits work where a client or a vendor already exchanges files in that format and wants support.</p>
+
+<h2>Checklist for a stripping or degassing calculation</h2>
+<ol>
+<li>Write the hand model first, with a Henry constant whose unit you confirmed.</li>
+<li>Add the temperature effect. Run the winter case.</li>
+<li>Decide the pH, and get the free share.</li>
+<li>Build the flowsheet in the simulator and compare the air ratio.</li>
+<li>Explain any gap larger than 10 %.</li>
+<li>Keep the hand script and the simulator file together.</li>
+</ol>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>Write a Python script for a countercurrent packed air stripper that removes ammonia from water.
+Inputs: 90 % removal, pH 11.5, water at 25 C, clean air. Henry constant: kH 0.59 mol/(m3 Pa) at 25 C
+with a temperature coefficient of 4200 K. Convert it to the dimensionless gas/water form in a comment, and say which unit you assumed.
+Use the Kremser equation for the stages. Print the least air to water ratio in m3 per m3.
+Then add an energy balance for the water cooling, with air at 25 C and 50 % RH leaving saturated.
+Use only functions from the standard library, numpy and scipy, and show me each formula.</code></pre>
+<p>Run its script and compare the first two tables with the output above. If it gives 1,324 m³/m³, its Henry conversion is right.</p>
+
+<h2>Next step</h2>
+<p>Install DWSIM, build a single stripper with the conditions above, and compare its air ratio with 1,324 m³/m³. Note 13 moves to drawings: <a href="ai-13-pid-review.html">P&amp;ID and drawing review</a>.</p>
+</div><div data-l="zh-TW"><h2>本篇內容</h2>
+<p>前幾篇一次檢查一項計算。流程圖把許多單元連在一起，連接處會藏住錯誤。</p>
+<p>範例是氨的空氣汽提塔。我用 Python 算出手算模型，並看它漏掉了什麼。</p>
+
+<h2>工具</h2>
+<ul>
+<li>DWSIM：SourceForge 頁面稱它是開源、符合 CAPE-OPEN 的化工製程模擬器，可在 Windows、Linux 與 macOS 執行，有穩態與動態模式、單元操作程式庫與 400 種以上的化合物庫。程式庫的 README 寫的是 GPL 第 3 版。</li>
+<li>DWSIM Pro：同一頁稱它是建立在開源軟體之上的商用姊妹產品。</li>
+<li>Thermo（Python）：開源套件，提供化學常數、物性與相平衡計算。MIT 授權。</li>
+<li>亨利定律常數：Sander 彙編，在 henrys-law.org。</li>
+</ul>
+<p>我讀了 DWSIM 的 README 與它的 SourceForge 頁面，以及 Thermo 的 README 與授權檔。我沒有打開 DWSIM 的手冊或它的塔模型。</p>
+<p>我沒有安裝 DWSIM。本次作業環境沒有 .NET 執行環境，下載主機也被封鎖。下面的數字來自我自己的 Python，你做的任何 DWSIM 執行都應該與它們比對。</p>
+
+<h2>範例：氨汽提塔的手算模型</h2>
+<p>水的 pH 為 11.5、25 °C，用乾淨空氣，逆流填充塔，氨氮去除 90 %。水很稀，所以亨利定律是一條直線，進水濃度不影響結果。</p>
+<ol>
+<li>只有游離 NH3 會被汽提。在 pH 11.5 時游離比例是 0.9945。pKa 公式來自我的背景知識，我沒有對照來源查證。</li>
+<li>Sander 列出 25 °C 時 kH = 0.59 mol/(m³ Pa)，溫度係數為 4,200 K。換算後 H = 1 / (kH R T) = 6.84 × 10<sup>−4</sup>，為氣相濃度除以水相濃度。</li>
+<li>級數無限時，最少空氣量是去除率除以 H<sub>eff</sub>：0.9 / 0.000680 = 每 m³ 水 1,324 m³ 空氣。</li>
+<li>實際的塔用 Kremser 方程式：去除率 = (S<sup>N+1</sup> − S) / (S<sup>N+1</sup> − 1)，其中 S = H<sub>eff</sub> × 空氣水比。</li>
+</ol>
+<p>搜尋摘要沒有印出 0.59 的單位。我假設是 Sander 慣用的 mol/(m³ Pa)。這個答案符合我記憶中每大氣壓約 60 mol/L，也符合數千量級的設計比值，但我沒有在頁面上確認單位。</p>
+
+<h2>單一亨利常數漏掉什麼</h2>
+<p>空氣會帶走水蒸氣，水會變冷。較冷的水把氨抓得更緊，所以塔運轉時常數會下降。</p>
+<p>我加了能量平衡。空氣以給定的濕度進入，並在出水溫度下飽和離開。這個假設很粗略，我沒有用實際的塔測試過。</p>
+<pre data-notranslate><code>import math
+from thermo import Chemical
+
+R, T0, KH0, C = 8.314, 298.15, 0.59, 4200.0      # Sander compilation: kH 0.59 mol/(m3 Pa) at 25 C, C = 4200 K
+
+def h_nh3(tc):                                    # gas conc / water conc for the NH3 species, dimensionless
+    t = tc + 273.15
+    return 1 / (KH0 * math.exp(C * (1 / t - 1 / T0)) * R * t)
+
+def frac_nh3(ph, tc):                             # free NH3 share of total ammonia N, background pKa formula
+    return 1 / (1 + 10 ** (0.09018 + 2729.92 / (tc + 273.15) - ph))
+
+def h_eff(tc, ph):                                # gas NH3 conc per unit of total ammonia N in the water
+    return frac_nh3(ph, tc) * h_nh3(tc)
+
+def stages(S, removal):                           # Kremser, clean air, countercurrent, S = H G/L &gt; removal
+    r = 1 / (1 - removal)
+    return math.log(r * (1 - 1 / S) + 1 / S) / math.log(S)
+
+def removal(S, n):
+    return (S ** (n + 1) - S) / (S ** (n + 1) - 1)
+
+print("H at 25 C", round(h_nh3(25), 6), " NH3 share at pH 11.5", round(frac_nh3(11.5, 25), 4))
+print("\ntemp C  H_eff   least air for 90 % removal, m3 air per m3 water")
+for tc in (10, 15, 25, 35):
+    print(f"{tc:6d} {h_eff(tc, 11.5):8.6f} {0.9 / h_eff(tc, 11.5):8.0f}")
+
+he = h_eff(25, 11.5)
+print("\nair/water  S     stages for 90 %   removal with 6 stages")
+for gl in (1500, 2000, 3000, 4000):
+    S = he * gl
+    print(f"{gl:9d} {S:5.2f} {stages(S, 0.9):12.2f} {removal(S, 6) * 100:18.1f} %")
+
+def psat(tc):                                     # Antoine, water, 1 to 100 C, mmHg to Pa
+    return 10 ** (8.07131 - 1730.63 / (233.426 + tc)) * 133.322
+print("\nvapour pressure of water, Pa: Antoine vs thermo")
+for tc in (15, 25, 35):
+    print(tc, round(psat(tc)), round(Chemical("water", T=tc + 273.15).Psat))
+
+def wsat(tc): p = psat(tc); return 0.622 * p / (101325 - p)
+def hair(tc, w): return 1.006 * tc + w * (2501 + 1.86 * tc)
+
+def water_out(gl, tw, ta, rh):                    # air leaves saturated at the water outlet temperature
+    gd = gl * 1.17                                # kg dry air per m3 water
+    hin = hair(ta, rh * wsat(ta))
+    lo, hi = 0.0, tw
+    for _ in range(60):
+        t = (lo + hi) / 2
+        taken = gd * (hair(t, wsat(t)) - hin)     # kJ the air takes from one m3 of water
+        given = 1000 * 4.18 * (tw - t)            # kJ the water gives up
+        lo, hi = (lo, t) if taken &gt; given else (t, hi)
+    return lo
+
+print("\ncase              air/water  water out C  mean C  S at mean  removal with 6 stages  air for 90 % at mean T")
+for name, tw, ta, rh in (("summer 25/25/50%", 25, 25, 0.5), ("winter 12/5/80%", 12, 5, 0.8)):
+    gl = 3000
+    tout = water_out(gl, tw, ta, rh)
+    tm = (tw + tout) / 2
+    S = h_eff(tm, 11.5) * gl
+    print(f"{name:17s} {gl:8d} {tout:11.1f} {tm:7.1f} {S:10.2f} {removal(S, 6) * 100:17.1f} % {0.9 / h_eff(tm, 11.5):16.0f}")</code></pre>
+<p>輸出如下：</p>
+<pre data-notranslate><code>H at 25 C 0.000684  NH3 share at pH 11.5 0.9945
+
+temp C  H_eff   least air for 90 % removal, m3 air per m3 water
+    10 0.000336     2681
+    15 0.000429     2098
+    25 0.000680     1324
+    35 0.001042      864
+
+air/water  S     stages for 90 %   removal with 6 stages
+     1500  1.02         8.21               86.5 %
+     2000  1.36         3.96               95.3 %
+     3000  2.04         2.41               99.3 %
+     4000  2.72         1.90               99.8 %
+
+vapour pressure of water, Pa: Antoine vs thermo
+15 1698 1706
+25 3158 3170
+35 5609 5629
+
+case              air/water  water out C  mean C  S at mean  removal with 6 stages  air for 90 % at mean T
+summer 25/25/50%      3000        19.9    22.4       1.82              98.7 %             1485
+winter 12/5/80%       3000         6.8     9.4       0.98              84.6 %             2767</code></pre>
+<ul>
+<li>25 °C 時，去除 90 % 的最少空氣量是 1,324 m³/m³。10 °C 時是 2,681，大約兩倍。</li>
+<li>S 低於 0.9 時，不論塔多高都達不到 90 %。在 1,500 m³/m³ 時 S 是 1.02，6 級只有 86.5 %。</li>
+<li>夏季出水溫度為 19.9 °C，六級仍可達 98.7 %。</li>
+<li>冬季（12 °C 的水，5 °C、相對濕度 80 % 的空氣）出水溫度為 6.8 °C。平均溫度下的 S 降到 0.98，六級只有 84.6 %。同一座塔、同一空氣量，達不到目標。</li>
+<li>夏季情境中每 m³ 水約蒸發 15.8 kg，占流量的 1.6 %。</li>
+</ul>
+<p>水蒸氣壓的 Antoine 常數（來自我的記憶，適用 1 到 100 °C）在我試的三個溫度下與 Thermo 相差不到 0.5 %。</p>
+
+<h2>模擬器多做了什麼</h2>
+<p>流程圖模擬器在同一個模型裡處理這些事。這是我根據這類程式的說明所形成的看法，沒有在 DWSIM 中測試。</p>
+<ul>
+<li>它把能量平衡與質量平衡一起解，所以上面的降溫會自己算出來。</li>
+<li>它對液相使用熱力學模型。對氨而言，對 IPA 這類不理想的溶劑更是如此，這很重要。</li>
+<li>它把各單元連起來。汽提塔、洗滌塔與熱交換器可以共用同一組流股。</li>
+</ul>
+<p>把手算模型當作測試。如果 DWSIM 回傳不同的空氣比，找出兩者之中哪一個做了另一個沒做的假設。</p>
+
+<h2>如何檢核模擬器的結果</h2>
+<ol>
+<li>檢查進料：流量、溫度、pH 或組成，以及單位。</li>
+<li>讀出流程圖用的是哪個物性套件，以及為什麼。</li>
+<li>把所需空氣量與你的手算值比較。它至少要等於手算值，級數很多時會很接近。</li>
+<li>把出水溫度與你的能量平衡比較。</li>
+<li>檢查質量是否閉合：進入的氨等於水中的氨加空氣中的氨。</li>
+<li>改變一個輸入，例如溫度，看結果是否如手算模型所說的方向移動。</li>
+</ol>
+
+<h2>我犯過的錯，以及要預期的錯</h2>
+<ul>
+<li>我的第一版能量平衡回傳出水 0 °C。二分法的判斷寫反了。結果落在搜尋範圍的邊界，就是一個警訊。</li>
+<li>要預期：把 0.59 當成無因次的 H。這樣空氣比會變成 1.5 m³/m³，小了約 900 倍。</li>
+<li>亨利常數有多種形式。要檢查表格給的是溶解度還是揮發度，以及單位。</li>
+<li>要預期：溫度係數屬於溶解度常數。若以相同符號套用在 H 上，會讓冷水的汽提效果變好。</li>
+<li>我第一次計算忽略了游離氨的比例。在 pH 10 時它是 0.85，空氣需求增加 17 %。</li>
+</ul>
+
+<h2>開源與商用工具</h2>
+<p>DWSIM 與 Thermo 可免費使用，原始碼公開。也有 DWSIM Pro 與其他商用模擬器。我沒有打開它們的文件，所以不評論它們能做什麼。</p>
+<p>我的看法，不是查證的結果：開源模擬器適合檢核與小型流程圖。如果客戶或廠商已經用某種格式交換檔案，並且需要支援，則適合商用的。</p>
+
+<h2>汽提或脫氣計算的檢查清單</h2>
+<ol>
+<li>先寫手算模型，亨利常數要用你確認過單位的值。</li>
+<li>加入溫度效應。跑冬季情境。</li>
+<li>決定 pH，並求出游離比例。</li>
+<li>在模擬器中建流程圖，比較空氣比。</li>
+<li>大於 10 % 的差距都要解釋。</li>
+<li>把手算程式與模擬器檔案放在一起。</li>
+</ol>
+
+<h2>可以起手的提示詞</h2>
+<pre data-notranslate><code>Write a Python script for a countercurrent packed air stripper that removes ammonia from water.
+Inputs: 90 % removal, pH 11.5, water at 25 C, clean air. Henry constant: kH 0.59 mol/(m3 Pa) at 25 C
+with a temperature coefficient of 4200 K. Convert it to the dimensionless gas/water form in a comment, and say which unit you assumed.
+Use the Kremser equation for the stages. Print the least air to water ratio in m3 per m3.
+Then add an energy balance for the water cooling, with air at 25 C and 50 % RH leaving saturated.
+Use only functions from the standard library, numpy and scipy, and show me each formula.</code></pre>
+<p>執行它的程式，把前兩張表與上面的輸出比對。如果它給 1,324 m³/m³，它的亨利常數換算就是對的。</p>
+
+<h2>下一步</h2>
+<p>安裝 DWSIM，用上面的條件建一座汽提塔，把它的空氣比與 1,324 m³/m³ 比較。第 13 篇轉到圖面：<a href="ai-13-pid-review.html">P&amp;ID 與圖面審查</a>。</p>
+</div><div data-l="vi"><h2>Nội dung bài này</h2>
+<p>Các bài trước kiểm tra từng phép tính một. Sơ đồ công nghệ nối nhiều thiết bị với nhau, và chỗ nối che giấu lỗi.</p>
+<p>Ví dụ là tháp tách amoniac bằng không khí. Tôi tính mô hình tay bằng Python và xem nó bỏ sót gì.</p>
+
+<h2>Công cụ</h2>
+<ul>
+<li>DWSIM: trang SourceForge gọi nó là phần mềm mô phỏng quy trình hóa học mã nguồn mở, tuân thủ CAPE-OPEN, chạy trên Windows, Linux và macOS, có chế độ ổn định và động, thư viện thiết bị và thư viện hơn 400 hợp chất. README của kho mã ghi GPL phiên bản 3.</li>
+<li>DWSIM Pro: cùng trang gọi đây là bản thương mại anh em, xây trên phần mềm mã nguồn mở.</li>
+<li>Thermo (Python): gói mã nguồn mở cho hằng số hóa học, tính chất và cân bằng pha. Giấy phép MIT.</li>
+<li>Hằng số định luật Henry: bản tổng hợp của Sander, tại henrys-law.org.</li>
+</ul>
+<p>Tôi đã đọc README của DWSIM và trang SourceForge của nó, cùng README và giấy phép của Thermo. Tôi không mở sách hướng dẫn DWSIM hay các mô hình tháp của nó.</p>
+<p>Tôi không cài DWSIM. Phiên này không có môi trường chạy .NET và máy chủ tải về bị chặn. Các số dưới đây đến từ Python của tôi, và mọi lần chạy DWSIM của bạn nên được so với chúng.</p>
+
+<h2>Ví dụ: mô hình tính tay của tháp tách amoniac</h2>
+<p>Nước ở pH 11.5 và 25 °C, không khí sạch, tháp đệm ngược dòng, loại bỏ 90 % nitơ amoniac. Nước loãng nên định luật Henry là một đường thẳng và nồng độ đầu vào không ảnh hưởng.</p>
+<ol>
+<li>Chỉ NH3 tự do mới bị tách. Ở pH 11.5 tỷ lệ tự do là 0.9945. Công thức pKa lấy từ kiến thức nền của tôi và tôi chưa đối chiếu với nguồn.</li>
+<li>Sander ghi kH = 0.59 mol/(m³ Pa) ở 25 °C với hệ số nhiệt độ 4,200 K. Sau khi đổi, H = 1 / (kH R T) = 6.84 × 10<sup>−4</sup>, là nồng độ pha khí chia cho nồng độ pha nước.</li>
+<li>Với số bậc vô hạn, lượng không khí tối thiểu là hiệu suất chia cho H<sub>eff</sub>: 0.9 / 0.000680 = 1,324 m³ không khí trên mỗi m³ nước.</li>
+<li>Với tháp thật, phương trình Kremser cho hiệu suất = (S<sup>N+1</sup> − S) / (S<sup>N+1</sup> − 1), với S = H<sub>eff</sub> × tỷ lệ khí/nước.</li>
+</ol>
+<p>Bản tóm tắt tìm kiếm không in đơn vị của 0.59. Tôi giả định mol/(m³ Pa), đơn vị thường dùng của Sander. Kết quả khớp với trí nhớ của tôi về khoảng 60 mol/L trên atm và với các tỷ lệ thiết kế cỡ hàng nghìn, nhưng tôi chưa xác nhận đơn vị trên trang.</p>
+
+<h2>Một hằng số Henry bỏ sót gì</h2>
+<p>Không khí mang theo hơi nước và nước nguội đi. Nước lạnh giữ amoniac chặt hơn, nên hằng số giảm khi tháp chạy.</p>
+<p>Tôi thêm một cân bằng năng lượng. Không khí vào với độ ẩm đã cho và ra bão hòa ở nhiệt độ nước ra. Đây là giả định thô và tôi chưa thử với một tháp thật.</p>
+<pre data-notranslate><code>import math
+from thermo import Chemical
+
+R, T0, KH0, C = 8.314, 298.15, 0.59, 4200.0      # Sander compilation: kH 0.59 mol/(m3 Pa) at 25 C, C = 4200 K
+
+def h_nh3(tc):                                    # gas conc / water conc for the NH3 species, dimensionless
+    t = tc + 273.15
+    return 1 / (KH0 * math.exp(C * (1 / t - 1 / T0)) * R * t)
+
+def frac_nh3(ph, tc):                             # free NH3 share of total ammonia N, background pKa formula
+    return 1 / (1 + 10 ** (0.09018 + 2729.92 / (tc + 273.15) - ph))
+
+def h_eff(tc, ph):                                # gas NH3 conc per unit of total ammonia N in the water
+    return frac_nh3(ph, tc) * h_nh3(tc)
+
+def stages(S, removal):                           # Kremser, clean air, countercurrent, S = H G/L &gt; removal
+    r = 1 / (1 - removal)
+    return math.log(r * (1 - 1 / S) + 1 / S) / math.log(S)
+
+def removal(S, n):
+    return (S ** (n + 1) - S) / (S ** (n + 1) - 1)
+
+print("H at 25 C", round(h_nh3(25), 6), " NH3 share at pH 11.5", round(frac_nh3(11.5, 25), 4))
+print("\ntemp C  H_eff   least air for 90 % removal, m3 air per m3 water")
+for tc in (10, 15, 25, 35):
+    print(f"{tc:6d} {h_eff(tc, 11.5):8.6f} {0.9 / h_eff(tc, 11.5):8.0f}")
+
+he = h_eff(25, 11.5)
+print("\nair/water  S     stages for 90 %   removal with 6 stages")
+for gl in (1500, 2000, 3000, 4000):
+    S = he * gl
+    print(f"{gl:9d} {S:5.2f} {stages(S, 0.9):12.2f} {removal(S, 6) * 100:18.1f} %")
+
+def psat(tc):                                     # Antoine, water, 1 to 100 C, mmHg to Pa
+    return 10 ** (8.07131 - 1730.63 / (233.426 + tc)) * 133.322
+print("\nvapour pressure of water, Pa: Antoine vs thermo")
+for tc in (15, 25, 35):
+    print(tc, round(psat(tc)), round(Chemical("water", T=tc + 273.15).Psat))
+
+def wsat(tc): p = psat(tc); return 0.622 * p / (101325 - p)
+def hair(tc, w): return 1.006 * tc + w * (2501 + 1.86 * tc)
+
+def water_out(gl, tw, ta, rh):                    # air leaves saturated at the water outlet temperature
+    gd = gl * 1.17                                # kg dry air per m3 water
+    hin = hair(ta, rh * wsat(ta))
+    lo, hi = 0.0, tw
+    for _ in range(60):
+        t = (lo + hi) / 2
+        taken = gd * (hair(t, wsat(t)) - hin)     # kJ the air takes from one m3 of water
+        given = 1000 * 4.18 * (tw - t)            # kJ the water gives up
+        lo, hi = (lo, t) if taken &gt; given else (t, hi)
+    return lo
+
+print("\ncase              air/water  water out C  mean C  S at mean  removal with 6 stages  air for 90 % at mean T")
+for name, tw, ta, rh in (("summer 25/25/50%", 25, 25, 0.5), ("winter 12/5/80%", 12, 5, 0.8)):
+    gl = 3000
+    tout = water_out(gl, tw, ta, rh)
+    tm = (tw + tout) / 2
+    S = h_eff(tm, 11.5) * gl
+    print(f"{name:17s} {gl:8d} {tout:11.1f} {tm:7.1f} {S:10.2f} {removal(S, 6) * 100:17.1f} % {0.9 / h_eff(tm, 11.5):16.0f}")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>H at 25 C 0.000684  NH3 share at pH 11.5 0.9945
+
+temp C  H_eff   least air for 90 % removal, m3 air per m3 water
+    10 0.000336     2681
+    15 0.000429     2098
+    25 0.000680     1324
+    35 0.001042      864
+
+air/water  S     stages for 90 %   removal with 6 stages
+     1500  1.02         8.21               86.5 %
+     2000  1.36         3.96               95.3 %
+     3000  2.04         2.41               99.3 %
+     4000  2.72         1.90               99.8 %
+
+vapour pressure of water, Pa: Antoine vs thermo
+15 1698 1706
+25 3158 3170
+35 5609 5629
+
+case              air/water  water out C  mean C  S at mean  removal with 6 stages  air for 90 % at mean T
+summer 25/25/50%      3000        19.9    22.4       1.82              98.7 %             1485
+winter 12/5/80%       3000         6.8     9.4       0.98              84.6 %             2767</code></pre>
+<ul>
+<li>Ở 25 °C, lượng không khí tối thiểu cho 90 % là 1,324 m³/m³. Ở 10 °C là 2,681, gấp khoảng hai lần.</li>
+<li>Khi S dưới 0.9, không tháp nào đạt 90 % dù cao bao nhiêu. Ở 1,500 m³/m³, S là 1.02 và 6 bậc chỉ đạt 86.5 %.</li>
+<li>Mùa hè nước ra ở 19.9 °C và sáu bậc vẫn đạt 98.7 %.</li>
+<li>Mùa đông (nước 12 °C, không khí 5 °C độ ẩm 80 %) nước ra ở 6.8 °C. S ở nhiệt độ trung bình giảm còn 0.98 và sáu bậc chỉ đạt 84.6 %. Cùng một tháp và lưu lượng khí, không đạt mục tiêu.</li>
+<li>Khoảng 15.8 kg nước trên mỗi m³ bay hơi trong trường hợp mùa hè. Đó là 1.6 % lưu lượng.</li>
+</ul>
+<p>Các hằng số Antoine cho áp suất hơi nước (từ trí nhớ của tôi, dùng cho 1 đến 100 °C) khớp với Thermo trong phạm vi 0.5 % ở ba nhiệt độ tôi thử.</p>
+
+<h2>Phần mềm mô phỏng bổ sung điều gì</h2>
+<p>Phần mềm mô phỏng sơ đồ công nghệ xử lý những việc này trong một mô hình. Đây là nhận định của tôi dựa trên cách các chương trình này được mô tả, tôi chưa thử trong DWSIM.</p>
+<ul>
+<li>Nó giải cân bằng năng lượng cùng cân bằng khối lượng, nên sự làm lạnh ở trên tự ra.</li>
+<li>Nó dùng mô hình nhiệt động cho pha lỏng. Với amoniac, và nhất là các dung môi như IPA không lý tưởng, điều này quan trọng.</li>
+<li>Nó nối các thiết bị. Tháp tách, tháp rửa khí và bộ trao đổi nhiệt có thể dùng chung một bộ dòng.</li>
+</ul>
+<p>Dùng mô hình tính tay làm phép thử. Nếu DWSIM trả về tỷ lệ khí khác, hãy tìm xem bên nào có giả định mà bên kia không có.</p>
+
+<h2>Cách kiểm tra kết quả của phần mềm mô phỏng</h2>
+<ol>
+<li>Kiểm tra dòng vào: lưu lượng, nhiệt độ, pH hoặc thành phần, và đơn vị.</li>
+<li>Đọc xem sơ đồ dùng gói tính chất nào, và vì sao.</li>
+<li>So lượng khí cần với giá trị tính tay. Nó phải tối thiểu bằng giá trị tính tay, và gần với nó khi số bậc lớn.</li>
+<li>So nhiệt độ nước ra với cân bằng năng lượng của bạn.</li>
+<li>Kiểm tra khối lượng có cân bằng không: amoniac vào bằng amoniac trong nước cộng trong khí.</li>
+<li>Đổi một đầu vào, ví dụ nhiệt độ, và xem kết quả có dịch chuyển đúng hướng mô hình tay nói không.</li>
+</ol>
+
+<h2>Lỗi tôi đã mắc, và lỗi nên đề phòng</h2>
+<ul>
+<li>Cân bằng năng lượng đầu tiên của tôi trả về nước ra 0 °C. Phép chia đôi có điều kiện so sánh bị ngược. Kết quả nằm ở biên của khoảng tìm là một dấu hiệu cảnh báo.</li>
+<li>Cần đề phòng: dùng 0.59 như thể đó là H không thứ nguyên. Khi đó tỷ lệ khí ra 1.5 m³/m³, nhỏ hơn khoảng 900 lần.</li>
+<li>Hằng số Henry có nhiều dạng. Kiểm tra xem bảng cho độ hòa tan hay độ bay hơi, và đơn vị.</li>
+<li>Cần đề phòng: hệ số nhiệt độ thuộc về hằng số độ hòa tan. Áp dụng nó cho H với cùng dấu thì nước lạnh lại tách tốt hơn.</li>
+<li>Lần tính đầu tiên tôi bỏ qua tỷ lệ amoniac tự do. Ở pH 10 nó là 0.85 và nhu cầu khí tăng 17 %.</li>
+</ul>
+
+<h2>Công cụ mã nguồn mở và có bản quyền</h2>
+<p>DWSIM và Thermo dùng miễn phí và mã nguồn công khai. Cũng có DWSIM Pro và các phần mềm mô phỏng thương mại khác. Tôi không mở tài liệu của chúng nên không nói gì về khả năng của chúng.</p>
+<p>Nhận định của tôi, không phải kết quả kiểm chứng: phần mềm mã nguồn mở hợp với việc kiểm tra và các sơ đồ nhỏ. Phần mềm có bản quyền hợp với công việc mà khách hàng hoặc nhà cung cấp đã trao đổi tệp theo định dạng đó và cần hỗ trợ.</p>
+
+<h2>Danh sách kiểm tra cho tính toán tách khí hoặc khử khí</h2>
+<ol>
+<li>Viết mô hình tay trước, với hằng số Henry mà bạn đã xác nhận đơn vị.</li>
+<li>Thêm ảnh hưởng của nhiệt độ. Chạy trường hợp mùa đông.</li>
+<li>Chọn pH và lấy tỷ lệ tự do.</li>
+<li>Dựng sơ đồ trong phần mềm mô phỏng và so tỷ lệ khí.</li>
+<li>Giải thích mọi chênh lệch lớn hơn 10 %.</li>
+<li>Giữ mã tính tay và tệp mô phỏng cùng nhau.</li>
+</ol>
+
+<h2>Một câu lệnh để bắt đầu</h2>
+<pre data-notranslate><code>Write a Python script for a countercurrent packed air stripper that removes ammonia from water.
+Inputs: 90 % removal, pH 11.5, water at 25 C, clean air. Henry constant: kH 0.59 mol/(m3 Pa) at 25 C
+with a temperature coefficient of 4200 K. Convert it to the dimensionless gas/water form in a comment, and say which unit you assumed.
+Use the Kremser equation for the stages. Print the least air to water ratio in m3 per m3.
+Then add an energy balance for the water cooling, with air at 25 C and 50 % RH leaving saturated.
+Use only functions from the standard library, numpy and scipy, and show me each formula.</code></pre>
+<p>Chạy mã của nó và so hai bảng đầu với kết quả ở trên. Nếu nó cho 1,324 m³/m³ thì phép đổi hằng số Henry của nó đúng.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Cài DWSIM, dựng một tháp tách với các điều kiện ở trên và so tỷ lệ khí của nó với 1,324 m³/m³. Bài 13 chuyển sang bản vẽ: <a href="ai-13-pid-review.html">rà soát P&amp;ID và bản vẽ</a>.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 13, not yet published.</span><span data-l="zh-TW">解答在第 13 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 13 (chưa đăng).</span></p><ol data-l="en"><li><b>Air ratio.</b> At 25 °C and pH 11.5 with clean air, find the least air to water ratio for 95 % removal, and the theoretical stages needed at 2,500 m³/m³. Use H<sub>eff</sub> = 0.000680.</li><li><b>pH.</b> The free ammonia share at 25 °C is 1 / (1 + 10<sup>(9.25 − pH)</sup>). Find it at pH 10, then the least air ratio for 90 % removal at that pH.</li><li><b>Cold water.</b> Using the note's table, by what factor does the least air ratio for 90 % rise between 25 °C and 10 °C?</li><li><b>Find the bug.</b> An assistant reads kH = 0.59 in the Sander table and computes the least air as 0.9 / 0.59. What number does it get, and what went wrong?</li><li><b>Evaporation.</b> 3,000 m³ of air per m³ of water, at 1.17 kg dry air per m³, enters at 25 °C and 50 % RH and leaves saturated at 19.9 °C. Use the Antoine equation log10 P (mmHg) = 8.07131 − 1730.63 / (233.426 + T °C) and w = 0.622 P / (101,325 − P). How many kg of water evaporate per m³ of water?</li><li><b>Open-ended.</b> A vendor gives you a DWSIM file of a stripping column for a solvent stream. List what you check before you accept its air flow.</li></ol><ol data-l="zh-TW"><li><b>空氣比。</b>在 25 °C、pH 11.5、乾淨空氣下，求去除 95 % 的最少空氣水比，以及在 2,500 m³/m³ 時需要的理論級數。使用 H<sub>eff</sub> = 0.000680。</li><li><b>pH。</b>25 °C 時游離氨比例為 1 / (1 + 10<sup>(9.25 − pH)</sup>)。求 pH 10 時的比例，再求該 pH 下去除 90 % 的最少空氣比。</li><li><b>冷水。</b>使用本篇的表，25 °C 到 10 °C 之間，去除 90 % 的最少空氣比上升了幾倍？</li><li><b>找出錯誤。</b>某個助手在 Sander 表中讀到 kH = 0.59，把最少空氣量算成 0.9 / 0.59。它得到什麼數字，哪裡錯了？</li><li><b>蒸發。</b>每 m³ 水對應 3,000 m³ 空氣，每 m³ 空氣含 1.17 kg 乾空氣，空氣以 25 °C、相對濕度 50 % 進入，在 19.9 °C 飽和離開。使用 Antoine 方程式 log10 P (mmHg) = 8.07131 − 1730.63 / (233.426 + T °C)，以及 w = 0.622 P / (101,325 − P)。每 m³ 水蒸發多少 kg 水？</li><li><b>開放題。</b>廠商給你一份溶劑流股汽提塔的 DWSIM 檔案。列出你在接受它的空氣量之前要檢查的項目。</li></ol><ol data-l="vi"><li><b>Tỷ lệ khí.</b> Ở 25 °C và pH 11.5 với không khí sạch, tìm tỷ lệ khí trên nước tối thiểu để loại bỏ 95 %, và số bậc lý thuyết cần ở 2,500 m³/m³. Dùng H<sub>eff</sub> = 0.000680.</li><li><b>pH.</b> Tỷ lệ amoniac tự do ở 25 °C là 1 / (1 + 10<sup>(9.25 − pH)</sup>). Tìm nó ở pH 10, rồi tìm tỷ lệ khí tối thiểu để loại bỏ 90 % ở pH đó.</li><li><b>Nước lạnh.</b> Dùng bảng trong bài, tỷ lệ khí tối thiểu cho 90 % tăng bao nhiêu lần giữa 25 °C và 10 °C?</li><li><b>Tìm lỗi.</b> Một trợ lý đọc kH = 0.59 trong bảng của Sander và tính lượng khí tối thiểu là 0.9 / 0.59. Nó ra con số nào, và sai ở đâu?</li><li><b>Bay hơi.</b> 3,000 m³ không khí trên mỗi m³ nước, với 1.17 kg không khí khô trên mỗi m³, vào ở 25 °C và độ ẩm 50 % và ra bão hòa ở 19.9 °C. Dùng phương trình Antoine log10 P (mmHg) = 8.07131 − 1730.63 / (233.426 + T °C) và w = 0.622 P / (101,325 − P). Bao nhiêu kg nước bay hơi trên mỗi m³ nước?</li><li><b>Câu mở.</b> Nhà cung cấp đưa bạn một tệp DWSIM của tháp tách cho dòng dung môi. Liệt kê những gì bạn kiểm tra trước khi chấp nhận lưu lượng khí của nó.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/DanWBR/dwsim" rel="noopener" target="_blank">DWSIM repository README (DanWBR/dwsim, GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Read the README through the raw file: steady-state and dynamic process simulator, GPL version 3, runs on Windows, Linux (.NET 8) and macOS. I did not install DWSIM, because the session had no .NET runtime and the download host was blocked. I did not open the manuals or the column models.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://sourceforge.net/projects/dwsim/" rel="noopener" target="_blank">DWSIM on SourceForge</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Read the project page text: CAPE-OPEN compliant, Windows, Linux and macOS, steady-state and dynamic modes, 400+ compounds, licences GPLv3 and LGPLv3, and DWSIM Pro as the commercial sibling. Did not read the documentation or any release notes.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/CalebBell/thermo" rel="noopener" target="_blank">Thermo repository (CalebBell/thermo, GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Read the README and the top of LICENSE.txt: MIT. Installed thermo 0.6.1 with chemicals 1.5.2 and used it only to check the vapour pressure of water. Did not read its documentation.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://henrys-law.org/henry/casrn/7664-41-7" rel="noopener" target="_blank">Henry&#39;s law constants, ammonia (Sander compilation)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Search summary only: the page was not reachable from this session. The summary gave 5.9 × 10^-1 at 298.15 K and a temperature coefficient of 4,200 K, without the unit. I assumed mol/(m³ Pa), the compilation&#39;s usual one. Check the unit on the page before you rely on it.</small></li></ul><p class="pager"><a href="ai-11-networks-stormwater.html">← <span data-l="en">Note 11: previous</span><span data-l="zh-TW">第 11 篇：上一篇</span><span data-l="vi">Bài 11: bài trước</span></a><span class="off"><span data-l="en">Note 13: pending</span><span data-l="zh-TW">第 13 篇：待發布</span><span data-l="vi">Bài 13: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-12" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
