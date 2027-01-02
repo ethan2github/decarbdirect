@@ -1,0 +1,1045 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Networks and stormwater: EPANET, WNTR and SWMM scripting | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 11 of 24</span><span data-l="zh-TW">第 11 篇，共 24 篇</span><span data-l="vi">Bài 11 / 24</span></p><h1><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></h1><p class="lead"><span data-l="en">Script EPANET, WNTR and SWMM from Python. Run a pump outage on a water network and a storm on a small catchment, and check each against a hand calculation. Includes the answers to note 10.</span><span data-l="zh-TW">用 Python 操作 EPANET、WNTR 與 SWMM。對一個供水管網做泵停擺情境，對一個小集水區做降雨情境，並各用手算對照。內含第 10 篇的解答。</span><span data-l="vi">Điều khiển EPANET, WNTR và SWMM bằng Python. Chạy kịch bản dừng bơm trên mạng cấp nước và một trận mưa trên lưu vực nhỏ, mỗi kết quả đối chiếu với phép tính tay. Có đáp án của bài 10.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><a href="ai-05-python-units.html"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></a></li><li><a href="ai-06-mass-balance.html"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></a></li><li><a href="ai-07-hydraulics.html"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></a></li><li><a href="ai-08-membrane-projections.html"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></a></li><li><a href="ai-09-watertap-idaes.html"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></a></li><li><a href="ai-10-qsdsan-biology.html"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></a></li><li><strong><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></strong></li><li><span class="off"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>EPANET models pressurised water networks. SWMM models runoff and storm sewers.</li>
+<li>WNTR and pyswmm drive them from Python, so one model becomes a table of scenarios.</li>
+<li>Check the baseline against a hand calculation before you run any scenarios.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>EPANET 模擬有壓供水管網。SWMM 模擬逕流與雨水下水道。</li>
+<li>WNTR 與 pyswmm 用 Python 驅動它們，一個模型就能變成一張情境表。</li>
+<li>跑任何情境之前，先用手算檢查基準案例。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>EPANET mô phỏng mạng cấp nước có áp. SWMM mô phỏng dòng chảy mặt và cống thoát nước mưa.</li>
+<li>WNTR và pyswmm điều khiển chúng bằng Python, nên một mô hình trở thành một bảng kịch bản.</li>
+<li>Kiểm tra trường hợp cơ sở bằng phép tính tay trước khi chạy bất kỳ kịch bản nào.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-10-qsdsan-biology.html"><span data-l="en">note 10</span><span data-l="zh-TW">第 10 篇</span><span data-l="vi">bài 10</span></a></h2><div data-l="en">
+<p>All numbers below were recomputed in Python.</p>
+<ol>
+<li><b>Alkalinity units.</b> S_ALK is in mg C/L, so 5 mol/m³ × 12 = <b>60 mg C/L</b>.
+<ul>
+<li>Nitrifying 25 g/m³ of ammonium nitrogen uses 0.14 × 25 = 3.5 mol/m³.</li>
+<li>What is left: 5 − 3.5 = <b>1.5 mol/m³</b>.</li>
+</ul></li>
+<li><b>Hand check.</b> Growth rate at DO 2.0: mu = 0.5 × 2.0 / (0.4 + 2.0) = 0.4167 per day.
+<ul>
+<li>The HRT is 3.5 d, so the growth needed is 1 / 3.5 + 0.05 = 0.3357 per day.</li>
+<li>Ammonium = 1.0 × 0.3357 / (0.4167 − 0.3357) = <b>4.15 mg/L</b>.</li>
+<li>Nitrifiers survive when 1 / HRT + 0.05 is below 0.4167. That gives HRT above 2.73 d, so the smallest volume is <b>2,727 m³</b>.</li>
+<li>At that volume the formula gives an infinite ammonium, so a real design needs a good margin above it.</li>
+</ul></li>
+<li><b>Impossible target.</b> At 4,000 m³ the growth needed is 1 / 4 + 0.05 = 0.30 per day.
+<ul>
+<li>No amount of oxygen lifts the growth rate above mu_A = 0.5 per day.</li>
+<li>The lowest ammonium is 1.0 × 0.30 / (0.5 − 0.30) = <b>1.5 mg/L</b>, and DO only approaches it.</li>
+<li>So 1.0 mg/L cannot be reached by raising DO. A longer sludge age can.</li>
+</ul></li>
+<li><b>Nitrogen closure.</b> In: 20,000 × 55 / 1,000 = 1,100 kg/d.
+<ul>
+<li>Effluent: 19,600 × 14 / 1,000 = 274.4 kg/d. Waste sludge: 400 × 620 / 1,000 = 248.0 kg/d.</li>
+<li>Left as N2: 1,100 − 274.4 − 248.0 = <b>577.6 kg/d</b>, which is <b>52.5 %</b> of the influent nitrogen.</li>
+</ul></li>
+<li><b>Find the bug.</b> Two faults.
+<ul>
+<li>DO_ID was not set. The unit looks for S_O2, ASM1 calls it S_O, and the run stops with an undefined component error. I made the same slip in note 10.</li>
+<li>S_ALK = 7 means 7 mg C/L, which is 0.58 mol/m³. At 0.14 mol per gram, that covers about 4.2 g/m³ of nitrified nitrogen (7 / 12 / 0.14), so nitrification stalls early.</li>
+</ul></li>
+<li><b>Open-ended.</b> No single answer. A reasonable split:
+<ul>
+<li>From plant data: flows, influent concentrations, tank volumes, measured DO, temperature and wasting rate.</li>
+<li>At defaults for now: kinetic parameters, until you have test data to replace them.</li>
+<li>For a colleague to review: units, alkalinity, starting state, and whether the model structure matches the plant.</li>
+</ul></li>
+</ol>
+</div><div data-l="zh-TW">
+<p>以下所有數字都用 Python 重算過。</p>
+<ol>
+<li><b>單位。</b>S_ALK 的單位是 mg C/L，所以 5 mol/m³ × 12 = <b>60 mg C/L</b>。
+<ul>
+<li>硝化 25 g/m³ 的氨氮要用 0.14 × 25 = 3.5 mol/m³。</li>
+<li>剩下：5 − 3.5 = <b>1.5 mol/m³</b>。</li>
+</ul></li>
+<li><b>手算檢查。</b>DO 2.0 時的生長速率：mu = 0.5 × 2.0 / (0.4 + 2.0) = 每天 0.4167。
+<ul>
+<li>HRT 為 3.5 d，所以需要的生長速率是 1 / 3.5 + 0.05 = 每天 0.3357。</li>
+<li>氨氮 = 1.0 × 0.3357 / (0.4167 − 0.3357) = <b>4.15 mg/L</b>。</li>
+<li>當 1 / HRT + 0.05 小於 0.4167 時硝化菌能存活。這表示 HRT 要大於 2.73 d，所以最小體積是 <b>2,727 m³</b>。</li>
+<li>在這個體積，公式給出無限大的氨氮，所以實際設計要在它之上留足餘裕。</li>
+</ul></li>
+<li><b>不可能的目標。</b>在 4,000 m³ 時，需要的生長速率是 1 / 4 + 0.05 = 每天 0.30。
+<ul>
+<li>再多的氧也無法把生長速率提高到 mu_A = 每天 0.5 以上。</li>
+<li>最低氨氮是 1.0 × 0.30 / (0.5 − 0.30) = <b>1.5 mg/L</b>，DO 只能趨近它。</li>
+<li>所以提高 DO 無法達到 1.0 mg/L。拉長汙泥齡可以。</li>
+</ul></li>
+<li><b>氮閉合。</b>進入：20,000 × 55 / 1,000 = 1,100 kg/d。
+<ul>
+<li>出水：19,600 × 14 / 1,000 = 274.4 kg/d。廢棄汙泥：400 × 620 / 1,000 = 248.0 kg/d。</li>
+<li>以 N2 離開：1,100 − 274.4 − 248.0 = <b>577.6 kg/d</b>，占進水氮的 <b>52.5 %</b>。</li>
+</ul></li>
+<li><b>找出錯誤。</b>有兩個錯。
+<ul>
+<li>沒有設 DO_ID。這個單元找的是 S_O2，ASM1 叫它 S_O，執行會以未定義組分的錯誤停下。我在第 10 篇犯過同樣的錯。</li>
+<li>S_ALK = 7 是 7 mg C/L，即 0.58 mol/m³。以每克 0.14 mol 計，只夠硝化約 4.2 g/m³ 的氮（7 / 12 / 0.14），所以硝化很早就停擺。</li>
+</ul></li>
+<li><b>開放題。</b>沒有唯一答案。一種合理的分法：
+<ul>
+<li>取自廠內數據：流量、進水濃度、槽體積、實測 DO、溫度與排泥率。</li>
+<li>暫用預設值：動力學參數，直到你有試驗數據可以取代。</li>
+<li>請同事審查：單位、鹼度、起始狀態，以及模型結構是否符合該廠。</li>
+</ul></li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi số dưới đây đều được tính lại bằng Python.</p>
+<ol>
+<li><b>Đơn vị.</b> S_ALK tính bằng mg C/L, nên 5 mol/m³ × 12 = <b>60 mg C/L</b>.
+<ul>
+<li>Nitrat hóa 25 g/m³ nitơ amoni dùng 0.14 × 25 = 3.5 mol/m³.</li>
+<li>Còn lại: 5 − 3.5 = <b>1.5 mol/m³</b>.</li>
+</ul></li>
+<li><b>Kiểm tra bằng tay.</b> Tốc độ sinh trưởng ở DO 2.0: mu = 0.5 × 2.0 / (0.4 + 2.0) = 0.4167 mỗi ngày.
+<ul>
+<li>HRT là 3.5 d, nên tốc độ cần có là 1 / 3.5 + 0.05 = 0.3357 mỗi ngày.</li>
+<li>Amoni = 1.0 × 0.3357 / (0.4167 − 0.3357) = <b>4.15 mg/L</b>.</li>
+<li>Vi khuẩn nitrat hóa sống được khi 1 / HRT + 0.05 nhỏ hơn 0.4167. Tức HRT lớn hơn 2.73 d, nên thể tích nhỏ nhất là <b>2,727 m³</b>.</li>
+<li>Ở thể tích đó công thức cho amoni vô hạn, nên thiết kế thực phải có dư địa tốt phía trên.</li>
+</ul></li>
+<li><b>Mục tiêu bất khả thi.</b> Ở 4,000 m³, tốc độ cần có là 1 / 4 + 0.05 = 0.30 mỗi ngày.
+<ul>
+<li>Thêm bao nhiêu oxy cũng không đưa tốc độ sinh trưởng vượt mu_A = 0.5 mỗi ngày.</li>
+<li>Amoni thấp nhất là 1.0 × 0.30 / (0.5 − 0.30) = <b>1.5 mg/L</b>, và DO chỉ tiến gần tới nó.</li>
+<li>Vì vậy tăng DO không đạt được 1.0 mg/L. Kéo dài tuổi bùn thì được.</li>
+</ul></li>
+<li><b>Cân bằng nitơ.</b> Vào: 20,000 × 55 / 1,000 = 1,100 kg/d.
+<ul>
+<li>Nước ra: 19,600 × 14 / 1,000 = 274.4 kg/d. Bùn thải: 400 × 620 / 1,000 = 248.0 kg/d.</li>
+<li>Thoát ra dưới dạng N2: 1,100 − 274.4 − 248.0 = <b>577.6 kg/d</b>, tức <b>52.5 %</b> nitơ đầu vào.</li>
+</ul></li>
+<li><b>Tìm lỗi.</b> Có hai lỗi.
+<ul>
+<li>Chưa đặt DO_ID. Đơn vị tìm S_O2, ASM1 gọi nó là S_O, và lần chạy dừng với lỗi thành phần chưa định nghĩa. Tôi đã mắc đúng lỗi này ở bài 10.</li>
+<li>S_ALK = 7 nghĩa là 7 mg C/L, tức 0.58 mol/m³. Với 0.14 mol mỗi gam, lượng đó chỉ đủ cho khoảng 4.2 g/m³ nitơ được nitrat hóa (7 / 12 / 0.14), nên nitrat hóa sớm bị đình trệ.</li>
+</ul></li>
+<li><b>Câu mở.</b> Không có đáp án duy nhất. Một cách chia hợp lý:
+<ul>
+<li>Lấy từ số liệu nhà máy: lưu lượng, nồng độ đầu vào, thể tích bể, DO đo được, nhiệt độ và tốc độ xả bùn.</li>
+<li>Tạm để mặc định: các thông số động học, cho đến khi có số liệu thử nghiệm thay thế.</li>
+<li>Nhờ đồng nghiệp xem lại: đơn vị, độ kiềm, trạng thái ban đầu, và cấu trúc mô hình có khớp nhà máy không.</li>
+</ul></li>
+</ol>
+</div></section><div data-l="en"><h2>What this note covers</h2>
+<p>Note 10 ran a biological tank. This note runs two networks: a water distribution system and a storm drain.</p>
+<p>Both follow the same routine. Run the base case, check it by hand, then loop over scenarios.</p>
+
+<h2>The tools</h2>
+<ul>
+<li>EPANET: the OWA-EPANET README calls it an industry-standard program for the hydraulic and water quality behaviour of water distribution pipe networks.</li>
+<li>WNTR (Water Network Tool for Resilience): Python package that builds and changes EPANET-style models, adds events such as leaks, and runs pressure-dependent demand. Revised BSD licence.</li>
+<li>SWMM: the US EPA's dynamic rainfall-runoff and drainage model. Its README says the C source is in the public domain.</li>
+<li>pyswmm: Python wrappers for SWMM5, BSD-2 licence.</li>
+</ul>
+<p>I read the READMEs of the three repositories and the top of the WNTR and pyswmm licence files. WNTR's own documentation site was not reachable from this session.</p>
+<p>WNTR calls an EPANET engine that ships with the package. I did not check which version.</p>
+
+<h2>Install</h2>
+<p>I used a fresh virtual environment on Python 3.13 and ran <code>pip install wntr pyswmm</code>. That gave WNTR 1.5.0, pyswmm 2.2.0 and swmm-toolkit 0.17.0.</p>
+<ul>
+<li><code>import wntr</code> failed with "No module named six". Running <code>pip install six</code> fixed it. The package metadata did not list it.</li>
+<li>The pyswmm README badge lists Python 3.10 to 3.12. It ran fine on 3.13 here.</li>
+</ul>
+
+<h2>Example 1: check the network before you scenario it</h2>
+<p>WNTR ships the example network Net1. It has 11 nodes, 13 links, one reservoir, one pump and one tank, run over 24 hours with Hazen-Williams friction. Two controls switch the pump on below 33.5 m of tank level and off above 42.7 m.</p>
+<p>Three checks on the base case:</p>
+<ol>
+<li>Pump flow must equal junction demand plus flow into the tank.</li>
+<li>The head loss in a few pipes must match the Hazen-Williams formula.</li>
+<li>The EPANET engine and WNTR's own simulator should agree.</li>
+</ol>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import wntr
+
+def load():
+    return wntr.network.WaterNetworkModel(wntr.__path__[0] + "/library/networks/Net1.inp")
+
+wn = load()
+print(wn.describe(level=0), wn.options.hydraulic.headloss, wn.options.hydraulic.demand_model)
+res = wntr.sim.EpanetSimulator(wn).run_sim()
+q, h, d = res.link["flowrate"], res.node["head"], res.node["demand"]
+
+print("hour  junction demand  pump flow  into tank   (L/s)")
+for hr in (0, 6, 12):
+    t = hr * 3600
+    dem = d.loc[t, wn.junction_name_list].sum() * 1000
+    print(f"{hr:4d} {dem:15.2f} {q.loc[t, '9'] * 1000:10.2f} {d.loc[t, '2'] * 1000:10.2f}")
+
+def hazen_williams(pipe, Q):        # SI form: Q in m3/s, result in m
+    return 10.67 * pipe.length * abs(Q) ** 1.852 / (pipe.roughness ** 1.852 * pipe.diameter ** 4.87)
+
+print("pipe  Q L/s   EPANET dH m   hand dH m")
+t = 12 * 3600
+for name in ("10", "11", "12", "111", "122"):
+    pipe = wn.get_link(name)
+    Q = q.loc[t, name]
+    dH = abs(h.loc[t, pipe.start_node_name] - h.loc[t, pipe.end_node_name])
+    print(f"{name:&gt;4} {Q * 1000:7.2f} {dH:12.3f} {hazen_williams(pipe, Q):12.3f}")
+
+other = wntr.sim.WNTRSimulator(load()).run_sim()
+print("EPANET vs WNTR simulator, largest pressure difference:",
+      f"{float((res.node['pressure'] - other.node['pressure']).abs().max().max()):.5f} m")</code></pre>
+<p>It printed:</p>
+<pre data-notranslate><code>{'Nodes': 11, 'Links': 13, 'Patterns': 1, 'Curves': 1, 'Sources': 0, 'Controls': 2} H-W DDA
+hour  junction demand  pump flow  into tank   (L/s)
+   0           69.40     117.74      48.34
+   6          111.04     114.39       3.35
+  12           69.40     110.85      41.45
+pipe  Q L/s   EPANET dH m   hand dH m
+  10  110.85        5.212        5.209
+  11   72.47        4.045        4.042
+  12    8.46        0.391        0.390
+ 111   28.92        3.802        3.797
+ 122    3.86        1.100        1.099
+EPANET vs WNTR simulator, largest pressure difference: 0.00008 m</code></pre>
+<ul>
+<li>At hour 0: 69.40 + 48.34 = 117.74 L/s. The balance closes at all three hours.</li>
+<li>Head losses agree within 0.1 %. EPANET gives 5.212 m where the formula gives 5.209 m. I did not trace the small gap.</li>
+<li>The two simulators differ by 0.00008 m in pressure.</li>
+</ul>
+
+<h2>Example 2: a six-hour pump outage</h2>
+<p>Now the scenario. The pump stops for six hours, starting at different hours of the day. The question is how much demand goes unserved.</p>
+<p>Settings that matter:</p>
+<ul>
+<li>Pressure-dependent demand, with 14 m (about 20 psi) as the pressure needed for full service. Without it, a node with no pressure still "receives" its demand.</li>
+<li>Five-minute time steps, because the outage and the tank emptying happen between whole hours.</li>
+<li>The tank-level controls removed, since they would restart the pump during the outage. The pump then runs flat out outside the outage and the tank fills to its top. That simplification flatters the later start hours.</li>
+</ul>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import math, wntr
+from wntr.network.controls import Control, ControlAction, SimTimeCondition
+
+def load(outage=None, step=300):
+    wn = wntr.network.WaterNetworkModel(wntr.__path__[0] + "/library/networks/Net1.inp")
+    wn.options.hydraulic.demand_model = "PDD"        # pressure-dependent demand
+    wn.options.hydraulic.required_pressure = 14.0    # m, about 20 psi
+    wn.options.hydraulic.minimum_pressure = 0.0
+    wn.options.time.hydraulic_timestep = step        # seconds
+    wn.options.time.report_timestep = step
+    if outage:
+        for c in list(wn.control_name_list):         # drop the tank-level controls, they would restart the pump
+            wn.remove_control(c)
+        pump = wn.get_link("9")
+        for name, t, status in (("off", outage[0], 0), ("on", outage[1], 1)):
+            wn.add_control(name, Control(SimTimeCondition(wn, "=", t * 3600), ControlAction(pump, "status", status)))
+    return wn
+
+def required(wn, t):                                 # m3/s the junctions want at time t
+    return sum(dd.base_value * (wn.get_pattern(dd.pattern_name).at(t) if dd.pattern_name else 1)
+               for n in wn.junction_name_list for dd in wn.get_node(n).demand_timeseries_list)
+
+wn = load()
+tank = wn.get_node("2")
+area = math.pi / 4 * tank.diameter ** 2
+print(f"tank {area:.1f} m2, usable {area * (tank.init_level - tank.min_level):.0f} m3 from the start level")
+
+print("pump off for 6 h from hour:  tank level at start m, tank empty at h, unserved m3")
+for s in (0, 2, 4, 6, 8, 12):
+    wn = load(outage=(s, s + 6))
+    res = wntr.sim.EpanetSimulator(wn).run_sim()
+    got = res.node["demand"][wn.junction_name_list].sum(axis=1)
+    lvl = res.node["head"]["2"] - wn.get_node("2").elevation
+    unserved = sum(max(0.0, required(wn, t) - got.loc[t]) * 300 for t in got.index if t &lt; 86400)
+    empty = next((t / 3600 for t in lvl.index if t &gt; s * 3600 and lvl.loc[t] &lt; 30.49), None)
+    print(f"{s:27d} {lvl.loc[s * 3600]:22.2f} {str(round(empty, 2)) if empty else '-':&gt;15} {unserved:12.0f}")</code></pre>
+<p>It printed:</p>
+<pre data-notranslate><code>tank 186.1 m2, usable 1134 m3 from the start level
+pump off for 6 h from hour:  tank level at start m, tank empty at h, unserved m3
+                          0                  36.58            4.17          641
+                          2                  38.41             6.5          600
+                          4                  39.64            8.58          466
+                          6                  40.31           11.17          250
+                          8                  40.44               -            0
+                         12                  42.18               -            0</code></pre>
+<p>Hand check for an outage from hour 0:</p>
+<ul>
+<li>Usable volume is 186.1 m² × (36.58 − 30.48) m = 1,134 m³.</li>
+<li>Demand in the first four hours is 250 + 250 + 300 + 300 = 1,100 m³. The last 34 m³ goes at 350 m³/h, so the tank is empty at <b>4.10 h</b>.</li>
+<li>From 4.10 h to the pump restart at 6 h, demand of 97.2 L/s goes unserved: 315 + 350 = <b>665 m³</b>.</li>
+<li>The script says 4.17 h and 641 m³. The 5-minute grid starts the shortfall 0.07 h late, which is 24 m³.</li>
+</ul>
+<p>The outage from hour 8 shows no shortfall. The tank holds about 1,850 m³ above its minimum and the six hours need 1,800 m³. A 3 % margin is inside the error of a demand pattern, so read it as "about zero margin".</p>
+
+<h2>Mistakes I made, and AI makes too</h2>
+<ul>
+<li>My first run used hourly steps and reported 350 m³ unserved for the hour-0 outage. The true shortfall is about 640 m³. The tank emptied and the pump restarted between samples.</li>
+<li>I printed the tank's flow with the wrong sign at first. A positive tank demand means water is going into the tank.</li>
+<li>My first scenario was a 30 L/s fire flow at one node. Net1 has 78 to 90 m of pressure everywhere, so nothing failed. Look at the base pressures before you pick a stress case.</li>
+<li>Time options in WNTR are in seconds. Setting a duration of 24 gives a 24-second run with one result row.</li>
+<li>Assistants often write code for an older release of a package. Check every function against the installed version.</li>
+</ul>
+
+<h2>Example 3: one catchment, one pipe in SWMM</h2>
+<p>The model has a 2 ha catchment, fully paved, draining to one manhole and a 100 m pipe of 600 mm at 0.5 %, n = 0.013. Rain falls at a constant intensity for one hour. Dynamic wave routing is on.</p>
+<p>Three hand checks:</p>
+<ol>
+<li>Peak flow is intensity × area once the runoff reaches equilibrium.</li>
+<li>Outfall volume equals rain volume, because nothing infiltrates from pavement.</li>
+<li>Manning's equation gives the full-pipe capacity and the normal depth.</li>
+</ol>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import math, os, tempfile
+from pyswmm import Simulation, Nodes, Links, Subcatchments
+
+AREA_M2, D, SLOPE, N, L = 20000.0, 0.6, 0.005, 0.013, 100.0     # 2 ha, 600 mm pipe, 0.5 %, 100 m
+
+def write_inp(path, rain_mm_h, jmax=3.0, minutes=60):
+    rain = "\n".join(f"TS1 {m // 60}:{m % 60:02d} {rain_mm_h if m &lt; minutes else 0}" for m in range(0, 241, 5))
+    open(path, "w").write(f"""[OPTIONS]
+FLOW_UNITS CMS
+INFILTRATION HORTON
+FLOW_ROUTING DYNWAVE
+START_DATE 01/01/2027
+START_TIME 00:00:00
+END_DATE 01/01/2027
+END_TIME 04:00:00
+REPORT_STEP 00:01:00
+WET_STEP 00:01:00
+DRY_STEP 00:05:00
+ROUTING_STEP 00:00:05
+[RAINGAGES]
+RG1 INTENSITY 0:05 1.0 TIMESERIES TS1
+[SUBCATCHMENTS]
+S1 RG1 J1 {AREA_M2 / 1e4} 100 200 1.0 0
+[SUBAREAS]
+S1 0.013 0.15 0 0 0 OUTLET
+[INFILTRATION]
+S1 50 5 4 7 0
+[JUNCTIONS]
+J1 10.0 {jmax} 0 0 0
+[OUTFALLS]
+O1 {10.0 - SLOPE * L} FREE NO
+[CONDUITS]
+C1 J1 O1 {L} {N} 0 0 0
+[XSECTIONS]
+C1 CIRCULAR {D} 0 0 0 1
+[TIMESERIES]
+{rain}
+""")
+
+def run(rain_mm_h, jmax=3.0):
+    inp = os.path.join(tempfile.mkdtemp(), "model.inp")
+    write_inp(inp, rain_mm_h, jmax)
+    peak = depth = jdepth = v_out = v_flood = 0.0
+    with Simulation(inp) as sim:
+        pipe, j1, out = Links(sim)["C1"], Nodes(sim)["J1"], Nodes(sim)["O1"]
+        last = None
+        for _ in sim:
+            now = sim.current_time
+            if last:
+                dt = (now - last).total_seconds()
+                v_out += out.total_inflow * dt
+                v_flood += j1.flooding * dt
+            last = now
+            peak, depth, jdepth = max(peak, out.total_inflow), max(depth, pipe.depth), max(jdepth, j1.depth)
+    return peak, depth, jdepth, v_out, v_flood
+
+def full_flow():                                                # Manning, circular pipe flowing full
+    return (math.pi * D ** 2 / 4) / N * (D / 4) ** (2 / 3) * math.sqrt(SLOPE)
+
+def normal_depth(Q):                                            # Manning, bisection, up to 82 % full
+    def flow(y):
+        th = 2 * math.acos(1 - 2 * y / D)
+        A, P = D * D / 8 * (th - math.sin(th)), D * th / 2
+        return A / N * (A / P) ** (2 / 3) * math.sqrt(SLOPE)
+    lo, hi = 1e-4, 0.82 * D
+    if flow(hi) &lt; Q:
+        return float("nan")                                     # the pipe runs full or surcharged
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if flow(mid) &lt; Q else (lo, mid)
+    return lo
+
+Qf = full_flow()
+print(f"full-pipe capacity {Qf:.4f} m3/s, runs full at {Qf / AREA_M2 * 3.6e6:.1f} mm/h")
+print("mm/h  hand peak m3/s  SWMM peak  hand depth m  SWMM depth  rain m3  outfall m3")
+for i in (25, 50, 75, 100, 150):
+    hand = i / 1000 / 3600 * AREA_M2
+    peak, depth, _, v_out, _ = run(i)
+    print(f"{i:4d} {hand:13.4f} {peak:10.4f} {normal_depth(hand):13.3f} {depth:11.3f} {i / 1000 * AREA_M2:8.0f} {v_out:11.0f}")
+
+print("manhole depth m, mm/h, J1 water depth m, flooded m3, most the pipe shortfall allows m3")
+for jm in (3.0, 1.0):
+    for i in (100, 150):
+        _, _, jd, _, vf = run(i, jm)
+        print(f"{jm:15.1f} {i:5d} {jd:16.2f} {vf:11.0f} {max(0.0, (i / 1000 / 3600 * AREA_M2 - Qf) * 3600):28.0f}")
+print(f"friction head for the pipe to pass 150 mm/h: {SLOPE * (150 / 1000 / 3600 * AREA_M2 / Qf) ** 2 * L:.2f} m")</code></pre>
+<p>It printed:</p>
+<pre data-notranslate><code>full-pipe capacity 0.4342 m3/s, runs full at 78.2 mm/h
+mm/h  hand peak m3/s  SWMM peak  hand depth m  SWMM depth  rain m3  outfall m3
+  25        0.1389     0.1389         0.233       0.233      500         499
+  50        0.2778     0.2778         0.349       0.346     1000         999
+  75        0.4167     0.4167         0.471       0.446     1500        1499
+ 100        0.5556     0.5556           nan       0.543     2000        1999
+ 150        0.8333     0.8334           nan       0.580     3000        3000
+manhole depth m, mm/h, J1 water depth m, flooded m3, most the pipe shortfall allows m3
+            3.0   100             0.80           0                          437
+            3.0   150             1.84           0                         1437
+            1.0   100             0.80           0                          437
+            1.0   150             1.00         667                         1437
+friction head for the pipe to pass 150 mm/h: 1.84 m</code></pre>
+<ul>
+<li>Peak flow matches intensity × area to four decimals at every intensity.</li>
+<li>The outfall volume is within 0.2 % of the rain volume. The gap is the sampling of the time step.</li>
+<li>The pipe runs full at 78.2 mm/h. At 75 mm/h, SWMM's depth is 0.446 m and the normal-depth formula gives 0.471 m. The pipe is short with a free outlet, so flow may not reach normal depth. I did not test that.</li>
+<li>Above 78.2 mm/h the hand depth shows nan because the pipe is full, and the manhole fills instead.</li>
+</ul>
+<p>Capacity is not the flooding threshold. With a 3 m manhole, 150 mm/h is almost twice the pipe capacity and nothing floods.</p>
+<p>The water stands in the manhole by the friction head needed to push the flow through the pipe: 0.005 × (Q / Q full)² × 100 m. That gives 0.82 m at 100 mm/h against SWMM's 0.80 m, and 1.84 m at 150 mm/h against SWMM's 1.84 m. The 0.5 m fall and the outlet depth seem to cancel here. I did not check the outlet depth.</p>
+<p>With a 1.0 m manhole, 150 mm/h floods 667 m³. The hand limit of 1,437 m³ (flow above capacity for one hour) is an upper bound, and SWMM comes in under it.</p>
+<p>One bug of mine: my first normal-depth function only solved below half depth, so the 50 mm/h row came out blank.</p>
+
+<h2>Open and licensed tools</h2>
+<p>Everything above is open source and free to script. Commercial packages exist for both jobs, for example WaterGEMS and PCSWMM. I did not open their documentation and say nothing about what they do.</p>
+<p>This is my view, not a finding from a source: a scripted open tool suits batch scenarios and cross-checks. A licensed package suits work where a client expects its reports, its maps and its support.</p>
+
+<h2>Checklist for a scripted network study</h2>
+<ol>
+<li>Make a fresh virtual environment and run <code>pip install wntr pyswmm</code>. Add six if the import fails.</li>
+<li>Run the base case and check the flow balance.</li>
+<li>Check the head loss in two pipes, or one storm peak, by hand.</li>
+<li>Print the base pressures, so you know the scenario can fail.</li>
+<li>Use time steps shorter than the event.</li>
+<li>Loop over scenarios and keep the inputs in the output table.</li>
+<li>Spot-check one scenario by hand.</li>
+</ol>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>Write a Python script with WNTR 1.5.0 on Python 3.13.
+Load Net1.inp, stop pump 9 for 6 hours from a start hour I choose, and use pressure-dependent demand.
+Print the unserved volume in m3 for start hours 0, 2, 4, 6, 8 and 12.
+Every time option is in seconds: say so in a comment. List every option you set with its unit.
+Add a hand check of when the tank empties, from the tank area and the demand pattern, and print both.
+Do not use any function you cannot show me in the installed package.</code></pre>
+<p>Run it on Net1 first. If it does not give 641 m³ for the hour-0 outage with 5-minute steps, read its set-up before you trust anything else.</p>
+
+<h2>Next step</h2>
+<p>Run the outage script on Net1, then shorten the outage to 3 hours and predict by hand whether the hour-0 start leaves anyone short. Note 12 moves to general process simulators with DWSIM.</p>
+</div><div data-l="zh-TW"><h2>本篇內容</h2>
+<p>第 10 篇跑了一個生物槽。本篇跑兩種管網：供水配水系統與雨水排水道。</p>
+<p>兩者的流程相同。先跑基準案例，用手算檢查，再對情境做迴圈。</p>
+
+<h2>工具</h2>
+<ul>
+<li>EPANET：OWA-EPANET 的 README 稱它是模擬供水管網水力與水質行為的業界標準程式。</li>
+<li>WNTR（Water Network Tool for Resilience）：Python 套件，可建立並修改 EPANET 式模型、加入漏水等事件，並執行壓力相依需水量。授權為 Revised BSD。</li>
+<li>SWMM：美國 EPA 的動態降雨逕流與排水模型。它的 README 說 C 原始碼屬於公有領域。</li>
+<li>pyswmm：SWMM5 的 Python 封裝，授權為 BSD-2。</li>
+</ul>
+<p>我讀了三個程式庫的 README，以及 WNTR 與 pyswmm 授權檔的開頭。本次作業環境連不上 WNTR 自己的文件網站。</p>
+<p>WNTR 呼叫的是隨套件附帶的 EPANET 引擎。我沒有查是哪個版本。</p>
+
+<h2>安裝</h2>
+<p>我在 Python 3.13 上用全新的虛擬環境執行 <code>pip install wntr pyswmm</code>。得到 WNTR 1.5.0、pyswmm 2.2.0 與 swmm-toolkit 0.17.0。</p>
+<ul>
+<li><code>import wntr</code> 失敗，訊息是 "No module named six"。執行 <code>pip install six</code> 就解決。套件中繼資料沒有列出它。</li>
+<li>pyswmm 的 README 徽章列的是 Python 3.10 到 3.12。在這裡 3.13 也跑得正常。</li>
+</ul>
+
+<h2>範例 1：先檢查管網，再做情境</h2>
+<p>WNTR 附帶範例管網 Net1。它有 11 個節點、13 條管段、一座水庫、一台泵與一座水塔，以 Hazen-Williams 摩擦公式模擬 24 小時。兩條控制規則在水塔水位低於 33.5 m 時開泵，高於 42.7 m 時關泵。</p>
+<p>對基準案例做三項檢查：</p>
+<ol>
+<li>泵流量必須等於節點需水量加上流入水塔的流量。</li>
+<li>幾條管的水頭損失必須符合 Hazen-Williams 公式。</li>
+<li>EPANET 引擎與 WNTR 自己的模擬器應該一致。</li>
+</ol>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import wntr
+
+def load():
+    return wntr.network.WaterNetworkModel(wntr.__path__[0] + "/library/networks/Net1.inp")
+
+wn = load()
+print(wn.describe(level=0), wn.options.hydraulic.headloss, wn.options.hydraulic.demand_model)
+res = wntr.sim.EpanetSimulator(wn).run_sim()
+q, h, d = res.link["flowrate"], res.node["head"], res.node["demand"]
+
+print("hour  junction demand  pump flow  into tank   (L/s)")
+for hr in (0, 6, 12):
+    t = hr * 3600
+    dem = d.loc[t, wn.junction_name_list].sum() * 1000
+    print(f"{hr:4d} {dem:15.2f} {q.loc[t, '9'] * 1000:10.2f} {d.loc[t, '2'] * 1000:10.2f}")
+
+def hazen_williams(pipe, Q):        # SI form: Q in m3/s, result in m
+    return 10.67 * pipe.length * abs(Q) ** 1.852 / (pipe.roughness ** 1.852 * pipe.diameter ** 4.87)
+
+print("pipe  Q L/s   EPANET dH m   hand dH m")
+t = 12 * 3600
+for name in ("10", "11", "12", "111", "122"):
+    pipe = wn.get_link(name)
+    Q = q.loc[t, name]
+    dH = abs(h.loc[t, pipe.start_node_name] - h.loc[t, pipe.end_node_name])
+    print(f"{name:&gt;4} {Q * 1000:7.2f} {dH:12.3f} {hazen_williams(pipe, Q):12.3f}")
+
+other = wntr.sim.WNTRSimulator(load()).run_sim()
+print("EPANET vs WNTR simulator, largest pressure difference:",
+      f"{float((res.node['pressure'] - other.node['pressure']).abs().max().max()):.5f} m")</code></pre>
+<p>輸出如下：</p>
+<pre data-notranslate><code>{'Nodes': 11, 'Links': 13, 'Patterns': 1, 'Curves': 1, 'Sources': 0, 'Controls': 2} H-W DDA
+hour  junction demand  pump flow  into tank   (L/s)
+   0           69.40     117.74      48.34
+   6          111.04     114.39       3.35
+  12           69.40     110.85      41.45
+pipe  Q L/s   EPANET dH m   hand dH m
+  10  110.85        5.212        5.209
+  11   72.47        4.045        4.042
+  12    8.46        0.391        0.390
+ 111   28.92        3.802        3.797
+ 122    3.86        1.100        1.099
+EPANET vs WNTR simulator, largest pressure difference: 0.00008 m</code></pre>
+<ul>
+<li>第 0 小時：69.40 + 48.34 = 117.74 L/s。三個時刻的平衡都閉合。</li>
+<li>水頭損失的差異在 0.1 % 以內。EPANET 給 5.212 m，公式給 5.209 m。我沒有追查這個小差距。</li>
+<li>兩個模擬器的壓力相差 0.00008 m。</li>
+</ul>
+
+<h2>範例 2：六小時的泵停擺</h2>
+<p>現在做情境。泵停六小時，從一天中的不同時刻開始。問題是有多少需水量沒有被供應。</p>
+<p>重要的設定：</p>
+<ul>
+<li>壓力相依需水量，以 14 m（約 20 psi）作為完整供水所需的壓力。沒有它，沒有壓力的節點仍會「收到」它的需水量。</li>
+<li>五分鐘的時間步長，因為停擺與水塔放空都發生在整點之間。</li>
+<li>移除水塔水位控制，因為它們會在停擺期間重新啟動泵。於是停擺之外泵全力運轉，水塔會充到頂。這個簡化會讓較晚的開始時刻顯得比較好。</li>
+</ul>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import math, wntr
+from wntr.network.controls import Control, ControlAction, SimTimeCondition
+
+def load(outage=None, step=300):
+    wn = wntr.network.WaterNetworkModel(wntr.__path__[0] + "/library/networks/Net1.inp")
+    wn.options.hydraulic.demand_model = "PDD"        # pressure-dependent demand
+    wn.options.hydraulic.required_pressure = 14.0    # m, about 20 psi
+    wn.options.hydraulic.minimum_pressure = 0.0
+    wn.options.time.hydraulic_timestep = step        # seconds
+    wn.options.time.report_timestep = step
+    if outage:
+        for c in list(wn.control_name_list):         # drop the tank-level controls, they would restart the pump
+            wn.remove_control(c)
+        pump = wn.get_link("9")
+        for name, t, status in (("off", outage[0], 0), ("on", outage[1], 1)):
+            wn.add_control(name, Control(SimTimeCondition(wn, "=", t * 3600), ControlAction(pump, "status", status)))
+    return wn
+
+def required(wn, t):                                 # m3/s the junctions want at time t
+    return sum(dd.base_value * (wn.get_pattern(dd.pattern_name).at(t) if dd.pattern_name else 1)
+               for n in wn.junction_name_list for dd in wn.get_node(n).demand_timeseries_list)
+
+wn = load()
+tank = wn.get_node("2")
+area = math.pi / 4 * tank.diameter ** 2
+print(f"tank {area:.1f} m2, usable {area * (tank.init_level - tank.min_level):.0f} m3 from the start level")
+
+print("pump off for 6 h from hour:  tank level at start m, tank empty at h, unserved m3")
+for s in (0, 2, 4, 6, 8, 12):
+    wn = load(outage=(s, s + 6))
+    res = wntr.sim.EpanetSimulator(wn).run_sim()
+    got = res.node["demand"][wn.junction_name_list].sum(axis=1)
+    lvl = res.node["head"]["2"] - wn.get_node("2").elevation
+    unserved = sum(max(0.0, required(wn, t) - got.loc[t]) * 300 for t in got.index if t &lt; 86400)
+    empty = next((t / 3600 for t in lvl.index if t &gt; s * 3600 and lvl.loc[t] &lt; 30.49), None)
+    print(f"{s:27d} {lvl.loc[s * 3600]:22.2f} {str(round(empty, 2)) if empty else '-':&gt;15} {unserved:12.0f}")</code></pre>
+<p>輸出如下：</p>
+<pre data-notranslate><code>tank 186.1 m2, usable 1134 m3 from the start level
+pump off for 6 h from hour:  tank level at start m, tank empty at h, unserved m3
+                          0                  36.58            4.17          641
+                          2                  38.41             6.5          600
+                          4                  39.64            8.58          466
+                          6                  40.31           11.17          250
+                          8                  40.44               -            0
+                         12                  42.18               -            0</code></pre>
+<p>第 0 小時開始停擺的手算檢查：</p>
+<ul>
+<li>可用體積是 186.1 m² × (36.58 − 30.48) m = 1,134 m³。</li>
+<li>前四小時的需水量是 250 + 250 + 300 + 300 = 1,100 m³。最後 34 m³ 以 350 m³/h 用完，所以水塔在 <b>4.10 h</b> 放空。</li>
+<li>從 4.10 h 到 6 h 泵重啟，97.2 L/s 的需水量沒有被供應：315 + 350 = <b>665 m³</b>。</li>
+<li>程式說 4.17 h 與 641 m³。5 分鐘的格點讓缺水晚了 0.07 h 才開始，差 24 m³。</li>
+</ul>
+<p>第 8 小時開始的停擺沒有缺水。水塔在最低水位之上有約 1,850 m³，六小時需要 1,800 m³。3 % 的餘裕落在需水型態的誤差之內，所以把它讀成「幾乎沒有餘裕」。</p>
+
+<h2>我犯過的錯，AI 也會犯</h2>
+<ul>
+<li>我第一次跑用的是每小時一步，報告第 0 小時停擺缺水 350 m³。真正的缺口約 640 m³。水塔放空與泵重啟都發生在取樣點之間。</li>
+<li>我一開始印出水塔流量時正負號弄反。水塔的需水量為正，表示水流進水塔。</li>
+<li>我第一個情境是在一個節點加 30 L/s 的消防流量。Net1 各處壓力都在 78 到 90 m，所以什麼都沒失敗。挑壓力測試情境之前，先看基準壓力。</li>
+<li>WNTR 的時間選項以秒計。把 duration 設成 24 會得到 24 秒的模擬，只有一列結果。</li>
+<li>助理常寫出給舊版套件的程式碼。每個函式都要對照已安裝的版本檢查。</li>
+</ul>
+
+<h2>範例 3：SWMM 中的一個集水區、一條管</h2>
+<p>模型有一個 2 ha 的集水區，全部鋪面，排入一個人孔與一條 100 m 長、600 mm、坡度 0.5 %、n = 0.013 的管。降雨以固定強度持續一小時。採用動力波演算。</p>
+<p>三項手算檢查：</p>
+<ol>
+<li>逕流達到平衡後，尖峰流量是降雨強度 × 面積。</li>
+<li>出口體積等於降雨體積，因為鋪面不會入滲。</li>
+<li>Manning 公式給出滿管容量與正常水深。</li>
+</ol>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import math, os, tempfile
+from pyswmm import Simulation, Nodes, Links, Subcatchments
+
+AREA_M2, D, SLOPE, N, L = 20000.0, 0.6, 0.005, 0.013, 100.0     # 2 ha, 600 mm pipe, 0.5 %, 100 m
+
+def write_inp(path, rain_mm_h, jmax=3.0, minutes=60):
+    rain = "\n".join(f"TS1 {m // 60}:{m % 60:02d} {rain_mm_h if m &lt; minutes else 0}" for m in range(0, 241, 5))
+    open(path, "w").write(f"""[OPTIONS]
+FLOW_UNITS CMS
+INFILTRATION HORTON
+FLOW_ROUTING DYNWAVE
+START_DATE 01/01/2027
+START_TIME 00:00:00
+END_DATE 01/01/2027
+END_TIME 04:00:00
+REPORT_STEP 00:01:00
+WET_STEP 00:01:00
+DRY_STEP 00:05:00
+ROUTING_STEP 00:00:05
+[RAINGAGES]
+RG1 INTENSITY 0:05 1.0 TIMESERIES TS1
+[SUBCATCHMENTS]
+S1 RG1 J1 {AREA_M2 / 1e4} 100 200 1.0 0
+[SUBAREAS]
+S1 0.013 0.15 0 0 0 OUTLET
+[INFILTRATION]
+S1 50 5 4 7 0
+[JUNCTIONS]
+J1 10.0 {jmax} 0 0 0
+[OUTFALLS]
+O1 {10.0 - SLOPE * L} FREE NO
+[CONDUITS]
+C1 J1 O1 {L} {N} 0 0 0
+[XSECTIONS]
+C1 CIRCULAR {D} 0 0 0 1
+[TIMESERIES]
+{rain}
+""")
+
+def run(rain_mm_h, jmax=3.0):
+    inp = os.path.join(tempfile.mkdtemp(), "model.inp")
+    write_inp(inp, rain_mm_h, jmax)
+    peak = depth = jdepth = v_out = v_flood = 0.0
+    with Simulation(inp) as sim:
+        pipe, j1, out = Links(sim)["C1"], Nodes(sim)["J1"], Nodes(sim)["O1"]
+        last = None
+        for _ in sim:
+            now = sim.current_time
+            if last:
+                dt = (now - last).total_seconds()
+                v_out += out.total_inflow * dt
+                v_flood += j1.flooding * dt
+            last = now
+            peak, depth, jdepth = max(peak, out.total_inflow), max(depth, pipe.depth), max(jdepth, j1.depth)
+    return peak, depth, jdepth, v_out, v_flood
+
+def full_flow():                                                # Manning, circular pipe flowing full
+    return (math.pi * D ** 2 / 4) / N * (D / 4) ** (2 / 3) * math.sqrt(SLOPE)
+
+def normal_depth(Q):                                            # Manning, bisection, up to 82 % full
+    def flow(y):
+        th = 2 * math.acos(1 - 2 * y / D)
+        A, P = D * D / 8 * (th - math.sin(th)), D * th / 2
+        return A / N * (A / P) ** (2 / 3) * math.sqrt(SLOPE)
+    lo, hi = 1e-4, 0.82 * D
+    if flow(hi) &lt; Q:
+        return float("nan")                                     # the pipe runs full or surcharged
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if flow(mid) &lt; Q else (lo, mid)
+    return lo
+
+Qf = full_flow()
+print(f"full-pipe capacity {Qf:.4f} m3/s, runs full at {Qf / AREA_M2 * 3.6e6:.1f} mm/h")
+print("mm/h  hand peak m3/s  SWMM peak  hand depth m  SWMM depth  rain m3  outfall m3")
+for i in (25, 50, 75, 100, 150):
+    hand = i / 1000 / 3600 * AREA_M2
+    peak, depth, _, v_out, _ = run(i)
+    print(f"{i:4d} {hand:13.4f} {peak:10.4f} {normal_depth(hand):13.3f} {depth:11.3f} {i / 1000 * AREA_M2:8.0f} {v_out:11.0f}")
+
+print("manhole depth m, mm/h, J1 water depth m, flooded m3, most the pipe shortfall allows m3")
+for jm in (3.0, 1.0):
+    for i in (100, 150):
+        _, _, jd, _, vf = run(i, jm)
+        print(f"{jm:15.1f} {i:5d} {jd:16.2f} {vf:11.0f} {max(0.0, (i / 1000 / 3600 * AREA_M2 - Qf) * 3600):28.0f}")
+print(f"friction head for the pipe to pass 150 mm/h: {SLOPE * (150 / 1000 / 3600 * AREA_M2 / Qf) ** 2 * L:.2f} m")</code></pre>
+<p>輸出如下：</p>
+<pre data-notranslate><code>full-pipe capacity 0.4342 m3/s, runs full at 78.2 mm/h
+mm/h  hand peak m3/s  SWMM peak  hand depth m  SWMM depth  rain m3  outfall m3
+  25        0.1389     0.1389         0.233       0.233      500         499
+  50        0.2778     0.2778         0.349       0.346     1000         999
+  75        0.4167     0.4167         0.471       0.446     1500        1499
+ 100        0.5556     0.5556           nan       0.543     2000        1999
+ 150        0.8333     0.8334           nan       0.580     3000        3000
+manhole depth m, mm/h, J1 water depth m, flooded m3, most the pipe shortfall allows m3
+            3.0   100             0.80           0                          437
+            3.0   150             1.84           0                         1437
+            1.0   100             0.80           0                          437
+            1.0   150             1.00         667                         1437
+friction head for the pipe to pass 150 mm/h: 1.84 m</code></pre>
+<ul>
+<li>每個降雨強度下，尖峰流量都與強度 × 面積在四位小數內相符。</li>
+<li>出口體積與降雨體積相差在 0.2 % 以內。差距來自時間步長的取樣。</li>
+<li>管在 78.2 mm/h 時滿管。在 75 mm/h，SWMM 的水深是 0.446 m，正常水深公式給 0.471 m。管很短且出口自由，水流可能未達正常水深。我沒有測試這一點。</li>
+<li>超過 78.2 mm/h 後，手算水深顯示 nan，因為管已滿，人孔開始蓄水。</li>
+</ul>
+<p>容量不是溢流的門檻。人孔深 3 m 時，150 mm/h 已接近管容量的兩倍，卻沒有溢流。</p>
+<p>人孔中的水位由推動水流通過管的摩擦水頭決定：0.005 × (Q / Q full)² × 100 m。這在 100 mm/h 給 0.82 m，SWMM 是 0.80 m；在 150 mm/h 給 1.84 m，SWMM 也是 1.84 m。0.5 m 的落差與出口水深在這裡似乎互相抵銷。我沒有檢查出口水深。</p>
+<p>人孔深 1.0 m 時，150 mm/h 溢流 667 m³。手算上限 1,437 m³（超過容量的流量持續一小時）是上界，SWMM 的結果低於它。</p>
+<p>我的一個錯誤：我第一版的正常水深函式只能解半滿以下，所以 50 mm/h 那一列是空白。</p>
+
+<h2>開源與授權工具</h2>
+<p>以上全是開源、可免費寫腳本的工具。這兩類工作也有商業套件，例如 WaterGEMS 與 PCSWMM。我沒有打開它們的文件，所以不談它們能做什麼。</p>
+<p>這是我的看法，不是來自某個來源的結論：腳本化的開源工具適合批次情境與交叉檢查。客戶要求它的報表、地圖與支援時，適合用授權套件。</p>
+
+<h2>腳本化管網研究的檢查清單</h2>
+<ol>
+<li>建立全新的虛擬環境並執行 <code>pip install wntr pyswmm</code>。匯入失敗時補裝 six。</li>
+<li>跑基準案例，檢查流量平衡。</li>
+<li>手算兩條管的水頭損失，或一個暴雨尖峰。</li>
+<li>印出基準壓力，確認情境有可能失敗。</li>
+<li>時間步長要比事件短。</li>
+<li>對情境做迴圈，並把輸入留在輸出表裡。</li>
+<li>手算抽查一個情境。</li>
+</ol>
+
+<h2>可以當起點的提示詞</h2>
+<pre data-notranslate><code>Write a Python script with WNTR 1.5.0 on Python 3.13.
+Load Net1.inp, stop pump 9 for 6 hours from a start hour I choose, and use pressure-dependent demand.
+Print the unserved volume in m3 for start hours 0, 2, 4, 6, 8 and 12.
+Every time option is in seconds: say so in a comment. List every option you set with its unit.
+Add a hand check of when the tank empties, from the tank area and the demand pattern, and print both.
+Do not use any function you cannot show me in the installed package.</code></pre>
+<p>先在 Net1 上跑它。如果它在 5 分鐘步長下沒有給出第 0 小時停擺的 641 m³，先讀它的設定，再相信其他結果。</p>
+
+<h2>下一步</h2>
+<p>在 Net1 上執行停擺腳本，然後把停擺縮短為 3 小時，在執行前先手算：第 0 小時開始的停擺會不會讓任何人缺水。第 12 篇轉向通用程序模擬器 DWSIM。</p>
+</div><div data-l="vi"><h2>Bài này nói về gì</h2>
+<p>Bài 10 chạy một bể sinh học. Bài này chạy hai mạng lưới: hệ thống phân phối nước cấp và cống thoát nước mưa.</p>
+<p>Cả hai theo cùng một quy trình. Chạy trường hợp cơ sở, kiểm tra bằng tay, rồi lặp qua các kịch bản.</p>
+
+<h2>Các công cụ</h2>
+<ul>
+<li>EPANET: README của OWA-EPANET gọi đây là chương trình chuẩn của ngành cho hành vi thủy lực và chất lượng nước của mạng đường ống phân phối nước.</li>
+<li>WNTR (Water Network Tool for Resilience): gói Python dựng và sửa mô hình kiểu EPANET, thêm sự kiện như rò rỉ, và chạy nhu cầu phụ thuộc áp suất. Giấy phép Revised BSD.</li>
+<li>SWMM: mô hình động về mưa, dòng chảy mặt và thoát nước của EPA Hoa Kỳ. README nói mã nguồn C thuộc phạm vi công cộng.</li>
+<li>pyswmm: lớp bao Python cho SWMM5, giấy phép BSD-2.</li>
+</ul>
+<p>Tôi đã đọc README của ba kho mã và phần đầu tệp giấy phép của WNTR và pyswmm. Trang tài liệu riêng của WNTR không truy cập được từ phiên làm việc này.</p>
+<p>WNTR gọi một lõi EPANET đi kèm gói. Tôi không kiểm tra phiên bản nào.</p>
+
+<h2>Cài đặt</h2>
+<p>Tôi dùng môi trường ảo mới trên Python 3.13 và chạy <code>pip install wntr pyswmm</code>. Kết quả là WNTR 1.5.0, pyswmm 2.2.0 và swmm-toolkit 0.17.0.</p>
+<ul>
+<li><code>import wntr</code> lỗi với thông báo "No module named six". Chạy <code>pip install six</code> là xong. Siêu dữ liệu của gói không liệt kê nó.</li>
+<li>Huy hiệu trong README của pyswmm ghi Python 3.10 đến 3.12. Ở đây 3.13 vẫn chạy bình thường.</li>
+</ul>
+
+<h2>Ví dụ 1: kiểm tra mạng trước khi chạy kịch bản</h2>
+<p>WNTR đi kèm mạng ví dụ Net1. Nó có 11 nút, 13 đoạn ống, một hồ chứa, một bơm và một đài nước, chạy 24 giờ với công thức ma sát Hazen-Williams. Hai điều khiển bật bơm khi mực đài dưới 33.5 m và tắt khi trên 42.7 m.</p>
+<p>Ba kiểm tra trên trường hợp cơ sở:</p>
+<ol>
+<li>Lưu lượng bơm phải bằng nhu cầu tại các nút cộng lưu lượng vào đài.</li>
+<li>Tổn thất cột áp của vài ống phải khớp công thức Hazen-Williams.</li>
+<li>Lõi EPANET và bộ mô phỏng riêng của WNTR phải cho kết quả gần nhau.</li>
+</ol>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import wntr
+
+def load():
+    return wntr.network.WaterNetworkModel(wntr.__path__[0] + "/library/networks/Net1.inp")
+
+wn = load()
+print(wn.describe(level=0), wn.options.hydraulic.headloss, wn.options.hydraulic.demand_model)
+res = wntr.sim.EpanetSimulator(wn).run_sim()
+q, h, d = res.link["flowrate"], res.node["head"], res.node["demand"]
+
+print("hour  junction demand  pump flow  into tank   (L/s)")
+for hr in (0, 6, 12):
+    t = hr * 3600
+    dem = d.loc[t, wn.junction_name_list].sum() * 1000
+    print(f"{hr:4d} {dem:15.2f} {q.loc[t, '9'] * 1000:10.2f} {d.loc[t, '2'] * 1000:10.2f}")
+
+def hazen_williams(pipe, Q):        # SI form: Q in m3/s, result in m
+    return 10.67 * pipe.length * abs(Q) ** 1.852 / (pipe.roughness ** 1.852 * pipe.diameter ** 4.87)
+
+print("pipe  Q L/s   EPANET dH m   hand dH m")
+t = 12 * 3600
+for name in ("10", "11", "12", "111", "122"):
+    pipe = wn.get_link(name)
+    Q = q.loc[t, name]
+    dH = abs(h.loc[t, pipe.start_node_name] - h.loc[t, pipe.end_node_name])
+    print(f"{name:&gt;4} {Q * 1000:7.2f} {dH:12.3f} {hazen_williams(pipe, Q):12.3f}")
+
+other = wntr.sim.WNTRSimulator(load()).run_sim()
+print("EPANET vs WNTR simulator, largest pressure difference:",
+      f"{float((res.node['pressure'] - other.node['pressure']).abs().max().max()):.5f} m")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>{'Nodes': 11, 'Links': 13, 'Patterns': 1, 'Curves': 1, 'Sources': 0, 'Controls': 2} H-W DDA
+hour  junction demand  pump flow  into tank   (L/s)
+   0           69.40     117.74      48.34
+   6          111.04     114.39       3.35
+  12           69.40     110.85      41.45
+pipe  Q L/s   EPANET dH m   hand dH m
+  10  110.85        5.212        5.209
+  11   72.47        4.045        4.042
+  12    8.46        0.391        0.390
+ 111   28.92        3.802        3.797
+ 122    3.86        1.100        1.099
+EPANET vs WNTR simulator, largest pressure difference: 0.00008 m</code></pre>
+<ul>
+<li>Giờ 0: 69.40 + 48.34 = 117.74 L/s. Cân bằng khép kín ở cả ba thời điểm.</li>
+<li>Tổn thất cột áp khớp trong vòng 0.1 %. EPANET cho 5.212 m, công thức cho 5.209 m. Tôi không truy nguyên chênh lệch nhỏ này.</li>
+<li>Hai bộ mô phỏng lệch áp suất 0.00008 m.</li>
+</ul>
+
+<h2>Ví dụ 2: bơm dừng sáu giờ</h2>
+<p>Bây giờ đến kịch bản. Bơm dừng sáu giờ, bắt đầu ở các giờ khác nhau trong ngày. Câu hỏi là bao nhiêu nhu cầu không được đáp ứng.</p>
+<p>Các thiết lập quan trọng:</p>
+<ul>
+<li>Nhu cầu phụ thuộc áp suất, với 14 m (khoảng 20 psi) là áp suất cần để cấp đủ. Nếu không có, nút không có áp vẫn "nhận" đủ nhu cầu.</li>
+<li>Bước thời gian năm phút, vì lúc dừng bơm và lúc đài cạn đều rơi vào giữa các giờ tròn.</li>
+<li>Bỏ điều khiển theo mực đài, vì chúng sẽ bật lại bơm trong lúc dừng. Khi đó ngoài thời gian dừng bơm chạy hết công suất và đài đầy tới đỉnh. Cách đơn giản hóa này làm các giờ bắt đầu muộn trông tốt hơn.</li>
+</ul>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import math, wntr
+from wntr.network.controls import Control, ControlAction, SimTimeCondition
+
+def load(outage=None, step=300):
+    wn = wntr.network.WaterNetworkModel(wntr.__path__[0] + "/library/networks/Net1.inp")
+    wn.options.hydraulic.demand_model = "PDD"        # pressure-dependent demand
+    wn.options.hydraulic.required_pressure = 14.0    # m, about 20 psi
+    wn.options.hydraulic.minimum_pressure = 0.0
+    wn.options.time.hydraulic_timestep = step        # seconds
+    wn.options.time.report_timestep = step
+    if outage:
+        for c in list(wn.control_name_list):         # drop the tank-level controls, they would restart the pump
+            wn.remove_control(c)
+        pump = wn.get_link("9")
+        for name, t, status in (("off", outage[0], 0), ("on", outage[1], 1)):
+            wn.add_control(name, Control(SimTimeCondition(wn, "=", t * 3600), ControlAction(pump, "status", status)))
+    return wn
+
+def required(wn, t):                                 # m3/s the junctions want at time t
+    return sum(dd.base_value * (wn.get_pattern(dd.pattern_name).at(t) if dd.pattern_name else 1)
+               for n in wn.junction_name_list for dd in wn.get_node(n).demand_timeseries_list)
+
+wn = load()
+tank = wn.get_node("2")
+area = math.pi / 4 * tank.diameter ** 2
+print(f"tank {area:.1f} m2, usable {area * (tank.init_level - tank.min_level):.0f} m3 from the start level")
+
+print("pump off for 6 h from hour:  tank level at start m, tank empty at h, unserved m3")
+for s in (0, 2, 4, 6, 8, 12):
+    wn = load(outage=(s, s + 6))
+    res = wntr.sim.EpanetSimulator(wn).run_sim()
+    got = res.node["demand"][wn.junction_name_list].sum(axis=1)
+    lvl = res.node["head"]["2"] - wn.get_node("2").elevation
+    unserved = sum(max(0.0, required(wn, t) - got.loc[t]) * 300 for t in got.index if t &lt; 86400)
+    empty = next((t / 3600 for t in lvl.index if t &gt; s * 3600 and lvl.loc[t] &lt; 30.49), None)
+    print(f"{s:27d} {lvl.loc[s * 3600]:22.2f} {str(round(empty, 2)) if empty else '-':&gt;15} {unserved:12.0f}")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>tank 186.1 m2, usable 1134 m3 from the start level
+pump off for 6 h from hour:  tank level at start m, tank empty at h, unserved m3
+                          0                  36.58            4.17          641
+                          2                  38.41             6.5          600
+                          4                  39.64            8.58          466
+                          6                  40.31           11.17          250
+                          8                  40.44               -            0
+                         12                  42.18               -            0</code></pre>
+<p>Kiểm tra bằng tay cho lần dừng bắt đầu từ giờ 0:</p>
+<ul>
+<li>Thể tích dùng được là 186.1 m² × (36.58 − 30.48) m = 1,134 m³.</li>
+<li>Nhu cầu bốn giờ đầu là 250 + 250 + 300 + 300 = 1,100 m³. 34 m³ cuối đi hết với 350 m³/h, nên đài cạn lúc <b>4.10 h</b>.</li>
+<li>Từ 4.10 h đến lúc bơm chạy lại ở 6 h, nhu cầu 97.2 L/s không được đáp ứng: 315 + 350 = <b>665 m³</b>.</li>
+<li>Chương trình cho 4.17 h và 641 m³. Lưới 5 phút làm thiếu nước bắt đầu muộn 0.07 h, tức chênh 24 m³.</li>
+</ul>
+<p>Lần dừng từ giờ 8 không thiếu nước. Đài có khoảng 1,850 m³ trên mực thấp nhất và sáu giờ cần 1,800 m³. Dư 3 % nằm trong sai số của biểu đồ nhu cầu, nên hãy đọc là "gần như không dư".</p>
+
+<h2>Những lỗi tôi đã mắc, và AI cũng mắc</h2>
+<ul>
+<li>Lần chạy đầu của tôi dùng bước một giờ và báo thiếu 350 m³ cho lần dừng từ giờ 0. Mức thiếu thật là khoảng 640 m³. Đài cạn và bơm chạy lại đều xảy ra giữa các điểm lấy mẫu.</li>
+<li>Ban đầu tôi in lưu lượng của đài sai dấu. Nhu cầu của đài dương nghĩa là nước chảy vào đài.</li>
+<li>Kịch bản đầu tiên của tôi là cháy 30 L/s tại một nút. Net1 có áp 78 đến 90 m ở mọi nơi, nên chẳng có gì hỏng. Hãy xem áp suất cơ sở trước khi chọn trường hợp thử tải.</li>
+<li>Các tùy chọn thời gian trong WNTR tính bằng giây. Đặt duration là 24 cho một lần chạy 24 giây với một dòng kết quả.</li>
+<li>Trợ lý thường viết mã cho bản cũ của gói. Hãy đối chiếu mọi hàm với phiên bản đã cài.</li>
+</ul>
+
+<h2>Ví dụ 3: một lưu vực, một ống trong SWMM</h2>
+<p>Mô hình có một lưu vực 2 ha, lát kín hoàn toàn, thoát vào một hố ga và một ống dài 100 m, 600 mm, độ dốc 0.5 %, n = 0.013. Mưa rơi với cường độ không đổi trong một giờ. Dùng diễn toán sóng động lực.</p>
+<p>Ba kiểm tra bằng tay:</p>
+<ol>
+<li>Lưu lượng đỉnh là cường độ × diện tích khi dòng chảy mặt đạt cân bằng.</li>
+<li>Thể tích tại cửa xả bằng thể tích mưa, vì mặt lát không thấm.</li>
+<li>Công thức Manning cho khả năng tải khi đầy ống và độ sâu đều.</li>
+</ol>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import math, os, tempfile
+from pyswmm import Simulation, Nodes, Links, Subcatchments
+
+AREA_M2, D, SLOPE, N, L = 20000.0, 0.6, 0.005, 0.013, 100.0     # 2 ha, 600 mm pipe, 0.5 %, 100 m
+
+def write_inp(path, rain_mm_h, jmax=3.0, minutes=60):
+    rain = "\n".join(f"TS1 {m // 60}:{m % 60:02d} {rain_mm_h if m &lt; minutes else 0}" for m in range(0, 241, 5))
+    open(path, "w").write(f"""[OPTIONS]
+FLOW_UNITS CMS
+INFILTRATION HORTON
+FLOW_ROUTING DYNWAVE
+START_DATE 01/01/2027
+START_TIME 00:00:00
+END_DATE 01/01/2027
+END_TIME 04:00:00
+REPORT_STEP 00:01:00
+WET_STEP 00:01:00
+DRY_STEP 00:05:00
+ROUTING_STEP 00:00:05
+[RAINGAGES]
+RG1 INTENSITY 0:05 1.0 TIMESERIES TS1
+[SUBCATCHMENTS]
+S1 RG1 J1 {AREA_M2 / 1e4} 100 200 1.0 0
+[SUBAREAS]
+S1 0.013 0.15 0 0 0 OUTLET
+[INFILTRATION]
+S1 50 5 4 7 0
+[JUNCTIONS]
+J1 10.0 {jmax} 0 0 0
+[OUTFALLS]
+O1 {10.0 - SLOPE * L} FREE NO
+[CONDUITS]
+C1 J1 O1 {L} {N} 0 0 0
+[XSECTIONS]
+C1 CIRCULAR {D} 0 0 0 1
+[TIMESERIES]
+{rain}
+""")
+
+def run(rain_mm_h, jmax=3.0):
+    inp = os.path.join(tempfile.mkdtemp(), "model.inp")
+    write_inp(inp, rain_mm_h, jmax)
+    peak = depth = jdepth = v_out = v_flood = 0.0
+    with Simulation(inp) as sim:
+        pipe, j1, out = Links(sim)["C1"], Nodes(sim)["J1"], Nodes(sim)["O1"]
+        last = None
+        for _ in sim:
+            now = sim.current_time
+            if last:
+                dt = (now - last).total_seconds()
+                v_out += out.total_inflow * dt
+                v_flood += j1.flooding * dt
+            last = now
+            peak, depth, jdepth = max(peak, out.total_inflow), max(depth, pipe.depth), max(jdepth, j1.depth)
+    return peak, depth, jdepth, v_out, v_flood
+
+def full_flow():                                                # Manning, circular pipe flowing full
+    return (math.pi * D ** 2 / 4) / N * (D / 4) ** (2 / 3) * math.sqrt(SLOPE)
+
+def normal_depth(Q):                                            # Manning, bisection, up to 82 % full
+    def flow(y):
+        th = 2 * math.acos(1 - 2 * y / D)
+        A, P = D * D / 8 * (th - math.sin(th)), D * th / 2
+        return A / N * (A / P) ** (2 / 3) * math.sqrt(SLOPE)
+    lo, hi = 1e-4, 0.82 * D
+    if flow(hi) &lt; Q:
+        return float("nan")                                     # the pipe runs full or surcharged
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if flow(mid) &lt; Q else (lo, mid)
+    return lo
+
+Qf = full_flow()
+print(f"full-pipe capacity {Qf:.4f} m3/s, runs full at {Qf / AREA_M2 * 3.6e6:.1f} mm/h")
+print("mm/h  hand peak m3/s  SWMM peak  hand depth m  SWMM depth  rain m3  outfall m3")
+for i in (25, 50, 75, 100, 150):
+    hand = i / 1000 / 3600 * AREA_M2
+    peak, depth, _, v_out, _ = run(i)
+    print(f"{i:4d} {hand:13.4f} {peak:10.4f} {normal_depth(hand):13.3f} {depth:11.3f} {i / 1000 * AREA_M2:8.0f} {v_out:11.0f}")
+
+print("manhole depth m, mm/h, J1 water depth m, flooded m3, most the pipe shortfall allows m3")
+for jm in (3.0, 1.0):
+    for i in (100, 150):
+        _, _, jd, _, vf = run(i, jm)
+        print(f"{jm:15.1f} {i:5d} {jd:16.2f} {vf:11.0f} {max(0.0, (i / 1000 / 3600 * AREA_M2 - Qf) * 3600):28.0f}")
+print(f"friction head for the pipe to pass 150 mm/h: {SLOPE * (150 / 1000 / 3600 * AREA_M2 / Qf) ** 2 * L:.2f} m")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>full-pipe capacity 0.4342 m3/s, runs full at 78.2 mm/h
+mm/h  hand peak m3/s  SWMM peak  hand depth m  SWMM depth  rain m3  outfall m3
+  25        0.1389     0.1389         0.233       0.233      500         499
+  50        0.2778     0.2778         0.349       0.346     1000         999
+  75        0.4167     0.4167         0.471       0.446     1500        1499
+ 100        0.5556     0.5556           nan       0.543     2000        1999
+ 150        0.8333     0.8334           nan       0.580     3000        3000
+manhole depth m, mm/h, J1 water depth m, flooded m3, most the pipe shortfall allows m3
+            3.0   100             0.80           0                          437
+            3.0   150             1.84           0                         1437
+            1.0   100             0.80           0                          437
+            1.0   150             1.00         667                         1437
+friction head for the pipe to pass 150 mm/h: 1.84 m</code></pre>
+<ul>
+<li>Lưu lượng đỉnh khớp cường độ × diện tích đến bốn chữ số thập phân ở mọi cường độ.</li>
+<li>Thể tích cửa xả sai khác thể tích mưa trong vòng 0.2 %. Phần chênh là do lấy mẫu theo bước thời gian.</li>
+<li>Ống chạy đầy ở 78.2 mm/h. Ở 75 mm/h, độ sâu của SWMM là 0.446 m còn công thức độ sâu đều cho 0.471 m. Ống ngắn và cửa ra tự do, nên dòng có thể chưa đạt độ sâu đều. Tôi chưa thử điều này.</li>
+<li>Trên 78.2 mm/h, độ sâu tính tay hiện nan vì ống đã đầy và hố ga bắt đầu dâng nước.</li>
+</ul>
+<p>Khả năng tải không phải ngưỡng ngập. Với hố ga sâu 3 m, 150 mm/h gần gấp đôi khả năng tải của ống mà không ngập.</p>
+<p>Nước dâng trong hố ga bằng cột áp ma sát cần để đẩy dòng qua ống: 0.005 × (Q / Q full)² × 100 m. Công thức cho 0.82 m ở 100 mm/h so với 0.80 m của SWMM, và 1.84 m ở 150 mm/h so với 1.84 m của SWMM. Độ dốc 0.5 m và độ sâu ở cửa ra dường như triệt tiêu nhau ở đây. Tôi chưa kiểm tra độ sâu ở cửa ra.</p>
+<p>Với hố ga sâu 1.0 m, 150 mm/h gây ngập 667 m³. Giới hạn tính tay 1,437 m³ (lưu lượng vượt khả năng tải trong một giờ) là cận trên, và kết quả của SWMM thấp hơn nó.</p>
+<p>Một lỗi của tôi: hàm độ sâu đều đầu tiên chỉ giải được dưới nửa ống, nên dòng 50 mm/h bị trống.</p>
+
+<h2>Công cụ mã nguồn mở và có bản quyền</h2>
+<p>Mọi thứ ở trên là mã nguồn mở và viết kịch bản miễn phí. Cả hai việc đều có gói thương mại, ví dụ WaterGEMS và PCSWMM. Tôi không mở tài liệu của chúng nên không nói gì về khả năng của chúng.</p>
+<p>Đây là quan điểm của tôi, không phải kết luận từ một nguồn: công cụ mở viết kịch bản hợp với chạy hàng loạt kịch bản và đối chiếu chéo. Gói có bản quyền hợp với việc mà khách hàng mong đợi báo cáo, bản đồ và hỗ trợ của nó.</p>
+
+<h2>Danh sách kiểm tra cho một nghiên cứu mạng lưới bằng kịch bản</h2>
+<ol>
+<li>Tạo môi trường ảo mới và chạy <code>pip install wntr pyswmm</code>. Thêm six nếu import lỗi.</li>
+<li>Chạy trường hợp cơ sở và kiểm tra cân bằng lưu lượng.</li>
+<li>Tính tay tổn thất cột áp của hai ống, hoặc một đỉnh mưa.</li>
+<li>In áp suất cơ sở để biết kịch bản có thể thất bại.</li>
+<li>Dùng bước thời gian ngắn hơn sự kiện.</li>
+<li>Lặp qua các kịch bản và giữ đầu vào trong bảng kết quả.</li>
+<li>Kiểm tra tay một kịch bản.</li>
+</ol>
+
+<h2>Một lời nhắc để bắt đầu</h2>
+<pre data-notranslate><code>Write a Python script with WNTR 1.5.0 on Python 3.13.
+Load Net1.inp, stop pump 9 for 6 hours from a start hour I choose, and use pressure-dependent demand.
+Print the unserved volume in m3 for start hours 0, 2, 4, 6, 8 and 12.
+Every time option is in seconds: say so in a comment. List every option you set with its unit.
+Add a hand check of when the tank empties, from the tank area and the demand pattern, and print both.
+Do not use any function you cannot show me in the installed package.</code></pre>
+<p>Chạy nó trên Net1 trước. Nếu nó không cho 641 m³ cho lần dừng từ giờ 0 với bước 5 phút, hãy đọc phần thiết lập của nó trước khi tin bất cứ điều gì khác.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Chạy tập lệnh dừng bơm trên Net1, rồi rút ngắn thời gian dừng còn 3 giờ và dự đoán bằng tay xem lần dừng từ giờ 0 có còn làm ai thiếu nước không. Bài 12 chuyển sang các bộ mô phỏng quy trình đa dụng với DWSIM.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 12, not yet published.</span><span data-l="zh-TW">解答在第 12 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 12 (chưa đăng).</span></p><ol data-l="en"><li><b>Head loss.</b> A pipe of 1,609.3 m, 254 mm and C = 100 carries 20 L/s. Find the Hazen-Williams head loss with the SI formula from the note. By what factor does the loss grow when the flow doubles?</li><li><b>Tank drain.</b> A tank of 15.39 m diameter stands at 38.41 m with a minimum level of 30.48 m. The pump stops at hour 2 and restarts at hour 8. Demand is 83.3 L/s in hours 2 and 3, 97.2 L/s in hours 4 and 5, and 111.0 L/s in hours 6 and 7. When does the tank reach its minimum, and how many m³ go unserved?</li><li><b>Pipe capacity.</b> A 3 ha catchment is fully paved and drains to a 750 mm pipe at 0.4 % with n = 0.013. Find the full-pipe capacity and the rain intensity at which the pipe runs full. How many m³ arrive above capacity in a one-hour storm at 100 mm/h?</li><li><b>Find the bug.</b> An assistant writes <code>wn.options.time.duration = 24</code> to mean one day, then reports the maximum of <code>res.node["pressure"]</code> as the daily maximum. What did the run do, and how would you see it?</li><li><b>Flooding threshold.</b> The note's catchment (2 ha, 600 mm pipe at 0.5 %) drains to a manhole 1.0 m deep. Use the friction head formula from the note to find the rain intensity at which the full pipe needs 1.0 m of head. Then run the script and see where SWMM starts to flood.</li><li><b>Open-ended.</b> You must test a pump station failure on a real network of 2,000 pipes. List what you would check on the model before running scenarios, and what you would check on the results.</li></ol><ol data-l="zh-TW"><li><b>水頭損失。</b>一條 1,609.3 m、254 mm、C = 100 的管輸送 20 L/s。用本篇的 SI 公式求 Hazen-Williams 水頭損失。流量加倍時，損失增加多少倍？</li><li><b>水塔放空。</b>一座直徑 15.39 m 的水塔水位為 38.41 m，最低水位 30.48 m。泵在第 2 小時停止，第 8 小時重啟。需水量在第 2、3 小時為 83.3 L/s，第 4、5 小時為 97.2 L/s，第 6、7 小時為 111.0 L/s。水塔何時到達最低水位？有多少 m³ 沒有被供應？</li><li><b>管容量。</b>一個 3 ha 的集水區全部鋪面，排入 750 mm、坡度 0.4 %、n = 0.013 的管。求滿管容量，以及管剛好滿管時的降雨強度。一小時 100 mm/h 的暴雨中，超過容量的水有多少 m³？</li><li><b>找出錯誤。</b>助理寫了 <code>wn.options.time.duration = 24</code> 想表示一天，然後把 <code>res.node["pressure"]</code> 的最大值報成每日最大壓力。這次模擬實際做了什麼？你要怎麼看出來？</li><li><b>溢流門檻。</b>本篇的集水區（2 ha、600 mm 管、坡度 0.5 %）排入 1.0 m 深的人孔。用本篇的摩擦水頭公式，求滿管需要 1.0 m 水頭時的降雨強度。再執行腳本，看 SWMM 從哪裡開始溢流。</li><li><b>開放題。</b>你要對一個有 2,000 條管的真實管網測試泵站故障。列出跑情境之前你會檢查模型的哪些地方，以及你會檢查結果的哪些地方。</li></ol><ol data-l="vi"><li><b>Tổn thất cột áp.</b> Một ống dài 1,609.3 m, 254 mm, C = 100 dẫn 20 L/s. Tính tổn thất Hazen-Williams bằng công thức SI trong bài. Khi lưu lượng tăng gấp đôi, tổn thất tăng bao nhiêu lần?</li><li><b>Đài cạn nước.</b> Một đài nước đường kính 15.39 m có mực 38.41 m, mực thấp nhất 30.48 m. Bơm dừng ở giờ 2 và chạy lại ở giờ 8. Nhu cầu là 83.3 L/s trong giờ 2 và 3, 97.2 L/s trong giờ 4 và 5, 111.0 L/s trong giờ 6 và 7. Khi nào đài chạm mực thấp nhất, và bao nhiêu m³ không được đáp ứng?</li><li><b>Khả năng tải của ống.</b> Một lưu vực 3 ha lát kín hoàn toàn thoát vào ống 750 mm, độ dốc 0.4 %, n = 0.013. Tính khả năng tải khi đầy ống và cường độ mưa làm ống chạy đầy. Trong trận mưa một giờ 100 mm/h, bao nhiêu m³ đến vượt quá khả năng tải?</li><li><b>Tìm lỗi.</b> Một trợ lý viết <code>wn.options.time.duration = 24</code> với ý là một ngày, rồi báo giá trị lớn nhất của <code>res.node["pressure"]</code> là áp suất lớn nhất trong ngày. Lần chạy đã làm gì, và bạn thấy điều đó bằng cách nào?</li><li><b>Ngưỡng ngập.</b> Lưu vực trong bài (2 ha, ống 600 mm, độ dốc 0.5 %) thoát vào hố ga sâu 1.0 m. Dùng công thức cột áp ma sát trong bài để tìm cường độ mưa mà ống đầy cần 1.0 m cột áp. Sau đó chạy tập lệnh và xem SWMM bắt đầu ngập từ đâu.</li><li><b>Câu mở.</b> Bạn phải thử sự cố trạm bơm trên một mạng thật có 2,000 ống. Liệt kê những gì bạn kiểm tra trên mô hình trước khi chạy kịch bản, và những gì bạn kiểm tra trên kết quả.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/USEPA/WNTR" rel="noopener" target="_blank">WNTR repository (USEPA/WNTR, GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Read the README: a Python package to simulate and analyse the resilience of water distribution networks, with leaks, pressure-dependent demand and demand-driven hydraulics. Read the top of LICENSE.md: Revised BSD, copyright NTESS. Installed WNTR 1.5.0 from PyPI and ran the examples here. The documentation site was not reachable, so I did not read it.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/USEPA/Stormwater-Management-Model" rel="noopener" target="_blank">SWMM source repository (USEPA/Stormwater-Management-Model, GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Read the README: SWMM is a dynamic hydrology-hydraulic water quality model for single-event or continuous simulation of runoff, written in C and released in the public domain. I did not read the SWMM manuals or the source.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/pyswmm/pyswmm" rel="noopener" target="_blank">pyswmm repository (pyswmm/pyswmm, GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Read the README: Python wrappers for SWMM5. Read the LICENSE.txt: BSD-2 Clause. Installed pyswmm 2.2.0 with swmm-toolkit 0.17.0 and ran the storm example here. I did not open the JOSS paper the README cites.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/OpenWaterAnalytics/EPANET" rel="noopener" target="_blank">OWA-EPANET repository (OpenWaterAnalytics/EPANET, GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Read the README: EPANET is an industry-standard program for the hydraulic and water quality behaviour of water distribution pipe networks. I did not read its licence or the toolkit documentation, and I did not check which engine version WNTR ships.</small></li></ul><p class="pager"><a href="ai-10-qsdsan-biology.html">← <span data-l="en">Note 10: previous</span><span data-l="zh-TW">第 10 篇：上一篇</span><span data-l="vi">Bài 10: bài trước</span></a><span class="off"><span data-l="en">Note 12: pending</span><span data-l="zh-TW">第 12 篇：待發布</span><span data-l="vi">Bài 12: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-11" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
