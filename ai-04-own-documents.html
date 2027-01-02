@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 4 of 24</span><span data-l="zh-TW">第 4 篇，共 24 篇</span><span data-l="vi">Bài 4 / 24</span></p><h1><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></h1><p class="lead"><span data-l="en">How to give an AI your own specifications, datasheets and P&amp;IDs, what the context window does to them, how retrieval picks passages, and what must never be pasted into a public tool. Includes the answers to note 3.</span><span data-l="zh-TW">如何把你自己的規範、型錄和 P&amp;ID 交給 AI，上下文視窗會對它們造成什麼影響，檢索如何挑出段落，以及哪些內容絕不能貼進公開工具。內含第 3 篇的解答。</span><span data-l="vi">Cách đưa cho AI đặc tả, datasheet và P&amp;ID của riêng bạn, cửa sổ ngữ cảnh ảnh hưởng thế nào đến chúng, truy xuất chọn đoạn ra sao, và những gì tuyệt đối không dán vào công cụ công khai. Có đáp án của bài 3.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><strong><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></strong></li><li><span class="off"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>The model only knows what fits in its context window, so choose what goes in.</li>
+<li>Retrieval shows it a few passages, not the whole file. Ask for page numbers.</li>
+<li>Decide what may leave your company before you paste anything.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>模型只知道放得進上下文視窗的內容，所以要選擇放什麼進去。</li>
+<li>檢索只讓它看到幾個段落，不是整份檔案。請它給頁碼。</li>
+<li>貼任何東西之前，先決定什麼可以離開公司。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>Mô hình chỉ biết những gì nằm vừa trong cửa sổ ngữ cảnh, nên hãy chọn cái đưa vào.</li>
+<li>Truy xuất chỉ cho nó thấy vài đoạn, không phải cả tệp. Hãy yêu cầu số trang.</li>
+<li>Quyết định điều gì được phép rời công ty trước khi dán bất cứ thứ gì.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-03-verification.html"><span data-l="en">note 3</span><span data-l="zh-TW">第 3 篇</span><span data-l="vi">bài 3</span></a></h2><div data-l="en">
+<p>All numbers below were recomputed with a short script, not by eye.</p>
+<ol>
+<li><b>Charge balance.</b> Divide each concentration by its equivalent weight.
+<ul>
+<li>Cations: Ca 2.99, Mg 1.48, Na 3.92, K 0.15, total <b>8.54 meq/L</b>.</li>
+<li>Anions: HCO<sub>3</sub> 2.95, SO<sub>4</sub> 1.46, Cl 1.55, total <b>5.96 meq/L</b>.</li>
+<li>Balance error = (8.54 − 5.96) / (8.54 + 5.96) = <b>17.8 %</b>.</li>
+</ul>
+Do not accept it. About 2.6 meq/L of anions is missing, for example nitrate, carbonate or a typing error. Ask the lab before you design on it.</li>
+<li><b>Velocity.</b> Area = π × 0.08² / 4 = 0.005027 m². Flow = 60 / 3,600 = 0.016667 m³/s. Velocity = <b>3.32 m/s</b>. The answer 1.9 m/s implies a diameter of about 106 mm. With 107 mm (the bore used in note 3) you get 1.85 m/s, so the assistant most likely kept the pipe size from the earlier example. I cannot prove that from the numbers alone; the check only needs to show that 1.9 is wrong.</li>
+<li><b>Order of magnitude.</b> A quick estimate: 200 m³/h is about 0.056 m³/s, and 0.056 × 30 × 9.81 is about 16 kW of hydraulic power. At 70 % the shaft power is near 23 kW. Exact: hydraulic 16.35 kW, shaft <b>23.4 kW</b>. The claim of 0.6 kW is about 39 times too low. I found no single unit slip that gives 0.6, so it is best treated as an invented number. The rough estimate catches it at once.</li>
+<li><b>Closure.</b> Correct volume = 20 + 3 × (12 − 9) = <b>29 m³</b>. The value 32 m³ appears if only 1 hour of inflow is added (20 + 12), or if the outflow is read as 8 m³/h (20 + 3 × 4). Asking the assistant to print the balance line would show which.</li>
+<li><b>Independent reproduction.</b> Chlorine needed = 150 × 25 = 3,750 g/h as Cl<sub>2</sub>.
+<ul>
+<li>Route 1: product mass = 3,750 / 0.12 = 31,250 g/h = 31.25 kg/h. Volume = 31.25 / 1.2 = <b>26.04 L/h</b>.</li>
+<li>Route 2: each litre of product holds 0.12 × 1.2 = 0.144 kg = 144 g Cl<sub>2</sub>. One litre doses 144,000 mg / 25 mg/L = 5,760 L of water. Then 150,000 L/h / 5,760 = <b>26.04 L/h</b>.</li>
+</ul>
+Route 2 starts from the dose per litre of water and reuses none of route 1's intermediate numbers. It is still the same physics. A stronger second route is a measured one: calibrate the pump in a graduated cylinder and check the residual on site.</li>
+<li><b>Open-ended.</b> No single answer. A good checklist pairs every check with one real or made-up mistake it would have caught.</li>
+</ol>
+</div><div data-l="zh-TW">
+<p>以下所有數字都用短腳本重算過，不是目測。</p>
+<ol>
+<li><b>電荷平衡。</b>把每個濃度除以當量重。
+<ul>
+<li>陽離子：Ca 2.99、Mg 1.48、Na 3.92、K 0.15，合計 <b>8.54 meq/L</b>。</li>
+<li>陰離子：HCO<sub>3</sub> 2.95、SO<sub>4</sub> 1.46、Cl 1.55，合計 <b>5.96 meq/L</b>。</li>
+<li>平衡誤差 = (8.54 − 5.96) / (8.54 + 5.96) = <b>17.8 %</b>。</li>
+</ul>
+不要接受。約缺 2.6 meq/L 的陰離子，例如硝酸鹽、碳酸鹽，或是打字錯誤。設計之前先問實驗室。</li>
+<li><b>流速。</b>截面積 = π × 0.08² / 4 = 0.005027 m²。流量 = 60 / 3,600 = 0.016667 m³/s。流速 = <b>3.32 m/s</b>。答案 1.9 m/s 隱含的管徑約 106 mm。用 107 mm（第 3 篇用的管徑）會得到 1.85 m/s，所以助手很可能沿用了前一個範例的管徑。光看數字我無法證明這點；檢查只需要指出 1.9 是錯的。</li>
+<li><b>數量級。</b>快速估算：200 m³/h 約 0.056 m³/s，0.056 × 30 × 9.81 約 16 kW 水力功率。效率 70 % 時軸功率接近 23 kW。精確值：水力 16.35 kW，軸功率 <b>23.4 kW</b>。0.6 kW 的說法低了約 39 倍。我找不到任何單一的單位失誤能得出 0.6，所以最好當成捏造的數字。粗估一下就能立刻抓到。</li>
+<li><b>守恆。</b>正確體積 = 20 + 3 × (12 − 9) = <b>29 m³</b>。只加 1 小時的進流（20 + 12），或把出流讀成 8 m³/h（20 + 3 × 4），都會得到 32 m³。請助手印出平衡那一行，就知道是哪一種。</li>
+<li><b>獨立重算。</b>所需氯量 = 150 × 25 = 3,750 g/h（以 Cl<sub>2</sub> 計）。
+<ul>
+<li>路徑 1：藥劑質量 = 3,750 / 0.12 = 31,250 g/h = 31.25 kg/h。體積 = 31.25 / 1.2 = <b>26.04 L/h</b>。</li>
+<li>路徑 2：每公升藥劑含 0.12 × 1.2 = 0.144 kg = 144 g Cl<sub>2</sub>。一公升可處理 144,000 mg / 25 mg/L = 5,760 L 的水。於是 150,000 L/h / 5,760 = <b>26.04 L/h</b>。</li>
+</ul>
+路徑 2 從每公升水的加藥量出發，沒有用到路徑 1 的任何中間數字。但物理原理還是同一個。更強的第二條路徑是實測：用量筒校正泵，並在現場檢查餘氯。</li>
+<li><b>開放題。</b>沒有唯一答案。好的清單會讓每一項檢查都對應一個真實或假設的錯誤，說明它能抓到什麼。</li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi con số dưới đây đã được tính lại bằng một đoạn mã ngắn, không phải nhìn bằng mắt.</p>
+<ol>
+<li><b>Cân bằng điện tích.</b> Chia từng nồng độ cho đương lượng gam.
+<ul>
+<li>Cation: Ca 2,99, Mg 1,48, Na 3,92, K 0,15, tổng <b>8,54 meq/L</b>.</li>
+<li>Anion: HCO<sub>3</sub> 2,95, SO<sub>4</sub> 1,46, Cl 1,55, tổng <b>5,96 meq/L</b>.</li>
+<li>Sai số cân bằng = (8,54 − 5,96) / (8,54 + 5,96) = <b>17,8 %</b>.</li>
+</ul>
+Không chấp nhận. Thiếu khoảng 2,6 meq/L anion, ví dụ nitrat, cacbonat hoặc lỗi gõ số. Hỏi phòng thí nghiệm trước khi thiết kế.</li>
+<li><b>Vận tốc.</b> Diện tích = π × 0,08² / 4 = 0,005027 m². Lưu lượng = 60 / 3.600 = 0,016667 m³/s. Vận tốc = <b>3,32 m/s</b>. Đáp án 1,9 m/s ứng với đường kính khoảng 106 mm. Với 107 mm (đường kính dùng ở bài 3) ra 1,85 m/s, nên nhiều khả năng trợ lý giữ nguyên cỡ ống của ví dụ trước. Chỉ từ các con số tôi không chứng minh được điều đó; phép kiểm tra chỉ cần chỉ ra 1,9 là sai.</li>
+<li><b>Bậc độ lớn.</b> Ước lượng nhanh: 200 m³/h khoảng 0,056 m³/s, và 0,056 × 30 × 9,81 khoảng 16 kW công suất thủy lực. Ở hiệu suất 70 % công suất trục gần 23 kW. Chính xác: thủy lực 16,35 kW, công suất trục <b>23,4 kW</b>. Con số 0,6 kW thấp hơn khoảng 39 lần. Tôi không tìm ra một lỗi đơn vị nào cho ra 0,6, nên tốt nhất coi đó là con số bịa. Ước lượng thô bắt được ngay.</li>
+<li><b>Cân bằng.</b> Thể tích đúng = 20 + 3 × (12 − 9) = <b>29 m³</b>. Ra 32 m³ nếu chỉ cộng 1 giờ nước vào (20 + 12), hoặc nếu đọc lưu lượng xả là 8 m³/h (20 + 3 × 4). Yêu cầu trợ lý in dòng cân bằng sẽ cho biết là trường hợp nào.</li>
+<li><b>Tính lại độc lập.</b> Clo cần = 150 × 25 = 3.750 g/h tính theo Cl<sub>2</sub>.
+<ul>
+<li>Đường 1: khối lượng dung dịch = 3.750 / 0,12 = 31.250 g/h = 31,25 kg/h. Thể tích = 31,25 / 1,2 = <b>26,04 L/h</b>.</li>
+<li>Đường 2: mỗi lít dung dịch chứa 0,12 × 1,2 = 0,144 kg = 144 g Cl<sub>2</sub>. Một lít xử lý được 144.000 mg / 25 mg/L = 5.760 L nước. Vậy 150.000 L/h / 5.760 = <b>26,04 L/h</b>.</li>
+</ul>
+Đường 2 xuất phát từ liều trên mỗi lít nước và không dùng số trung gian nào của đường 1. Nhưng vẫn là cùng một nguyên lý vật lý. Đường thứ hai mạnh hơn là đo thực tế: hiệu chuẩn bơm bằng ống đong và kiểm tra clo dư tại hiện trường.</li>
+<li><b>Mở.</b> Không có đáp án duy nhất. Danh mục tốt ghép mỗi phép kiểm tra với một sai sót thật hoặc tự nghĩ mà nó sẽ bắt được.</li>
+</ol>
+</div></section><div data-l="en"><h2>Three ways to give the AI your document</h2>
+<p>Asking about a standard or a datasheet from memory invites a made-up answer (<a href="ai-03-verification.html">note 3</a>). Give the model the page instead.</p>
+<ol>
+<li>Paste an excerpt into the prompt.</li>
+<li>Upload the file and let the tool put the whole text in the prompt.</li>
+<li>Connect a folder and let a retrieval tool fetch passages for each question.</li>
+</ol>
+<p>Each one has a limit. The next two sections cover them.</p>
+
+<h2>The context window</h2>
+<p>A model reads text as tokens. A common rule of thumb for English is 1 token per 0.75 words. It is background knowledge, and it changes with the tool, the language and the content.</p>
+<p>The window is the most tokens the model can take in one request, your prompt and its answer together. Your tool's documentation gives the number. The examples below use 200,000 tokens.</p>
+<p><b>Example 1: how much fits.</b> A 60-page specification at 500 words a page has 30,000 words, about 40,000 tokens. That is 20 % of the window. Ten datasheets of 8 pages at 400 words each come to about 42,700 tokens, 21 %.</p>
+<ul>
+<li>Tables, part numbers and units cost more tokens per word than prose.</li>
+<li>A scanned P&amp;ID is a picture. The model reads tag text from the image and can misread it.</li>
+<li>A text layer in the PDF gives better results than a scan. Check by selecting text in the file.</li>
+</ul>
+<p>Fitting in the window does not mean every line is used equally. Liu and colleagues tested models on long inputs. Accuracy was highest when the relevant passage sat at the start or end, and it dropped when the passage was in the middle.</p>
+<p>Anthropic's guidance for long documents gives three habits, and they cost nothing.</p>
+<ol>
+<li>Put the documents at the top of the prompt and your question at the end.</li>
+<li>Label each document with its name, for example in a tag with a source line.</li>
+<li>Ask the model to quote the relevant lines first, then answer.</li>
+</ol>
+
+<h2>Retrieval: the model sees a few passages</h2>
+<p>Retrieval-augmented generation, introduced by Lewis and colleagues, adds a search step before the answer. The tool splits your files into chunks and indexes them. For each question it fetches the closest chunks and puts them in the prompt.</p>
+<p><b>Example 2: what the model sees.</b> Take the 40,000-token specification again. Chunks of 500 tokens with an overlap of 50 advance 450 tokens each, so there are 40,000 / 450 = 89 chunks. If the tool returns the top 5, the model reads 2,500 tokens. That is 6.3 % of the document.</p>
+<p>Three failures to watch for:</p>
+<ul>
+<li>A table is cut across chunks, and the rows that arrive have lost the header with the units.</li>
+<li>The clause you need is not among the top 5, and the model answers from the wrong one.</li>
+<li>The model fills a gap from memory and does not say so.</li>
+</ul>
+<p>Counter them with the same habits. Ask for the page and section of every value. Ask "which values did you not find in the text?". Open the page and read the row yourself.</p>
+
+<h2>What must not leave the building</h2>
+<p>Settle this before you paste. The OWASP list of risks for LLM applications names sensitive information disclosure as a risk in its own right. Your contract, and the client's, decide what is allowed.</p>
+<p>Usually off limits for a public tool:</p>
+<ul>
+<li>Client and site names, and anything that identifies the client.</li>
+<li>Prices, vendor quotes and margins.</li>
+<li>Drawings and documents marked confidential or covered by an NDA.</li>
+<li>Network addresses, passwords and control system details.</li>
+<li>Personal data of staff or operators.</li>
+</ul>
+<p>Background knowledge, with no source behind it: removing the client name is not enough if the tags, the layout and the numbers still point to one plant. Strip what you can, and when in doubt ask.</p>
+<p><b>Where the tools differ.</b> A hosted assistant is licensed software. Your text goes to the provider, and what happens to it depends on the plan and its terms. Read the terms of the plan you use, and use the tool your company approves.</p>
+<p>An open model on your own machine keeps the text with you. llama.cpp is one such runner and carries the MIT licence. You pay in set-up work and hardware, and small local models are weaker at long documents and calculation. Note 1 lists more tools.</p>
+
+<h2>Checklist before you ask</h2>
+<ol>
+<li>Is this document allowed in this tool? If unsure, stop and ask.</li>
+<li>Cut it to the pages you need, and remove names and prices.</li>
+<li>Put the text first and the question last.</li>
+<li>Ask for quotes with page numbers.</li>
+<li>Ask what the model did not find.</li>
+<li>Open each quoted page and read the value yourself.</li>
+</ol>
+<p>A prompt you can reuse:</p>
+<pre><code>Documents are above. Use only them.
+Task: list rated flow, head, power and material for pump P-201.
+For each value: quote the line, give the document and page,
+and state the unit as written.
+If a value is not in the text, write "not found". Do not guess.</code></pre>
+
+<h2>Next step</h2>
+<p>Take one datasheet you are allowed to use, run the prompt above on it, and open the page for each value the model quotes. Note 5 then moves the calculation into code you can rerun.</p>
+</div><div data-l="zh-TW"><h2>把文件交給 AI 的三種方式</h2>
+<p>憑記憶去問某個標準或型錄，等於邀請它編造答案（<a href="ai-03-verification.html">第 3 篇</a>）。請直接把那一頁交給模型。</p>
+<ol>
+<li>把節錄貼進提示詞。</li>
+<li>上傳檔案，讓工具把全文放進提示詞。</li>
+<li>連接一個資料夾，讓檢索工具為每個問題取回段落。</li>
+</ol>
+<p>每一種都有限制。下面兩節會談。</p>
+
+<h2>上下文視窗</h2>
+<p>模型以 token 讀取文字。英文常用的經驗法則是每 0.75 個字 1 個 token。這是背景知識，會隨工具、語言與內容而變。</p>
+<p>視窗是模型在一次請求中能接收的最大 token 數，你的提示詞與它的回答合計。工具的文件會給出這個數字。以下範例用 200,000 token。</p>
+<p><b>範例 1：放得下多少。</b>一份 60 頁、每頁 500 字的規範有 30,000 字，約 40,000 token。那是視窗的 20 %。十份各 8 頁、每頁 400 字的型錄合計約 42,700 token，21 %。</p>
+<ul>
+<li>表格、料號與單位，每個字耗用的 token 比一般文章多。</li>
+<li>掃描的 P&amp;ID 是一張圖片。模型從影像讀取管號文字，可能讀錯。</li>
+<li>PDF 有文字層，結果比掃描檔好。在檔案裡試著選取文字就能確認。</li>
+</ul>
+<p>放得進視窗，不代表每一行都被同等對待。Liu 等人用長輸入測試模型。相關段落在開頭或結尾時準確率最高，在中間時會下降。</p>
+<p>Anthropic 針對長文件的指引有三個習慣，而且不花任何成本。</p>
+<ol>
+<li>把文件放在提示詞的最上面，問題放在最後。</li>
+<li>替每份文件標上名稱，例如用標籤加一行來源。</li>
+<li>請模型先引用相關的行，再回答。</li>
+</ol>
+
+<h2>檢索：模型只看到幾個段落</h2>
+<p>檢索增強生成由 Lewis 等人提出，在回答之前加一個搜尋步驟。工具把你的檔案切成區塊並建立索引。每次提問時取回最接近的區塊，放進提示詞。</p>
+<p><b>範例 2：模型看到什麼。</b>再拿 40,000 token 的規範來看。區塊 500 token、重疊 50，每塊前進 450 token，所以有 40,000 / 450 = 89 個區塊。若工具回傳前 5 個，模型讀到 2,500 token，也就是文件的 6.3 %。</p>
+<p>要留意三種失誤：</p>
+<ul>
+<li>表格被切在不同區塊，送來的列已經沒有帶單位的表頭。</li>
+<li>你要的條文不在前 5 個，模型就拿錯的那條來回答。</li>
+<li>模型憑記憶補上缺口，而且沒有說明。</li>
+</ul>
+<p>用同樣的習慣應對。要求每個數值附上頁碼與章節。問它「哪些數值在文字中找不到？」。打開那一頁，自己讀那一列。</p>
+
+<h2>哪些內容不能離開公司</h2>
+<p>貼之前先把這件事弄清楚。OWASP 的 LLM 應用風險清單把敏感資訊洩露單獨列為一項風險。你的合約與客戶的合約決定什麼可以做。</p>
+<p>通常不能放進公開工具的：</p>
+<ul>
+<li>客戶與廠區名稱，以及任何能識別客戶的內容。</li>
+<li>價格、廠商報價與利潤。</li>
+<li>標示機密或受保密協議（NDA）約束的圖面與文件。</li>
+<li>網路位址、密碼與控制系統細節。</li>
+<li>員工或操作人員的個資。</li>
+</ul>
+<p>背景知識，沒有來源：若管號、配置與數字仍指向某一座廠，只拿掉客戶名稱並不夠。能刪的都刪，有疑問就問。</p>
+<p><b>工具的差別。</b>託管式助手是授權軟體。你的文字會送到供應商，之後怎麼處理取決於方案與條款。請讀你所用方案的條款，並使用公司核准的工具。</p>
+<p>自己電腦上的開源模型，讓文字留在你手上。llama.cpp 是這類執行器之一，採用 MIT 授權。代價是設定工作與硬體，而且小型本地模型處理長文件與計算較弱。第 1 篇列出更多工具。</p>
+
+<h2>提問前的檢查清單</h2>
+<ol>
+<li>這份文件可以放進這個工具嗎？不確定就停下來問。</li>
+<li>剪到只剩你需要的頁面，並移除名稱與價格。</li>
+<li>文字放前面，問題放最後。</li>
+<li>要求引用並附頁碼。</li>
+<li>問模型哪些內容它沒有找到。</li>
+<li>打開每個被引用的頁面，自己讀數值。</li>
+</ol>
+<p>一段可重複使用的提示詞：</p>
+<pre><code>Documents are above. Use only them.
+Task: list rated flow, head, power and material for pump P-201.
+For each value: quote the line, give the document and page,
+and state the unit as written.
+If a value is not in the text, write "not found". Do not guess.</code></pre>
+
+<h2>下一步</h2>
+<p>拿一份你可以使用的型錄，對它執行上面的提示詞，並打開模型引用的每個數值所在的頁面。第 5 篇接著把計算搬進可重跑的程式碼。</p>
+</div><div data-l="vi"><h2>Ba cách đưa tài liệu cho AI</h2>
+<p>Hỏi về một tiêu chuẩn hay datasheet theo trí nhớ là mời nó bịa câu trả lời (<a href="ai-03-verification.html">bài 3</a>). Hãy đưa trang đó cho mô hình.</p>
+<ol>
+<li>Dán một đoạn trích vào prompt.</li>
+<li>Tải tệp lên và để công cụ đưa toàn bộ văn bản vào prompt.</li>
+<li>Kết nối một thư mục và để công cụ truy xuất lấy các đoạn cho từng câu hỏi.</li>
+</ol>
+<p>Mỗi cách có một giới hạn. Hai phần tiếp theo nói về chúng.</p>
+
+<h2>Cửa sổ ngữ cảnh</h2>
+<p>Mô hình đọc văn bản dưới dạng token. Quy tắc kinh nghiệm thường dùng cho tiếng Anh là 1 token ứng với 0,75 từ. Đây là kiến thức nền, và thay đổi theo công cụ, ngôn ngữ và nội dung.</p>
+<p>Cửa sổ là số token tối đa mô hình nhận trong một yêu cầu, gồm cả prompt của bạn và câu trả lời của nó. Tài liệu của công cụ cho biết con số này. Các ví dụ dưới đây dùng 200.000 token.</p>
+<p><b>Ví dụ 1: vừa được bao nhiêu.</b> Một bản đặc tả 60 trang, 500 từ mỗi trang có 30.000 từ, khoảng 40.000 token. Đó là 20 % cửa sổ. Mười datasheet, mỗi bộ 8 trang và 400 từ mỗi trang, cộng lại khoảng 42.700 token, 21 %.</p>
+<ul>
+<li>Bảng, mã hàng và đơn vị tốn nhiều token cho mỗi từ hơn văn xuôi.</li>
+<li>P&amp;ID quét là một bức ảnh. Mô hình đọc chữ ghi mã thiết bị từ hình ảnh và có thể đọc sai.</li>
+<li>Tệp PDF có lớp văn bản cho kết quả tốt hơn bản quét. Thử chọn văn bản trong tệp để kiểm tra.</li>
+</ul>
+<p>Vừa trong cửa sổ không có nghĩa là dòng nào cũng được dùng như nhau. Liu và cộng sự thử các mô hình với đầu vào dài. Độ chính xác cao nhất khi đoạn liên quan nằm ở đầu hoặc cuối, và giảm khi nó nằm ở giữa.</p>
+<p>Hướng dẫn của Anthropic cho tài liệu dài có ba thói quen, và không tốn gì.</p>
+<ol>
+<li>Đặt tài liệu ở đầu prompt và câu hỏi ở cuối.</li>
+<li>Gắn tên cho từng tài liệu, ví dụ bằng một thẻ kèm dòng nguồn.</li>
+<li>Yêu cầu mô hình trích các dòng liên quan trước, rồi mới trả lời.</li>
+</ol>
+
+<h2>Truy xuất: mô hình chỉ thấy vài đoạn</h2>
+<p>Sinh văn bản có truy xuất bổ sung, do Lewis và cộng sự đề xuất, thêm một bước tìm kiếm trước khi trả lời. Công cụ chia tệp của bạn thành các khối và lập chỉ mục. Với mỗi câu hỏi nó lấy các khối gần nhất và đưa vào prompt.</p>
+<p><b>Ví dụ 2: mô hình thấy gì.</b> Lại lấy bản đặc tả 40.000 token. Khối 500 token với phần chồng 50 tiến thêm 450 token mỗi khối, nên có 40.000 / 450 = 89 khối. Nếu công cụ trả về 5 khối đầu, mô hình đọc 2.500 token. Đó là 6,3 % tài liệu.</p>
+<p>Ba lỗi cần để ý:</p>
+<ul>
+<li>Một bảng bị cắt qua nhiều khối, và các hàng đến nơi đã mất phần tiêu đề có đơn vị.</li>
+<li>Điều khoản bạn cần không nằm trong 5 khối đầu, và mô hình trả lời từ điều khoản sai.</li>
+<li>Mô hình lấp chỗ trống từ trí nhớ mà không nói ra.</li>
+</ul>
+<p>Đối phó bằng cùng các thói quen. Yêu cầu trang và mục của mọi giá trị. Hỏi "giá trị nào bạn không tìm thấy trong văn bản?". Mở trang đó và tự đọc hàng đó.</p>
+
+<h2>Điều gì không được rời công ty</h2>
+<p>Quyết định việc này trước khi dán. Danh sách rủi ro của OWASP cho ứng dụng LLM nêu việc lộ thông tin nhạy cảm thành một rủi ro riêng. Hợp đồng của bạn và của khách hàng quyết định điều gì được phép.</p>
+<p>Thường không được đưa vào công cụ công khai:</p>
+<ul>
+<li>Tên khách hàng và nhà máy, và mọi thứ nhận ra khách hàng.</li>
+<li>Giá, báo giá nhà cung cấp và biên lợi nhuận.</li>
+<li>Bản vẽ và tài liệu đánh dấu mật hoặc thuộc thỏa thuận bảo mật (NDA).</li>
+<li>Địa chỉ mạng, mật khẩu và chi tiết hệ thống điều khiển.</li>
+<li>Dữ liệu cá nhân của nhân viên hoặc người vận hành.</li>
+</ul>
+<p>Kiến thức nền, không có nguồn: bỏ tên khách hàng là chưa đủ nếu mã thiết bị, bố trí và con số vẫn chỉ đến một nhà máy. Xóa những gì xóa được, và khi nghi ngờ thì hỏi.</p>
+<p><b>Các công cụ khác nhau ở đâu.</b> Trợ lý lưu trữ trên đám mây là phần mềm có bản quyền. Văn bản của bạn đến nhà cung cấp, và việc xử lý nó phụ thuộc vào gói dịch vụ và điều khoản. Hãy đọc điều khoản của gói bạn dùng, và dùng công cụ công ty đã duyệt.</p>
+<p>Một mô hình mã nguồn mở chạy trên máy của bạn giữ văn bản ở lại với bạn. llama.cpp là một trình chạy như vậy và theo giấy phép MIT. Bạn trả giá bằng công cài đặt và phần cứng, và các mô hình cục bộ nhỏ yếu hơn với tài liệu dài và tính toán. Bài 1 liệt kê thêm công cụ.</p>
+
+<h2>Danh mục kiểm tra trước khi hỏi</h2>
+<ol>
+<li>Tài liệu này có được phép dùng trong công cụ này không? Nếu không chắc, dừng lại và hỏi.</li>
+<li>Cắt còn các trang bạn cần, và bỏ tên và giá.</li>
+<li>Đặt văn bản ở trước và câu hỏi ở cuối.</li>
+<li>Yêu cầu trích dẫn kèm số trang.</li>
+<li>Hỏi mô hình đã không tìm thấy gì.</li>
+<li>Mở từng trang được trích và tự đọc giá trị.</li>
+</ol>
+<p>Một prompt có thể dùng lại:</p>
+<pre><code>Documents are above. Use only them.
+Task: list rated flow, head, power and material for pump P-201.
+For each value: quote the line, give the document and page,
+and state the unit as written.
+If a value is not in the text, write "not found". Do not guess.</code></pre>
+
+<h2>Bước tiếp theo</h2>
+<p>Lấy một datasheet bạn được phép dùng, chạy prompt trên với nó, và mở trang của từng giá trị mô hình trích. Bài 5 sau đó chuyển phép tính vào mã bạn có thể chạy lại.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 5, not yet published.</span><span data-l="zh-TW">解答在第 5 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 5 (chưa đăng).</span></p><ol data-l="en"><li><b>Will it fit?</b> A specification has 120 pages at 450 words a page. Use 0.75 words per token. Find the token count, and the share of a 128,000-token window. Then split it into chunks of 400 tokens with an overlap of 40, and find how many chunks there are and what share of the text a top-6 retrieval returns.</li><li><b>Table across chunks.</b> A pump table takes 900 tokens. Its first 120 tokens are the header with the units. Chunks hold 500 tokens with no overlap, and the table starts at token 400 of chunk k. How many chunks does it touch, and which of them has no header? Suggest two ways to fix the problem.</li><li><b>Redaction.</b> Mark what you would remove or replace before pasting this into a hosted assistant: "Acme Semiconductor Fab 3, PO 4500123. RO skid RO-101 quoted by Vendor X at USD 182,000. PLC at 10.20.4.15. Permeate 150 m³/h at 15 µS/cm." Say what you would keep so the question still works.</li><li><b>Order in the prompt.</b> A colleague pastes a 35,000-token datasheet set after a three-line question and gets a wrong value from the middle of the text. Rewrite the prompt structure using the three habits from this note, and say which one addresses the middle-of-the-text problem.</li><li><b>Quote check.</b> An assistant answers: "P-201 is rated 45 m³/h at 32 m (datasheet, page 7)". You open page 7 and the pump rating reads 4.5 m³/h at 32 m. List the checks you run next and what you tell the colleague who will use the value.</li><li><b>Open-ended.</b> List the documents you use in a typical week. Sort each into three groups: allowed in a hosted tool, allowed only in an approved or local tool, never. Give one reason for each group.</li></ol><ol data-l="zh-TW"><li><b>放得下嗎？</b>一份規範有 120 頁，每頁 450 字。以每 token 0.75 字計算。求 token 數，以及佔 128,000 token 視窗的比例。再切成每塊 400 token、重疊 40，求有幾個區塊，以及前 6 名檢索回傳的文字佔多少比例。</li><li><b>表格橫跨區塊。</b>一張泵浦表格佔 900 token，前 120 token 是帶單位的表頭。每個區塊 500 token、不重疊，表格從區塊 k 的第 400 個 token 開始。它跨越幾個區塊，哪一個沒有表頭？提出兩種解決方法。</li><li><b>去識別。</b>在把這段貼進託管式助手之前，標出你會移除或替換的部分：「Acme Semiconductor Fab 3, PO 4500123. RO skid RO-101 quoted by Vendor X at USD 182,000. PLC at 10.20.4.15. Permeate 150 m³/h at 15 µS/cm.」說明你會保留什麼，讓問題仍然成立。</li><li><b>提示詞的順序。</b>一位同事把 35,000 token 的型錄貼在三行問題之後，從文字中間得到錯誤的數值。用本篇的三個習慣改寫提示詞結構，並說明哪一個習慣針對「文字中間」的問題。</li><li><b>引文核對。</b>一個助手回答：「P-201 額定 45 m³/h、32 m（型錄第 7 頁）」。你打開第 7 頁，泵浦額定寫的是 4.5 m³/h、32 m。列出你接下來要做的檢查，以及你要對將使用這個數值的同事說什麼。</li><li><b>開放題。</b>列出你一般一週會用到的文件。分成三組：可用於託管工具、只能用於核准或本地工具、絕不可以。每組各給一個理由。</li></ol><ol data-l="vi"><li><b>Có vừa không?</b> Một bản đặc tả có 120 trang, 450 từ mỗi trang. Dùng 0,75 từ mỗi token. Tìm số token và tỷ lệ so với cửa sổ 128.000 token. Sau đó chia thành khối 400 token với phần chồng 40, tìm số khối và phần văn bản mà truy xuất 6 khối đầu trả về.</li><li><b>Bảng qua nhiều khối.</b> Một bảng bơm chiếm 900 token. 120 token đầu là tiêu đề có đơn vị. Mỗi khối 500 token, không chồng, và bảng bắt đầu ở token thứ 400 của khối k. Bảng chạm vào bao nhiêu khối, và khối nào không có tiêu đề? Đề xuất hai cách khắc phục.</li><li><b>Che thông tin.</b> Đánh dấu những gì bạn sẽ xóa hoặc thay trước khi dán đoạn này vào trợ lý trên đám mây: "Acme Semiconductor Fab 3, PO 4500123. RO skid RO-101 quoted by Vendor X at USD 182,000. PLC at 10.20.4.15. Permeate 150 m³/h at 15 µS/cm." Nói bạn giữ lại gì để câu hỏi vẫn còn nghĩa.</li><li><b>Thứ tự trong prompt.</b> Một đồng nghiệp dán bộ datasheet 35.000 token sau một câu hỏi ba dòng và nhận giá trị sai từ giữa văn bản. Viết lại cấu trúc prompt theo ba thói quen của bài này, và nói thói quen nào giải quyết vấn đề giữa văn bản.</li><li><b>Kiểm tra trích dẫn.</b> Một trợ lý trả lời: "P-201 định mức 45 m³/h ở 32 m (datasheet, trang 7)". Bạn mở trang 7 và định mức bơm ghi 4,5 m³/h ở 32 m. Liệt kê các kiểm tra bạn làm tiếp theo và điều bạn nói với đồng nghiệp sẽ dùng giá trị đó.</li><li><b>Mở.</b> Liệt kê các tài liệu bạn dùng trong một tuần điển hình. Xếp mỗi loại vào ba nhóm: được phép dùng trong công cụ trên đám mây, chỉ được dùng trong công cụ đã duyệt hoặc cục bộ, tuyệt đối không. Nêu một lý do cho mỗi nhóm.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://aclanthology.org/2024.tacl-1.9/" rel="noopener" target="_blank">Liu et al., Lost in the Middle: How Language Models Use Long Contexts (TACL 12, 2024; arXiv 2307.03172)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search that returned the record (authors, journal, volume 12, pages 157 to 173, and the finding on position). The full text was not opened because the host is not reachable from the build environment; the finding used here comes from the search summary only.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://arxiv.org/abs/2005.11401" rel="noopener" target="_blank">Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv 2005.11401)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Record confirmed by web search (authors, dates, the idea of combining a generator with a retrieval component). The full text was not opened because the host is not reachable from the build environment. The search did not confirm a conference venue, so none is named here.</small></li><li><span class="k official"><span data-l="en">Official docs</span><span data-l="zh-TW">官方文件</span><span data-l="vi">Tài liệu chính thức</span></span> <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener" target="_blank">Anthropic: Prompting best practices (long context prompting section)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Page opened; read the long context section (documents at the top, question at the end, source tags, quote first). The rest of the page was not re-read. Documents a commercial assistant; free to read.</small></li><li><span class="k official"><span data-l="en">Official docs</span><span data-l="zh-TW">官方文件</span><span data-l="vi">Tài liệu chính thức</span></span> <a href="https://genai.owasp.org/llmrisk/llm02/" rel="noopener" target="_blank">OWASP GenAI: LLM02:2025 Sensitive Information Disclosure</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read (risk of exposing sensitive data through output). The page was not opened because the host is not reachable from the build environment.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/ggml-org/llama.cpp" rel="noopener" target="_blank">llama.cpp repository (ggml-org)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Licence file opened: MIT, copyright The ggml authors. The README was not read beyond the search summary. Named only as an example of a local runner; no performance claim is made.</small></li></ul><p class="pager"><a href="ai-03-verification.html">← <span data-l="en">Note 3: previous</span><span data-l="zh-TW">第 3 篇：上一篇</span><span data-l="vi">Bài 3: bài trước</span></a><span class="off"><span data-l="en">Note 5: pending</span><span data-l="zh-TW">第 5 篇：待發布</span><span data-l="vi">Bài 5: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-4" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.D5V969IA.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.B6Q7xNhk.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
