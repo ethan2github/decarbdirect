@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Membrane systems: vendor projections and AI cross-checks | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 8 of 24</span><span data-l="zh-TW">第 8 篇，共 24 篇</span><span data-l="vi">Bài 8 / 24</span></p><h1><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></h1><p class="lead"><span data-l="en">A short Python audit for an RO projection sheet: flow and salt closure, flux, flows per vessel, osmotic pressure and the pressure after fouling. Includes the answers to note 7.</span><span data-l="zh-TW">用一個短 Python 程式稽核 RO 模擬報告：流量與鹽量閉合、通量、每支容器流量、滲透壓，以及積垢後的壓力。內含第 7 篇的解答。</span><span data-l="vi">Một đoạn Python ngắn để kiểm tra bản chiếu RO: cân bằng lưu lượng và muối, thông lượng, lưu lượng mỗi vỏ màng, áp suất thẩm thấu và áp suất sau khi bám bẩn. Có đáp án của bài 7.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><a href="ai-05-python-units.html"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></a></li><li><a href="ai-06-mass-balance.html"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></a></li><li><a href="ai-07-hydraulics.html"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></a></li><li><strong><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></strong></li><li><span class="off"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>A vendor projection is a model run on nominal element data. It is an estimate, not a guarantee.</li>
+<li>You can audit one with six checks and a page of Python.</li>
+<li>Give an AI tool the projection text and ask for the audit script. Then run the script and read every line it prints.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>廠商的模擬報告是用標稱膜元件數據跑出來的模型。它是估計值，不是保證。</li>
+<li>用六項檢查和一頁 Python 就能稽核一份報告。</li>
+<li>把報告文字交給 AI 工具，請它寫稽核程式。然後執行程式，逐行讀它印出的結果。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>Bản chiếu của nhà cung cấp là một mô hình chạy trên dữ liệu danh định của phần tử màng. Nó là ước tính, không phải bảo đảm.</li>
+<li>Bạn có thể kiểm tra nó bằng sáu phép kiểm và một trang Python.</li>
+<li>Đưa văn bản bản chiếu cho công cụ AI và nhờ viết mã kiểm tra. Sau đó chạy mã và đọc từng dòng nó in ra.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-07-hydraulics.html"><span data-l="en">note 7</span><span data-l="zh-TW">第 7 篇</span><span data-l="vi">bài 7</span></a></h2><div data-l="en">
+<p>All numbers below were recomputed in Python with the Swamee-Jain equation from note 7. Water at 20 °C, ρ = 998 kg/m³, μ = 1.0 mPa·s.</p>
+<ol>
+<li><b>Velocity and friction.</b> 25 m³/h in an 80 mm pipe, roughness 0.045 mm.
+<ul>
+<li>Velocity <b>1.38 m/s</b>, Re <b>110,303</b>, f <b>0.0204</b>.</li>
+<li>Friction loss <b>2.49 m per 100 m</b> of straight pipe.</li>
+</ul></li>
+<li><b>Power.</b> 60 m³/h at 32 m head, 68 % efficiency.
+<ul>
+<li>Hydraulic power = 998 × 9.81 × (60 / 3,600) × 32 = <b>5.22 kW</b>.</li>
+<li>Shaft power = 5.22 / 0.68 = <b>7.68 kW</b>.</li>
+</ul></li>
+<li><b>Smaller pipe.</b> DN80 in place of DN100, everything else as in the example.
+<ul>
+<li>At 40 m³/h: velocity <b>2.21 m/s</b>, Re 176,485, f 0.0195, friction <b>8.89 m</b>.</li>
+<li>System head at 40 m³/h is 12 + 8.89 = <b>20.89 m</b>. The pump gives 19.44 m there.</li>
+<li>Duty point: <b>38.5 m³/h at 20.2 m</b>. The pump falls 3.9 % short of 40 m³/h.</li>
+<li>The velocity is also above the 2 m/s that many designers use as a limit.</li>
+</ul></li>
+<li><b>Find the bug.</b> The code leaves out the 4 in the area.
+<ul>
+<li>The velocity comes out <b>4 times too low</b> (0.35 m/s instead of 1.41 m/s).</li>
+<li>Friction loss goes with v², so it would be 16 times too low. The friction factor rises a little at low velocity, so the example gives <b>13.5 times too low</b>: 0.22 m instead of 3.03 m.</li>
+<li>Re is also 4 times too low. The answer looks calm and is wrong.</li>
+</ul></li>
+<li><b>Read the curves.</b> Pump 30 − 0.0066 Q². System 15 + 0.0040 Q².
+<ul>
+<li>30 − 15 = 0.0106 Q², so Q² = 1,415 and the duty point is <b>37.6 m³/h at 20.7 m</b>.</li>
+<li>At 45 m³/h the pump gives 16.6 m and the system needs 23.1 m. <b>No</b>, it does not reach 45 m³/h.</li>
+</ul></li>
+<li><b>Open-ended.</b> No single answer. A good list has velocity, Re, a hand estimate of one point, units on every input, and the source of the roughness and K values. Most people pick the hand estimate, because it catches wrong units and wrong formulas at once.</li>
+</ol>
+</div><div data-l="zh-TW">
+<p>以下所有數字都用 Python 依第 7 篇的 Swamee-Jain 公式重算過。水溫 20 °C，ρ = 998 kg/m³，μ = 1.0 mPa·s。</p>
+<ol>
+<li><b>流速與摩擦。</b>25 m³/h 流經 80 mm 管，粗糙度 0.045 mm。
+<ul>
+<li>流速 <b>1.38 m/s</b>，Re <b>110,303</b>，f <b>0.0204</b>。</li>
+<li>每 100 m 直管的摩擦損失 <b>2.49 m</b>。</li>
+</ul></li>
+<li><b>功率。</b>60 m³/h、揚程 32 m、效率 68 %。
+<ul>
+<li>水力功率 = 998 × 9.81 × (60 / 3,600) × 32 = <b>5.22 kW</b>。</li>
+<li>軸功率 = 5.22 / 0.68 = <b>7.68 kW</b>。</li>
+</ul></li>
+<li><b>較小的管。</b>DN80 取代 DN100，其餘同範例。
+<ul>
+<li>40 m³/h 時：流速 <b>2.21 m/s</b>，Re 176,485，f 0.0195，摩擦 <b>8.89 m</b>。</li>
+<li>40 m³/h 的系統揚程是 12 + 8.89 = <b>20.89 m</b>。泵浦在該流量只有 19.44 m。</li>
+<li>工作點：<b>38.5 m³/h、20.2 m</b>。泵浦比 40 m³/h 少 3.9 %。</li>
+<li>流速也超過許多設計者採用的 2 m/s 上限。</li>
+</ul></li>
+<li><b>找出錯誤。</b>程式碼漏掉面積公式裡的 4。
+<ul>
+<li>流速算出來<b>低 4 倍</b>（0.35 m/s，正確是 1.41 m/s）。</li>
+<li>摩擦損失與 v² 成正比，所以會低 16 倍。流速低時摩擦係數會略升，範例實際是<b>低 13.5 倍</b>：0.22 m，正確是 3.03 m。</li>
+<li>Re 也低 4 倍。結果看起來很平穩，但是錯的。</li>
+</ul></li>
+<li><b>讀曲線。</b>泵浦 30 − 0.0066 Q²。系統 15 + 0.0040 Q²。
+<ul>
+<li>30 − 15 = 0.0106 Q²，所以 Q² = 1,415，工作點是 <b>37.6 m³/h、20.7 m</b>。</li>
+<li>45 m³/h 時泵浦給 16.6 m，系統需要 23.1 m。<b>不行</b>，它到不了 45 m³/h。</li>
+</ul></li>
+<li><b>開放題。</b>沒有唯一答案。好的清單包含流速、Re、一個點的手算估值、每個輸入都有單位，以及粗糙度和 K 值的來源。多數人會選手算估值，因為它一次就能抓到單位錯誤和公式錯誤。</li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi số liệu dưới đây đã được tính lại bằng Python với công thức Swamee-Jain của bài 7. Nước 20 °C, ρ = 998 kg/m³, μ = 1.0 mPa·s.</p>
+<ol>
+<li><b>Vận tốc và ma sát.</b> 25 m³/h trong ống 80 mm, độ nhám 0.045 mm.
+<ul>
+<li>Vận tốc <b>1.38 m/s</b>, Re <b>110,303</b>, f <b>0.0204</b>.</li>
+<li>Tổn thất ma sát <b>2.49 m trên 100 m</b> ống thẳng.</li>
+</ul></li>
+<li><b>Công suất.</b> 60 m³/h, cột áp 32 m, hiệu suất 68 %.
+<ul>
+<li>Công suất thủy lực = 998 × 9.81 × (60 / 3,600) × 32 = <b>5.22 kW</b>.</li>
+<li>Công suất trục = 5.22 / 0.68 = <b>7.68 kW</b>.</li>
+</ul></li>
+<li><b>Ống nhỏ hơn.</b> DN80 thay cho DN100, mọi thứ khác như ví dụ.
+<ul>
+<li>Ở 40 m³/h: vận tốc <b>2.21 m/s</b>, Re 176,485, f 0.0195, ma sát <b>8.89 m</b>.</li>
+<li>Cột áp hệ thống ở 40 m³/h là 12 + 8.89 = <b>20.89 m</b>. Bơm chỉ cho 19.44 m ở đó.</li>
+<li>Điểm làm việc: <b>38.5 m³/h ở 20.2 m</b>. Bơm thiếu 3.9 % so với 40 m³/h.</li>
+<li>Vận tốc cũng vượt giới hạn 2 m/s mà nhiều người thiết kế dùng.</li>
+</ul></li>
+<li><b>Tìm lỗi.</b> Mã bỏ quên số 4 trong công thức diện tích.
+<ul>
+<li>Vận tốc ra <b>thấp hơn 4 lần</b> (0.35 m/s thay vì 1.41 m/s).</li>
+<li>Tổn thất ma sát tỉ lệ với v², nên sẽ thấp hơn 16 lần. Hệ số ma sát tăng nhẹ khi vận tốc thấp, nên ví dụ cho <b>thấp hơn 13.5 lần</b>: 0.22 m thay vì 3.03 m.</li>
+<li>Re cũng thấp hơn 4 lần. Kết quả trông êm và sai.</li>
+</ul></li>
+<li><b>Đọc các đường đặc tính.</b> Bơm 30 − 0.0066 Q². Hệ thống 15 + 0.0040 Q².
+<ul>
+<li>30 − 15 = 0.0106 Q², nên Q² = 1,415 và điểm làm việc là <b>37.6 m³/h ở 20.7 m</b>.</li>
+<li>Ở 45 m³/h bơm cho 16.6 m còn hệ thống cần 23.1 m. <b>Không</b>, bơm không đạt 45 m³/h.</li>
+</ul></li>
+<li><b>Mở.</b> Không có đáp án duy nhất. Danh sách tốt gồm vận tốc, Re, một ước tính tay cho một điểm, đơn vị ở mọi đầu vào, và nguồn của độ nhám và các giá trị K. Nhiều người chọn ước tính tay, vì nó bắt được cả lỗi đơn vị lẫn lỗi công thức.</li>
+</ol>
+</div></section><div data-l="en"><h2>What this note covers</h2>
+<p>You have an RO projection from a vendor. It lists flows, salinity, flux, pressure and an array.</p>
+<p>You want to know whether the numbers agree with each other before anyone builds on them.</p>
+
+<h2>Where projections come from</h2>
+<p>Membrane makers publish design software. DuPont has WAVE PRO, Hydranautics has IMSDesign Cloud, and LG Chem has Q+.</p>
+<p>They share a pattern: you enter feed water and a layout, and they print a table of flows, pressures and ion concentrations for each stage.</p>
+<p>The Hydranautics page says its results are based on nominal element performance and are for preliminary planning. Treat every vendor projection that way until a guarantee says otherwise.</p>
+<p>WaterTAP is the open alternative. It is a library you build a model with. It is not a one-click projection tool, so you supply the membrane data.</p>
+
+<h2>The six checks</h2>
+<ol>
+<li>Flow closure: feed = permeate + concentrate.</li>
+<li>Salt closure: the salt in the feed equals the salt in both outlets.</li>
+<li>Flux per stage: permeate flow divided by membrane area, against the limit for this feed water.</li>
+<li>Flows per vessel: the concentrate of the last stage must not fall below the minimum, and the feed must not exceed the maximum.</li>
+<li>Osmotic pressure: the feed pressure must beat the osmotic pressure of the concentrate, or no permeate forms at the tail.</li>
+<li>Aged case: the pressure at year 3 must reflect the fouling and flux-decline factors on the sheet.</li>
+</ol>
+
+<h2>Example: one projection, audited</h2>
+<p>A 2:1 array with 12 and 6 vessels, 6 elements of 37 m² in each. Feed 100 m³/h at 1,500 mg/L, permeate 75 m³/h. The limits in the script are placeholders. Replace them with the ones in the vendor datasheet.</p>
+<pre data-notranslate><code>import math
+
+# Projection sheet (illustrative numbers, not from a project)
+proj = dict(
+    feed_m3h=100.0, perm_m3h=75.0, conc_m3h=25.0,
+    feed_tds=1500.0, perm_tds=12.0, conc_tds=6050.0,
+    feed_bar=12.5, dp_bar=2.0,
+    s1_perm=52.0, s2_perm=23.0,
+    yr3_feed_bar=13.0, yr3_flux_factor=0.85,
+)
+# Layout and limits (limits are assumed placeholders, not vendor data)
+area_el = 37.0            # m2 per element
+els_per_vessel = 6
+vessels = (12, 6)
+max_flux = 22.0           # L/m2/h, assumed limit for this water
+min_conc_vessel = 3.6     # m3/h per vessel, assumed
+max_feed_vessel = 16.0    # m3/h per vessel, assumed
+tol = 0.02                # closure tolerance
+
+def osm_bar(tds_mgL, T=293.15):
+    """NaCl-equivalent osmotic pressure by van't Hoff, bar."""
+    mol = tds_mgL / 58440.0      # mol/L of NaCl
+    return 2 * mol * 0.083145 * T
+
+p = proj
+flow_gap = p["feed_m3h"] - p["perm_m3h"] - p["conc_m3h"]
+salt_in = p["feed_m3h"] * p["feed_tds"] / 1000
+salt_out = (p["perm_m3h"] * p["perm_tds"] + p["conc_m3h"] * p["conc_tds"]) / 1000
+salt_gap = (salt_out - salt_in) / salt_in
+rec = p["perm_m3h"] / p["feed_m3h"]
+
+areas = [v * els_per_vessel * area_el for v in vessels]
+flux = [p["s1_perm"] * 1000 / areas[0], p["s2_perm"] * 1000 / areas[1]]
+flux_all = p["perm_m3h"] * 1000 / sum(areas)
+feed1 = p["feed_m3h"] / vessels[0]
+conc2 = p["conc_m3h"] / vessels[1]
+
+pi_f, pi_c = osm_bar(p["feed_tds"]), osm_bar(p["conc_tds"])
+pi_avg = (pi_f + pi_c) / 2
+ndp_avg = p["feed_bar"] - p["dp_bar"] / 2 - pi_avg
+A = flux_all / ndp_avg                      # implied permeability, L/m2/h/bar
+ndp_tail = p["feed_bar"] - p["dp_bar"] - pi_c
+need3 = flux_all / (A * p["yr3_flux_factor"]) + p["dp_bar"] / 2 + pi_avg
+
+# Output
+print(f"Flow gap {flow_gap:+.1f} m3/h; recovery {rec:.1%}")
+print(f"Salt in {salt_in:.2f} kg/h, out {salt_out:.2f} kg/h, gap {salt_gap:+.1%}")
+print(f"Area {areas[0]:.0f} + {areas[1]:.0f} m2; flux {flux[0]:.1f} / {flux[1]:.1f} L/m2/h, average {flux_all:.1f}")
+print(f"Feed per vessel stage 1 {feed1:.2f} m3/h; concentrate per vessel stage 2 {conc2:.2f} m3/h")
+print(f"Osmotic pressure feed {pi_f:.2f}, concentrate {pi_c:.2f} bar; tail driving force {ndp_tail:.2f} bar")
+print(f"Average driving force {ndp_avg:.2f} bar, A = {A:.2f} L/m2/h/bar")
+print(f"Year 3 needs {need3:.1f} bar, sheet says {p['yr3_feed_bar']:.1f}")
+
+# Checks
+assert abs(flow_gap) / p["feed_m3h"] &lt; tol
+assert abs(salt_gap) &lt; tol
+assert max(flux) &lt; max_flux
+assert conc2 &gt; min_conc_vessel and feed1 &lt; max_feed_vessel
+assert ndp_tail &gt; 0</code></pre>
+<p>It prints these values, and all five asserts pass:</p>
+<pre data-notranslate><code>Flow gap +0.0 m3/h; recovery 75.0%
+Salt in 150.00 kg/h, out 152.15 kg/h, gap +1.4%
+Area 2664 + 1332 m2; flux 19.5 / 17.3 L/m2/h, average 18.8
+Feed per vessel stage 1 8.33 m3/h; concentrate per vessel stage 2 4.17 m3/h
+Osmotic pressure feed 1.25, concentrate 5.05 bar; tail driving force 5.45 bar
+Average driving force 8.35 bar, A = 2.25 L/m2/h/bar
+Year 3 needs 14.0 bar, sheet says 13.0</code></pre>
+<p>Read it in this order:</p>
+<ul>
+<li>The flows close, and the salt closes within 1.4 %. By hand, (150 − 0.9) / 25 = 5,964 mg/L, so the sheet's 6,050 is 1.4 % high.</li>
+<li>Both flux values are under the assumed 22 L/m²/h limit.</li>
+<li>The last stage sends 4.17 m³/h through each vessel, above the assumed 3.6 m³/h minimum.</li>
+<li>The osmotic pressure of the concentrate is 5.05 bar, and 5.45 bar of driving force is left at the tail.</li>
+</ul>
+<p>The year-3 line is the finding. With the sheet's own flux factor of 0.85, the pressure has to rise to about 14.0 bar. The sheet says 13.0 bar, which is 1 bar too low.</p>
+<p>This check is rough. It uses one implied permeability and ignores the rise in salt passage with age. It tells you where to ask the vendor, and it does not replace their run.</p>
+
+<h2>Concentration polarization</h2>
+<p>Salt piles up at the membrane surface, so the wall concentration is higher than the bulk. The ratio is called the polarization factor or beta.</p>
+<p>WaterTAP's RO model can include it. Switching it on adds a mass transfer coefficient and a pressure drop to the inputs you must fix.</p>
+<p>The check above uses bulk concentrations. The real driving force is a little lower, so the pressures above are optimistic.</p>
+
+<h2>Mistakes that AI makes here</h2>
+<ul>
+<li>Takes the area of one element as the area of one vessel, or the reverse.</li>
+<li>Reads a TDS ratio as a pressure ratio.</li>
+<li>Mixes m³/h with L/h in the flux line.</li>
+<li>Copies a flux or recovery limit from memory, with no datasheet behind it.</li>
+<li>Reports "the projection is correct" when it only checked that the flows add up.</li>
+</ul>
+
+<h2>Checklist for a projection audit</h2>
+<ol>
+<li>Note the software name, its version, and the date of the run.</li>
+<li>Copy the feed water analysis and check its ion balance.</li>
+<li>Run flow and salt closure on the whole train.</li>
+<li>Compute flux and the flows per vessel for each stage.</li>
+<li>Compare each against the limits in the datasheet, and write down the source.</li>
+<li>Check the aged case against the fouling and salt passage factors.</li>
+<li>Send the vendor a short list of questions, each with a number.</li>
+</ol>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>Below is the text of an RO projection report.
+Write a Python script that reads the numbers into one dict with units in
+the names, then checks: flow closure, salt closure, flux per stage,
+feed and concentrate flow per vessel, osmotic pressure of the concentrate
+against feed pressure, and the aged-case pressure.
+Put every limit in one block marked as an assumption.
+Print each result with its tolerance, and list anything you assumed.</code></pre>
+<p>Run the script on the example numbers first. If it does not print 1.4 % for the salt gap, stop and read its formulas.</p>
+
+<h2>Next step</h2>
+<p>Take one RO projection from a past project. Run the six checks and write down the one line you would send back to the vendor. Note 9 moves from auditing a vendor run to building your own model with WaterTAP and IDAES.</p>
+</div><div data-l="zh-TW"><h2>這一篇的範圍</h2>
+<p>你手上有一份廠商的 RO 模擬報告，列出流量、鹽度、通量、壓力和排列。</p>
+<p>你想在別人據此施工之前，先確認這些數字彼此吻合。</p>
+
+<h2>模擬報告從哪裡來</h2>
+<p>膜廠都提供設計軟體。DuPont 有 WAVE PRO，Hydranautics 有 IMSDesign Cloud，LG Chem 有 Q+。</p>
+<p>它們的模式相同：輸入進水水質和配置，軟體印出每一段的流量、壓力和離子濃度表。</p>
+<p>Hydranautics 的網頁說明，結果是以標稱膜元件性能為基礎，僅供初步規劃。在有保證條款之前，每份廠商模擬都要這樣看待。</p>
+<p>WaterTAP 是開源的選擇。它是一個用來建模的函式庫，不是一鍵出報告的工具，所以膜的數據要你自己提供。</p>
+
+<h2>六項檢查</h2>
+<ol>
+<li>流量閉合：進水 = 產水 + 濃縮水。</li>
+<li>鹽量閉合：進水帶入的鹽等於兩個出口帶出的鹽。</li>
+<li>每段通量：產水流量除以膜面積，對照這種進水適用的上限。</li>
+<li>每支壓力容器的流量：最後一段的濃縮水流量不可低於最小值，進水流量不可超過最大值。</li>
+<li>滲透壓：進水壓力必須大於濃縮水的滲透壓，否則尾端不會產生產水。</li>
+<li>老化情況：第 3 年的壓力要反映報告上的積垢和通量衰減係數。</li>
+</ol>
+
+<h2>範例：稽核一份模擬報告</h2>
+<p>2:1 排列，12 支和 6 支壓力容器，每支 6 個 37 m² 元件。進水 100 m³/h、1,500 mg/L，產水 75 m³/h。程式中的上限是暫定值。請換成廠商資料表上的數字。</p>
+<pre data-notranslate><code>import math
+
+# Projection sheet (illustrative numbers, not from a project)
+proj = dict(
+    feed_m3h=100.0, perm_m3h=75.0, conc_m3h=25.0,
+    feed_tds=1500.0, perm_tds=12.0, conc_tds=6050.0,
+    feed_bar=12.5, dp_bar=2.0,
+    s1_perm=52.0, s2_perm=23.0,
+    yr3_feed_bar=13.0, yr3_flux_factor=0.85,
+)
+# Layout and limits (limits are assumed placeholders, not vendor data)
+area_el = 37.0            # m2 per element
+els_per_vessel = 6
+vessels = (12, 6)
+max_flux = 22.0           # L/m2/h, assumed limit for this water
+min_conc_vessel = 3.6     # m3/h per vessel, assumed
+max_feed_vessel = 16.0    # m3/h per vessel, assumed
+tol = 0.02                # closure tolerance
+
+def osm_bar(tds_mgL, T=293.15):
+    """NaCl-equivalent osmotic pressure by van't Hoff, bar."""
+    mol = tds_mgL / 58440.0      # mol/L of NaCl
+    return 2 * mol * 0.083145 * T
+
+p = proj
+flow_gap = p["feed_m3h"] - p["perm_m3h"] - p["conc_m3h"]
+salt_in = p["feed_m3h"] * p["feed_tds"] / 1000
+salt_out = (p["perm_m3h"] * p["perm_tds"] + p["conc_m3h"] * p["conc_tds"]) / 1000
+salt_gap = (salt_out - salt_in) / salt_in
+rec = p["perm_m3h"] / p["feed_m3h"]
+
+areas = [v * els_per_vessel * area_el for v in vessels]
+flux = [p["s1_perm"] * 1000 / areas[0], p["s2_perm"] * 1000 / areas[1]]
+flux_all = p["perm_m3h"] * 1000 / sum(areas)
+feed1 = p["feed_m3h"] / vessels[0]
+conc2 = p["conc_m3h"] / vessels[1]
+
+pi_f, pi_c = osm_bar(p["feed_tds"]), osm_bar(p["conc_tds"])
+pi_avg = (pi_f + pi_c) / 2
+ndp_avg = p["feed_bar"] - p["dp_bar"] / 2 - pi_avg
+A = flux_all / ndp_avg                      # implied permeability, L/m2/h/bar
+ndp_tail = p["feed_bar"] - p["dp_bar"] - pi_c
+need3 = flux_all / (A * p["yr3_flux_factor"]) + p["dp_bar"] / 2 + pi_avg
+
+# Output
+print(f"Flow gap {flow_gap:+.1f} m3/h; recovery {rec:.1%}")
+print(f"Salt in {salt_in:.2f} kg/h, out {salt_out:.2f} kg/h, gap {salt_gap:+.1%}")
+print(f"Area {areas[0]:.0f} + {areas[1]:.0f} m2; flux {flux[0]:.1f} / {flux[1]:.1f} L/m2/h, average {flux_all:.1f}")
+print(f"Feed per vessel stage 1 {feed1:.2f} m3/h; concentrate per vessel stage 2 {conc2:.2f} m3/h")
+print(f"Osmotic pressure feed {pi_f:.2f}, concentrate {pi_c:.2f} bar; tail driving force {ndp_tail:.2f} bar")
+print(f"Average driving force {ndp_avg:.2f} bar, A = {A:.2f} L/m2/h/bar")
+print(f"Year 3 needs {need3:.1f} bar, sheet says {p['yr3_feed_bar']:.1f}")
+
+# Checks
+assert abs(flow_gap) / p["feed_m3h"] &lt; tol
+assert abs(salt_gap) &lt; tol
+assert max(flux) &lt; max_flux
+assert conc2 &gt; min_conc_vessel and feed1 &lt; max_feed_vessel
+assert ndp_tail &gt; 0</code></pre>
+<p>它印出下列數值，五個 assert 全部通過：</p>
+<pre data-notranslate><code>Flow gap +0.0 m3/h; recovery 75.0%
+Salt in 150.00 kg/h, out 152.15 kg/h, gap +1.4%
+Area 2664 + 1332 m2; flux 19.5 / 17.3 L/m2/h, average 18.8
+Feed per vessel stage 1 8.33 m3/h; concentrate per vessel stage 2 4.17 m3/h
+Osmotic pressure feed 1.25, concentrate 5.05 bar; tail driving force 5.45 bar
+Average driving force 8.35 bar, A = 2.25 L/m2/h/bar
+Year 3 needs 14.0 bar, sheet says 13.0</code></pre>
+<p>依這個順序讀：</p>
+<ul>
+<li>流量閉合，鹽量在 1.4 % 內閉合。手算 (150 − 0.9) / 25 = 5,964 mg/L，所以報告的 6,050 高了 1.4 %。</li>
+<li>兩段的通量都低於假設的 22 L/m²/h 上限。</li>
+<li>最後一段每支壓力容器通過 4.17 m³/h，高於假設的最小值 3.6 m³/h。</li>
+<li>濃縮水的滲透壓是 5.05 bar，尾端還剩 5.45 bar 的推動力。</li>
+</ul>
+<p>第 3 年那一行才是發現。依報告自己的通量係數 0.85，壓力要升到約 14.0 bar。報告寫 13.0 bar，低了 1 bar。</p>
+<p>這項檢查很粗略。它用單一個隱含的透過係數，也沒有計入鹽透過率隨老化上升。它告訴你該問廠商什麼，不能取代廠商自己的計算。</p>
+
+<h2>濃度極化</h2>
+<p>鹽會在膜表面堆積，所以膜壁濃度比主流高。這個比值叫極化係數，或 beta。</p>
+<p>WaterTAP 的 RO 模型可以納入它。打開後，要固定的輸入會多出質傳係數和壓降。</p>
+<p>上面的檢查用的是主流濃度。實際的推動力略低，所以上面的壓力偏樂觀。</p>
+
+<h2>AI 在這裡常犯的錯</h2>
+<ul>
+<li>把一個元件的面積當成一支壓力容器的面積，或者相反。</li>
+<li>把 TDS 的比值當成壓力的比值。</li>
+<li>在通量那一行把 m³/h 和 L/h 混用。</li>
+<li>憑記憶抄一個通量或回收率上限，背後沒有資料表。</li>
+<li>只查了流量加得起來，就回報「模擬是正確的」。</li>
+</ul>
+
+<h2>模擬稽核檢查表</h2>
+<ol>
+<li>記下軟體名稱、版本和執行日期。</li>
+<li>抄下進水水質分析，檢查它的離子平衡。</li>
+<li>對整個系統做流量和鹽量閉合。</li>
+<li>計算每一段的通量和每支壓力容器的流量。</li>
+<li>與資料表上的上限比較，並記下出處。</li>
+<li>用積垢和鹽透過率係數檢查老化情況。</li>
+<li>給廠商一份簡短的問題清單，每個問題附一個數字。</li>
+</ol>
+
+<h2>可以當起點的提示詞</h2>
+<pre data-notranslate><code>Below is the text of an RO projection report.
+Write a Python script that reads the numbers into one dict with units in
+the names, then checks: flow closure, salt closure, flux per stage,
+feed and concentrate flow per vessel, osmotic pressure of the concentrate
+against feed pressure, and the aged-case pressure.
+Put every limit in one block marked as an assumption.
+Print each result with its tolerance, and list anything you assumed.</code></pre>
+<p>先用範例的數字執行程式。如果鹽量差距印不出 1.4 %，就停下來讀它的公式。</p>
+
+<h2>下一步</h2>
+<p>拿一份過去專案的 RO 模擬報告，執行這六項檢查，寫下你會回給廠商的那一行。第 9 篇從稽核廠商的計算，進到用 WaterTAP 和 IDAES 自己建模。</p>
+</div><div data-l="vi"><h2>Bài này nói về gì</h2>
+<p>Bạn có một bản chiếu RO của nhà cung cấp. Nó liệt kê lưu lượng, độ mặn, thông lượng, áp suất và cách sắp xếp.</p>
+<p>Bạn muốn biết các con số có khớp nhau không trước khi ai đó xây dựng dựa trên chúng.</p>
+
+<h2>Bản chiếu đến từ đâu</h2>
+<p>Các hãng màng đều phát hành phần mềm thiết kế. DuPont có WAVE PRO, Hydranautics có IMSDesign Cloud, và LG Chem có Q+.</p>
+<p>Chúng có chung một mẫu: bạn nhập nước cấp và cấu hình, phần mềm in bảng lưu lượng, áp suất và nồng độ ion cho từng cấp.</p>
+<p>Trang của Hydranautics nói kết quả dựa trên hiệu năng danh định của phần tử màng và chỉ dùng cho lập kế hoạch sơ bộ. Hãy coi mọi bản chiếu của nhà cung cấp như vậy cho đến khi có điều khoản bảo hành nói khác.</p>
+<p>WaterTAP là lựa chọn mã nguồn mở. Nó là thư viện để dựng mô hình, không phải công cụ bấm một nút ra bản chiếu, nên bạn phải tự cung cấp dữ liệu màng.</p>
+
+<h2>Sáu phép kiểm</h2>
+<ol>
+<li>Cân bằng lưu lượng: nước cấp = nước thấm + nước cô đặc.</li>
+<li>Cân bằng muối: muối trong nước cấp bằng muối ở hai đầu ra.</li>
+<li>Thông lượng mỗi cấp: lưu lượng nước thấm chia cho diện tích màng, so với giới hạn cho nước cấp này.</li>
+<li>Lưu lượng mỗi vỏ màng: nước cô đặc của cấp cuối không được thấp hơn mức tối thiểu, và nước cấp không được vượt mức tối đa.</li>
+<li>Áp suất thẩm thấu: áp suất cấp phải lớn hơn áp suất thẩm thấu của nước cô đặc, nếu không cuối dây chuyền không tạo ra nước thấm.</li>
+<li>Trường hợp lão hóa: áp suất năm thứ 3 phải phản ánh hệ số bám bẩn và suy giảm thông lượng trên bản chiếu.</li>
+</ol>
+
+<h2>Ví dụ: kiểm tra một bản chiếu</h2>
+<p>Cách sắp xếp 2:1 với 12 và 6 vỏ màng, mỗi vỏ 6 phần tử 37 m². Nước cấp 100 m³/h ở 1,500 mg/L, nước thấm 75 m³/h. Các giới hạn trong mã chỉ là giá trị tạm. Hãy thay bằng giá trị trong bảng dữ liệu của nhà cung cấp.</p>
+<pre data-notranslate><code>import math
+
+# Projection sheet (illustrative numbers, not from a project)
+proj = dict(
+    feed_m3h=100.0, perm_m3h=75.0, conc_m3h=25.0,
+    feed_tds=1500.0, perm_tds=12.0, conc_tds=6050.0,
+    feed_bar=12.5, dp_bar=2.0,
+    s1_perm=52.0, s2_perm=23.0,
+    yr3_feed_bar=13.0, yr3_flux_factor=0.85,
+)
+# Layout and limits (limits are assumed placeholders, not vendor data)
+area_el = 37.0            # m2 per element
+els_per_vessel = 6
+vessels = (12, 6)
+max_flux = 22.0           # L/m2/h, assumed limit for this water
+min_conc_vessel = 3.6     # m3/h per vessel, assumed
+max_feed_vessel = 16.0    # m3/h per vessel, assumed
+tol = 0.02                # closure tolerance
+
+def osm_bar(tds_mgL, T=293.15):
+    """NaCl-equivalent osmotic pressure by van't Hoff, bar."""
+    mol = tds_mgL / 58440.0      # mol/L of NaCl
+    return 2 * mol * 0.083145 * T
+
+p = proj
+flow_gap = p["feed_m3h"] - p["perm_m3h"] - p["conc_m3h"]
+salt_in = p["feed_m3h"] * p["feed_tds"] / 1000
+salt_out = (p["perm_m3h"] * p["perm_tds"] + p["conc_m3h"] * p["conc_tds"]) / 1000
+salt_gap = (salt_out - salt_in) / salt_in
+rec = p["perm_m3h"] / p["feed_m3h"]
+
+areas = [v * els_per_vessel * area_el for v in vessels]
+flux = [p["s1_perm"] * 1000 / areas[0], p["s2_perm"] * 1000 / areas[1]]
+flux_all = p["perm_m3h"] * 1000 / sum(areas)
+feed1 = p["feed_m3h"] / vessels[0]
+conc2 = p["conc_m3h"] / vessels[1]
+
+pi_f, pi_c = osm_bar(p["feed_tds"]), osm_bar(p["conc_tds"])
+pi_avg = (pi_f + pi_c) / 2
+ndp_avg = p["feed_bar"] - p["dp_bar"] / 2 - pi_avg
+A = flux_all / ndp_avg                      # implied permeability, L/m2/h/bar
+ndp_tail = p["feed_bar"] - p["dp_bar"] - pi_c
+need3 = flux_all / (A * p["yr3_flux_factor"]) + p["dp_bar"] / 2 + pi_avg
+
+# Output
+print(f"Flow gap {flow_gap:+.1f} m3/h; recovery {rec:.1%}")
+print(f"Salt in {salt_in:.2f} kg/h, out {salt_out:.2f} kg/h, gap {salt_gap:+.1%}")
+print(f"Area {areas[0]:.0f} + {areas[1]:.0f} m2; flux {flux[0]:.1f} / {flux[1]:.1f} L/m2/h, average {flux_all:.1f}")
+print(f"Feed per vessel stage 1 {feed1:.2f} m3/h; concentrate per vessel stage 2 {conc2:.2f} m3/h")
+print(f"Osmotic pressure feed {pi_f:.2f}, concentrate {pi_c:.2f} bar; tail driving force {ndp_tail:.2f} bar")
+print(f"Average driving force {ndp_avg:.2f} bar, A = {A:.2f} L/m2/h/bar")
+print(f"Year 3 needs {need3:.1f} bar, sheet says {p['yr3_feed_bar']:.1f}")
+
+# Checks
+assert abs(flow_gap) / p["feed_m3h"] &lt; tol
+assert abs(salt_gap) &lt; tol
+assert max(flux) &lt; max_flux
+assert conc2 &gt; min_conc_vessel and feed1 &lt; max_feed_vessel
+assert ndp_tail &gt; 0</code></pre>
+<p>Mã in các giá trị sau, và cả năm lệnh assert đều qua:</p>
+<pre data-notranslate><code>Flow gap +0.0 m3/h; recovery 75.0%
+Salt in 150.00 kg/h, out 152.15 kg/h, gap +1.4%
+Area 2664 + 1332 m2; flux 19.5 / 17.3 L/m2/h, average 18.8
+Feed per vessel stage 1 8.33 m3/h; concentrate per vessel stage 2 4.17 m3/h
+Osmotic pressure feed 1.25, concentrate 5.05 bar; tail driving force 5.45 bar
+Average driving force 8.35 bar, A = 2.25 L/m2/h/bar
+Year 3 needs 14.0 bar, sheet says 13.0</code></pre>
+<p>Đọc theo thứ tự này:</p>
+<ul>
+<li>Lưu lượng cân bằng, và muối cân bằng trong phạm vi 1.4 %. Tính tay (150 − 0.9) / 25 = 5,964 mg/L, nên 6,050 của bản chiếu cao hơn 1.4 %.</li>
+<li>Cả hai giá trị thông lượng đều dưới giới hạn giả định 22 L/m²/h.</li>
+<li>Cấp cuối đưa 4.17 m³/h qua mỗi vỏ màng, cao hơn mức tối thiểu giả định 3.6 m³/h.</li>
+<li>Áp suất thẩm thấu của nước cô đặc là 5.05 bar, và còn 5.45 bar lực đẩy ở cuối.</li>
+</ul>
+<p>Dòng năm thứ 3 mới là phát hiện. Với hệ số thông lượng 0.85 ngay trên bản chiếu, áp suất phải tăng lên khoảng 14.0 bar. Bản chiếu ghi 13.0 bar, thấp hơn 1 bar.</p>
+<p>Phép kiểm này thô. Nó dùng một hệ số thấm suy ra duy nhất và bỏ qua việc độ lọt muối tăng theo tuổi. Nó cho bạn biết hỏi nhà cung cấp ở đâu, không thay được lần chạy của họ.</p>
+
+<h2>Phân cực nồng độ</h2>
+<p>Muối tích tụ ở bề mặt màng, nên nồng độ ở thành màng cao hơn nồng độ chính. Tỉ số đó gọi là hệ số phân cực, hay beta.</p>
+<p>Mô hình RO của WaterTAP có thể tính đến nó. Bật lên thì phải cố định thêm hệ số truyền khối và tổn thất áp suất trong các đầu vào.</p>
+<p>Phép kiểm ở trên dùng nồng độ dòng chính. Lực đẩy thực thấp hơn một chút, nên các áp suất ở trên hơi lạc quan.</p>
+
+<h2>Lỗi AI hay mắc ở đây</h2>
+<ul>
+<li>Lấy diện tích một phần tử làm diện tích một vỏ màng, hoặc ngược lại.</li>
+<li>Coi tỉ số TDS là tỉ số áp suất.</li>
+<li>Trộn m³/h với L/h ở dòng thông lượng.</li>
+<li>Chép giới hạn thông lượng hay độ thu hồi theo trí nhớ, không có bảng dữ liệu phía sau.</li>
+<li>Báo "bản chiếu đúng" khi mới chỉ kiểm tra rằng các lưu lượng cộng lại khớp.</li>
+</ul>
+
+<h2>Danh sách kiểm tra cho một bản chiếu</h2>
+<ol>
+<li>Ghi tên phần mềm, phiên bản và ngày chạy.</li>
+<li>Chép phân tích nước cấp và kiểm tra cân bằng ion của nó.</li>
+<li>Chạy cân bằng lưu lượng và muối cho cả dây chuyền.</li>
+<li>Tính thông lượng và lưu lượng mỗi vỏ màng cho từng cấp.</li>
+<li>So từng giá trị với giới hạn trong bảng dữ liệu và ghi nguồn.</li>
+<li>Kiểm tra trường hợp lão hóa bằng hệ số bám bẩn và độ lọt muối.</li>
+<li>Gửi nhà cung cấp một danh sách câu hỏi ngắn, mỗi câu kèm một con số.</li>
+</ol>
+
+<h2>Một câu lệnh để bắt đầu</h2>
+<pre data-notranslate><code>Below is the text of an RO projection report.
+Write a Python script that reads the numbers into one dict with units in
+the names, then checks: flow closure, salt closure, flux per stage,
+feed and concentrate flow per vessel, osmotic pressure of the concentrate
+against feed pressure, and the aged-case pressure.
+Put every limit in one block marked as an assumption.
+Print each result with its tolerance, and list anything you assumed.</code></pre>
+<p>Hãy chạy mã với số liệu ví dụ trước. Nếu nó không in ra 1.4 % cho chênh lệch muối, dừng lại và đọc công thức của nó.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Lấy một bản chiếu RO của một dự án cũ. Chạy sáu phép kiểm và viết ra một dòng bạn sẽ gửi lại nhà cung cấp. Bài 9 chuyển từ việc kiểm tra lần chạy của nhà cung cấp sang tự xây mô hình bằng WaterTAP và IDAES.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 9, not yet published.</span><span data-l="zh-TW">解答在第 9 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 9 (chưa đăng).</span></p><ol data-l="en"><li><b>Flux.</b> An RO skid has 8 vessels in stage 1 and 4 in stage 2, with 7 elements of 37 m² in each vessel. Permeate is 27 m³/h from stage 1 and 13 m³/h from stage 2. Find the flux in each stage and the average flux. Is any stage above a 22 L/m²/h limit?</li><li><b>Flow per vessel.</b> Feed is 70 m³/h at 72 % recovery. Stage 2 has 4 vessels. Find the concentrate flow per vessel in stage 2 and compare it with a 3.6 m³/h minimum. If it fails, say what you would change.</li><li><b>Osmotic pressure.</b> The concentrate is 8,000 mg/L TDS at 20 °C. Use the NaCl-equivalent van't Hoff form from this note to find its osmotic pressure. With a pressure drop of 2.0 bar along the train, find the lowest feed pressure that leaves any driving force at the tail.</li><li><b>Salt closure.</b> Feed 80 m³/h at 2,000 mg/L. Permeate 60 m³/h at 18 mg/L. Concentrate 20 m³/h, listed at 7,200 mg/L. Find the salt gap in kg/h and in %, and the concentrate TDS that would close the balance exactly.</li><li><b>Find the bug.</b> An assistant computes flux as <code>perm_m3h * 1000 / (n_vessels * area_el)</code>, with 6 elements in each vessel. By what factor is the flux wrong, and which way? What is the result for the example in this note?</li><li><b>Open-ended.</b> Pick a projection you have seen. List the five numbers you would check first, and the question you would put to the vendor for each one that fails.</li></ol><ol data-l="zh-TW"><li><b>通量。</b>一台 RO 設備第 1 段有 8 支壓力容器，第 2 段有 4 支，每支有 7 個 37 m² 元件。產水第 1 段 27 m³/h，第 2 段 13 m³/h。求每段通量和平均通量。有沒有哪一段超過 22 L/m²/h 的上限？</li><li><b>每支容器流量。</b>進水 70 m³/h，回收率 72 %。第 2 段有 4 支壓力容器。求第 2 段每支的濃縮水流量，並與最小值 3.6 m³/h 比較。若不合格，說明你會改什麼。</li><li><b>滲透壓。</b>濃縮水 TDS 8,000 mg/L，20 °C。用本篇的 NaCl 當量 van't Hoff 式求它的滲透壓。整個系統壓降 2.0 bar，求尾端還有推動力的最低進水壓力。</li><li><b>鹽量閉合。</b>進水 80 m³/h、2,000 mg/L。產水 60 m³/h、18 mg/L。濃縮水 20 m³/h，報告列 7,200 mg/L。求鹽量差距（kg/h 和 %），以及剛好使平衡閉合的濃縮水 TDS。</li><li><b>找出錯誤。</b>一個助手把通量算成 <code>perm_m3h * 1000 / (n_vessels * area_el)</code>，而每支容器有 6 個元件。通量錯了幾倍，方向為何？套用到本篇的範例，結果是多少？</li><li><b>開放題。</b>挑一份你看過的模擬報告。列出你會先查的五個數字，以及每個不合格時你要問廠商的問題。</li></ol><ol data-l="vi"><li><b>Thông lượng.</b> Một skid RO có 8 vỏ màng ở cấp 1 và 4 vỏ ở cấp 2, mỗi vỏ 7 phần tử 37 m². Nước thấm là 27 m³/h từ cấp 1 và 13 m³/h từ cấp 2. Tìm thông lượng mỗi cấp và thông lượng trung bình. Cấp nào vượt giới hạn 22 L/m²/h không?</li><li><b>Lưu lượng mỗi vỏ.</b> Nước cấp 70 m³/h, độ thu hồi 72 %. Cấp 2 có 4 vỏ màng. Tìm lưu lượng nước cô đặc mỗi vỏ ở cấp 2 và so với mức tối thiểu 3.6 m³/h. Nếu không đạt, nói bạn sẽ đổi gì.</li><li><b>Áp suất thẩm thấu.</b> Nước cô đặc có TDS 8,000 mg/L ở 20 °C. Dùng dạng van't Hoff tương đương NaCl trong bài để tìm áp suất thẩm thấu. Với tổn thất áp suất 2.0 bar dọc dây chuyền, tìm áp suất cấp thấp nhất còn lực đẩy ở cuối.</li><li><b>Cân bằng muối.</b> Nước cấp 80 m³/h ở 2,000 mg/L. Nước thấm 60 m³/h ở 18 mg/L. Nước cô đặc 20 m³/h, bản chiếu ghi 7,200 mg/L. Tìm chênh lệch muối theo kg/h và theo %, và TDS nước cô đặc làm cân bằng khép kín đúng.</li><li><b>Tìm lỗi.</b> Một trợ lý tính thông lượng là <code>perm_m3h * 1000 / (n_vessels * area_el)</code>, trong khi mỗi vỏ có 6 phần tử. Thông lượng sai bao nhiêu lần và theo hướng nào? Với ví dụ trong bài, kết quả là bao nhiêu?</li><li><b>Mở.</b> Chọn một bản chiếu bạn từng thấy. Liệt kê năm con số bạn sẽ kiểm trước, và câu hỏi bạn sẽ gửi nhà cung cấp cho mỗi số không đạt.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k licensed"><span data-l="en">Licensed</span><span data-l="zh-TW">商用授權</span><span data-l="vi">Có bản quyền</span></span> <a href="https://www.dupont.com/news/dupont-water-solutions-expands-data-driven-wave-pro-design-tool-with-reverse-osmosis-and-nanofiltration.html" rel="noopener" target="_blank">DuPont Water Solutions: WAVE PRO expanded with reverse osmosis and nanofiltration (news release)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Opened the page and read the release text: scope (UF, ion exchange, RO, NF), the statement that it is free to use through a web sign-in, and the list of FilmTec element families. It gives no accuracy figures. Free software that needs a sign-in is labelled licensed here. The software itself was not used.</small></li><li><span class="k licensed"><span data-l="en">Licensed</span><span data-l="zh-TW">商用授權</span><span data-l="vi">Có bản quyền</span></span> <a href="https://membranes.com/solutions/software/" rel="noopener" target="_blank">Hydranautics: membrane projection software (IMSDesign Cloud)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Opened the page and read the feature summary and the disclaimer: results assume nominal element performance, are for preliminary planning, and carry no warranty. No price is given. The software itself was not used.</small></li><li><span class="k licensed"><span data-l="en">Licensed</span><span data-l="zh-TW">商用授權</span><span data-l="vi">Có bản quyền</span></span> <a href="https://lgwatersolutions.com/resources-page/software-design-tools" rel="noopener" target="_blank">LG Water Solutions: software design tools (Q+)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read (Q+ is RO projection software, version 3.3 adds membrane compaction, Windows only). The page was not opened and the software was not used.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://watertap.readthedocs.io/en/latest/technical_reference/unit_models/reverse_osmosis_0D.html" rel="noopener" target="_blank">WaterTAP: Reverse Osmosis (0D) unit model documentation</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summaries were read (steady state, isothermal, optional concentration polarization with a mass transfer coefficient and pressure drop as extra inputs). The documentation host was not reachable, so the page was not opened. Downloaded the wheel for version 1.9.0 and read its metadata: licence BSD-3-Clause. Did not run the model.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://arxiv.org/abs/2401.11527" rel="noopener" target="_blank">Biesheuvel et al. (2024), Analysis of concentration polarization in reverse osmosis and nanofiltration: zero-, one-, and two-dimensional models, arXiv:2401.11527</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read (it compares zero-, one- and two-dimensional models and proposes a Sherwood-type correlation for the zero-dimensional case). The paper was not opened. The van&#39;t Hoff osmotic pressure and the closure checks in this note are my own calculations.</small></li></ul><p class="pager"><a href="ai-07-hydraulics.html">← <span data-l="en">Note 7: previous</span><span data-l="zh-TW">第 7 篇：上一篇</span><span data-l="vi">Bài 7: bài trước</span></a><span class="off"><span data-l="en">Note 9: pending</span><span data-l="zh-TW">第 9 篇：待發布</span><span data-l="vi">Bài 9: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-8" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
