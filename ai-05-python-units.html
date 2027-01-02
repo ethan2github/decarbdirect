@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Python for the design engineer: notebooks, units and reproducible calculations | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 5 of 24</span><span data-l="zh-TW">第 5 篇，共 24 篇</span><span data-l="vi">Bài 5 / 24</span></p><h1><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></h1><p class="lead"><span data-l="en">How to keep a design calculation in a small Python file with units, so it can be rerun, checked and handed over. AI writes the first draft of the code and you check it. Includes the answers to note 4.</span><span data-l="zh-TW">如何把設計計算放在一個附單位的小型 Python 檔案裡，讓它能重跑、能檢查、能交接。AI 寫程式碼初稿，由你檢查。內含第 4 篇的解答。</span><span data-l="vi">Cách giữ một phép tính thiết kế trong một tệp Python nhỏ có đơn vị, để chạy lại, kiểm tra và bàn giao được. AI viết bản nháp mã, bạn kiểm tra. Có đáp án của bài 4.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><strong><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></strong></li><li><span class="off"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>Ask AI for the code of a calculation, not only for the result.</li>
+<li>Keep the code in a file with units, so a wrong unit stops the run.</li>
+<li>Pin the software versions and rerun from the top before you trust a result.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>向 AI 要計算的程式碼，不要只要結果。</li>
+<li>把程式碼放在有單位的檔案裡，單位錯了就讓執行停下來。</li>
+<li>固定軟體版本，從頭重跑一次，才相信結果。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>Hãy xin AI mã của phép tính, đừng chỉ xin kết quả.</li>
+<li>Giữ mã trong một tệp có đơn vị, để đơn vị sai làm dừng lần chạy.</li>
+<li>Cố định phiên bản phần mềm và chạy lại từ đầu trước khi tin kết quả.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-04-own-documents.html"><span data-l="en">note 4</span><span data-l="zh-TW">第 4 篇</span><span data-l="vi">bài 4</span></a></h2><div data-l="en">
+<p>All numbers below were recomputed with a short script.</p>
+<ol>
+<li><b>Will it fit?</b>
+<ul>
+<li>Words = 120 × 450 = 54,000. Tokens = 54,000 / 0.75 = <b>72,000</b>.</li>
+<li>Share of the window = 72,000 / 128,000 = <b>56.25 %</b>.</li>
+<li>Each chunk advances 400 − 40 = 360 tokens. Chunks = (72,000 − 40) / 360 = 199.9, so <b>200 chunks</b>.</li>
+<li>Top 6 returns 6 × 400 = 2,400 tokens, which is <b>3.3 %</b> of the text.</li>
+</ul></li>
+<li><b>Table across chunks.</b> The table covers tokens 400 to 1,299, counted from the start of chunk k. The header covers tokens 400 to 519.
+<ul>
+<li>Chunk k holds table tokens 400 to 499: 100 tokens, including the first 100 of the 120 header tokens.</li>
+<li>Chunk k+1 holds 500 to 999: 500 tokens, starting with the last 20 header tokens.</li>
+<li>Chunk k+2 holds 1,000 to 1,299: 300 tokens, and none of the header.</li>
+</ul>
+The table touches <b>3 chunks</b>, and chunk k+2 has no header. Its rows come back with no units. Two fixes: split the text at table boundaries so a table stays in one chunk, or repeat the header at the top of each chunk. Pasting the table yourself also works.</li>
+<li><b>Redaction.</b> Remove or replace:
+<ul>
+<li>"Acme Semiconductor Fab 3": the client and site name.</li>
+<li>"PO 4500123": the order number.</li>
+<li>"Vendor X" and "USD 182,000": the vendor and the price.</li>
+<li>"10.20.4.15": the network address.</li>
+<li>The tag RO-101, if it is the real tag. Use "RO skid A".</li>
+</ul>
+Keep "RO skid", "permeate 150 m³/h" and "15 µS/cm". The question about the process still works with those.</li>
+<li><b>Order in the prompt.</b> A better structure:
+<ol>
+<li>The datasheets first, each in its own tag with the file name.</li>
+<li>The question last.</li>
+<li>An instruction to quote the matching lines with page numbers before answering.</li>
+</ol>
+The third habit is the one that addresses the middle of the text, because the model has to find and copy the line before it gives a value. Cutting the set down to the pages you need also helps, as a shorter input has a shorter middle.</li>
+<li><b>Quote check.</b> The hydraulic power at 45 m³/h and 32 m is 45 / 3,600 × 1,000 × 9.81 × 32 = 3.92 kW. At 4.5 m³/h it is 0.39 kW. The rating of a pump with that duty will tell you which one is plausible. Next checks:
+<ol>
+<li>Read the whole row on page 7, including the unit column.</li>
+<li>Check the other values in the same answer against the page, as one slip often travels with others.</li>
+<li>Compare the motor rating on the datasheet with the hydraulic power above.</li>
+</ol>
+Tell the colleague that the value is 4.5 m³/h, that the assistant misquoted it by a factor of 10, and that nothing from that answer is used until it has been checked against the page.</li>
+<li><b>Open-ended.</b> No single answer. A typical sorting: a public standard is fine in a hosted tool, a vendor datasheet with a price goes only to the approved or local tool, and a drawing under NDA stays out unless the client has agreed.</li>
+</ol>
+</div><div data-l="zh-TW">
+<p>以下所有數字都用短腳本重算過。</p>
+<ol>
+<li><b>放得下嗎？</b>
+<ul>
+<li>字數 = 120 × 450 = 54,000。token = 54,000 / 0.75 = <b>72,000</b>。</li>
+<li>佔視窗的比例 = 72,000 / 128,000 = <b>56.25 %</b>。</li>
+<li>每個區塊前進 400 − 40 = 360 token。區塊數 = (72,000 − 40) / 360 = 199.9，所以是 <b>200 個區塊</b>。</li>
+<li>前 6 名回傳 6 × 400 = 2,400 token，是全文的 <b>3.3 %</b>。</li>
+</ul></li>
+<li><b>表格橫跨區塊。</b>從區塊 k 的開頭算起，表格佔 token 400 到 1,299，表頭佔 token 400 到 519。
+<ul>
+<li>區塊 k 含表格 token 400 到 499：100 個 token，包含 120 個表頭 token 的前 100 個。</li>
+<li>區塊 k+1 含 500 到 999：500 個 token，開頭是表頭最後 20 個 token。</li>
+<li>區塊 k+2 含 1,000 到 1,299：300 個 token，完全沒有表頭。</li>
+</ul>
+表格碰到 <b>3 個區塊</b>，區塊 k+2 沒有表頭，取回的資料列就沒有單位。兩種修法：在表格邊界切分文字，讓一張表留在同一個區塊；或在每個區塊頂端重複表頭。自己把表格貼進去也行。</li>
+<li><b>去識別。</b>移除或替換：
+<ul>
+<li>「Acme Semiconductor Fab 3」：客戶與廠區名稱。</li>
+<li>「PO 4500123」：訂單編號。</li>
+<li>「Vendor X」與「USD 182,000」：廠商與價格。</li>
+<li>「10.20.4.15」：網路位址。</li>
+<li>RO-101 這個管號，如果它是真實管號。改成「RO skid A」。</li>
+</ul>
+保留「RO skid」、「permeate 150 m³/h」和「15 µS/cm」。有這些，製程問題照樣能問。</li>
+<li><b>提示詞的順序。</b>較好的結構：
+<ol>
+<li>型錄放最前面，每份用自己的標籤加檔名。</li>
+<li>問題放最後。</li>
+<li>指示模型在回答前先引用相符的行並附頁碼。</li>
+</ol>
+第三個習慣才是針對文字中間的問題，因為模型必須先找到並複製那一行，才給出數值。把資料縮減到需要的頁面也有幫助，輸入越短，中間就越短。</li>
+<li><b>引文核對。</b>45 m³/h、32 m 的水力功率是 45 / 3,600 × 1,000 × 9.81 × 32 = 3.92 kW。4.5 m³/h 則是 0.39 kW。具有該工況的泵浦額定值可以告訴你哪一個合理。接下來的檢查：
+<ol>
+<li>讀完第 7 頁整列，包含單位欄。</li>
+<li>把同一個回答裡的其他數值也對照頁面，因為一個錯誤常常伴隨其他錯誤。</li>
+<li>把型錄上的馬達額定與上面的水力功率比對。</li>
+</ol>
+告訴同事：數值是 4.5 m³/h，助手引用時差了 10 倍，在對照頁面確認之前，那個回答裡的任何數值都不能用。</li>
+<li><b>開放題。</b>沒有唯一答案。典型的分法：公開標準可用於託管工具；帶價格的廠商型錄只能用於核准或本機工具；受保密協議約束的圖面不放進去，除非客戶同意。</li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi con số dưới đây đã được tính lại bằng một đoạn mã ngắn.</p>
+<ol>
+<li><b>Có vừa không?</b>
+<ul>
+<li>Số từ = 120 × 450 = 54,000. Số token = 54,000 / 0.75 = <b>72,000</b>.</li>
+<li>Tỷ lệ so với cửa sổ = 72,000 / 128,000 = <b>56.25 %</b>.</li>
+<li>Mỗi đoạn tiến lên 400 − 40 = 360 token. Số đoạn = (72,000 − 40) / 360 = 199.9, tức <b>200 đoạn</b>.</li>
+<li>Top 6 trả về 6 × 400 = 2,400 token, tức <b>3.3 %</b> văn bản.</li>
+</ul></li>
+<li><b>Bảng bị cắt qua các đoạn.</b> Tính từ đầu đoạn k, bảng chiếm token 400 đến 1,299, và dòng tiêu đề chiếm token 400 đến 519.
+<ul>
+<li>Đoạn k chứa token bảng 400 đến 499: 100 token, gồm 100 token đầu của 120 token tiêu đề.</li>
+<li>Đoạn k+1 chứa 500 đến 999: 500 token, mở đầu bằng 20 token cuối của tiêu đề.</li>
+<li>Đoạn k+2 chứa 1,000 đến 1,299: 300 token, và không có chút tiêu đề nào.</li>
+</ul>
+Bảng chạm vào <b>3 đoạn</b>, và đoạn k+2 không có tiêu đề. Các dòng của nó quay về mà không có đơn vị. Hai cách sửa: tách văn bản tại ranh giới bảng để một bảng nằm trong một đoạn, hoặc lặp lại tiêu đề ở đầu mỗi đoạn. Tự dán bảng vào cũng được.</li>
+<li><b>Che thông tin.</b> Xóa hoặc thay:
+<ul>
+<li>"Acme Semiconductor Fab 3": tên khách hàng và nhà máy.</li>
+<li>"PO 4500123": số đơn đặt hàng.</li>
+<li>"Vendor X" và "USD 182,000": nhà cung cấp và giá.</li>
+<li>"10.20.4.15": địa chỉ mạng.</li>
+<li>Tag RO-101, nếu đó là tag thật. Dùng "RO skid A".</li>
+</ul>
+Giữ "RO skid", "permeate 150 m³/h" và "15 µS/cm". Với những thứ đó, câu hỏi về quy trình vẫn hỏi được.</li>
+<li><b>Thứ tự trong prompt.</b> Một cấu trúc tốt hơn:
+<ol>
+<li>Các datasheet ở đầu, mỗi cái trong thẻ riêng kèm tên tệp.</li>
+<li>Câu hỏi ở cuối.</li>
+<li>Yêu cầu trích các dòng khớp kèm số trang trước khi trả lời.</li>
+</ol>
+Thói quen thứ ba là thói quen xử lý phần giữa văn bản, vì mô hình phải tìm và chép dòng đó trước khi đưa ra giá trị. Cắt bộ tài liệu xuống các trang cần dùng cũng giúp, vì đầu vào ngắn hơn thì phần giữa ngắn hơn.</li>
+<li><b>Kiểm tra trích dẫn.</b> Công suất thủy lực ở 45 m³/h và 32 m là 45 / 3,600 × 1,000 × 9.81 × 32 = 3.92 kW. Ở 4.5 m³/h là 0.39 kW. Định mức của một bơm có chế độ đó sẽ cho bạn biết cái nào hợp lý. Các kiểm tra tiếp theo:
+<ol>
+<li>Đọc cả dòng ở trang 7, gồm cột đơn vị.</li>
+<li>Đối chiếu các giá trị khác trong cùng câu trả lời với trang đó, vì một lỗi thường đi cùng các lỗi khác.</li>
+<li>So định mức động cơ trên datasheet với công suất thủy lực ở trên.</li>
+</ol>
+Hãy nói với đồng nghiệp rằng giá trị là 4.5 m³/h, trợ lý đã trích sai một hệ số 10, và không dùng giá trị nào từ câu trả lời đó cho đến khi đối chiếu với trang.</li>
+<li><b>Mở.</b> Không có đáp án duy nhất. Một cách xếp điển hình: tiêu chuẩn công khai dùng được trong công cụ lưu trữ bên ngoài, datasheet nhà cung cấp có giá chỉ dùng trong công cụ được duyệt hoặc chạy cục bộ, và bản vẽ chịu NDA không đưa vào trừ khi khách hàng đồng ý.</li>
+</ol>
+</div></section><div data-l="en"><h2>Why the calculation belongs in a file</h2>
+<p>An answer in a chat window disappears with the window. A file can be rerun when the flow changes, compared with last month's version and read by a reviewer.</p>
+<p>The split of work is the same as in <a href="ai-03-verification.html">note 3</a>. AI drafts the code. You read it, run it, and compare the result with a hand estimate.</p>
+<p>Spreadsheets, Mathcad and MATLAB are licensed tools and many teams use them well. The points in this note apply to them as well. The examples here use Python because it is free and the code is plain text that AI handles well.</p>
+
+<h2>Tools used here</h2>
+<ul>
+<li>Python: the language, free to install.</li>
+<li>Pint: a Python package for quantities with units. Open source, BSD 3-clause licence.</li>
+<li>Jupyter: notebooks that mix text, code and results. Open source, BSD 3-clause licence.</li>
+<li>venv: the tool in Python that makes an isolated set of packages for one project.</li>
+</ul>
+<p>To install Pint, run <code>python -m pip install pint</code> inside a virtual environment.</p>
+
+<h2>The four blocks of a calculation file</h2>
+<ol>
+<li>Inputs: every number, with its unit and a comment on where it came from.</li>
+<li>Calculation: the formulas, with no bare numbers in them.</li>
+<li>Checks: lines that stop the run when a result is outside a range you set.</li>
+<li>Output: print the inputs and the results together.</li>
+</ol>
+<p><b>Example 1: membrane flux.</b> A UF system treats 120 m³/h on 1,200 m² of membrane.</p>
+<pre data-notranslate><code>from pint import UnitRegistry
+u = UnitRegistry()
+Q = u.Quantity
+
+# 1. Inputs
+flow = Q(120, "m**3/hour")   # feed flow, from the design basis
+area = Q(1200, "m**2")       # membrane area, from the vendor datasheet
+
+# 2. Calculation
+flux = (flow / area).to("liter/(m**2*hour)")
+
+# 3. Check
+assert 50 &lt; flux.magnitude &lt; 150, "flux outside the range in the design basis"
+
+# 4. Output
+print(f"Flow {flow:~P}, area {area:~P}, flux {flux:.1f~P}")</code></pre>
+<p>It prints: <code>Flow 120 m³/h, area 1200 m², flux 100.0 l/h/m²</code>. The same flux is 58.9 gallon per square foot per day, and Pint does that conversion when you change the target unit.</p>
+<p>The range 50 to 150 in the check is a placeholder. Take the real range from your design basis or the vendor.</p>
+
+<h2>What the units library catches</h2>
+<p>Suppose a line adds the flow to the area by mistake: <code>flow + area</code>. Pint stops with an error.</p>
+<pre data-notranslate><code>DimensionalityError: Cannot convert from 'meter ** 3 / hour'
+([length] ** 3 / [time]) to 'meter ** 2' ([length] ** 2)</code></pre>
+<p>A spreadsheet would add the two numbers and show 1,320. Plain Python would do the same.</p>
+<p>Two traps I met while preparing this note:</p>
+<ul>
+<li>The unit name gpm is not defined in Pint. Write <code>gallon/minute</code>. A loud error is better than a silent wrong unit.</li>
+<li>The gallon in Pint is the US gallon. I checked: 150 m³/h converts to 660.4 gallon/minute, which matches 264.17 US gallons per m³. If your source uses imperial gallons, the numbers differ by about 20 %.</li>
+</ul>
+<p>Ratios such as recovery have no unit. Store 0.75 and print it as 75 %.</p>
+
+<h2>Example 2: pump power, with a check</h2>
+<p>Note 4 gave the answer 23.4 kW for 200 m³/h at 30 m and 70 % efficiency. Here it is as code.</p>
+<pre data-notranslate><code>rho = Q(1000, "kg/m**3")
+g = Q(9.81, "m/s**2")
+flow = Q(200, "m**3/hour")
+head = Q(30, "m")
+eta = 0.70
+
+p_hyd = (rho * g * flow * head).to("kW")   # 16.35 kW
+p_shaft = p_hyd / eta                      # 23.36 kW
+assert 10 &lt; p_shaft.magnitude &lt; 40       # the hand estimate from note 3 was about 23 kW</code></pre>
+<p>The check is the hand estimate from note 3, written as a range. If the AI draft used 0.7 as a head by mistake, the assert would fire.</p>
+
+<h2>Notebook or script</h2>
+<p>A notebook is good for exploring and for a report that shows the working. Its weak point is hidden state: cells run out of order leave values that a fresh run would not produce.</p>
+<p>The cure is short. Before you share a notebook, restart the kernel and run all cells from the top.</p>
+<p>My suggestion, with no source behind it: explore in a notebook, then move the final calculation into a script that reads its inputs from one block.</p>
+
+<h2>Checklist for a reproducible calculation</h2>
+<ol>
+<li>One folder per calculation, with the script, a short README and the requirements file.</li>
+<li>Create a virtual environment: <code>python -m venv .venv</code>.</li>
+<li>Install what you need, then save the versions: <code>python -m pip freeze &gt; requirements.txt</code>.</li>
+<li>Give every input a unit and a source (document and page).</li>
+<li>Add a check line for each result.</li>
+<li>Print the date, the inputs and the results together, and keep that output with the design file.</li>
+<li>Keep the folder under version control.</li>
+</ol>
+<p>The Python tutorial describes the venv and requirements file steps.</p>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>Write a Python script using Pint.
+Put all inputs in one block at the top. Give each a unit and a
+comment saying where the value comes from.
+Use no bare numbers inside formulas.
+After each result add an assert against a range I give you.
+Print inputs and results together.
+Then list every formula you used, with its name.</code></pre>
+<p>The last line gives you a list to check against a textbook or a standard. Then run the script and compare with your hand estimate.</p>
+
+<h2>Next step</h2>
+<p>Pick one calculation you repeat, such as a tank volume or a membrane flux. Ask for a script with the prompt above, run it, and compare it with your hand number. Note 6 uses this layout for mass balances.</p>
+</div><div data-l="zh-TW"><h2>為什麼計算要放在檔案裡</h2>
+<p>聊天視窗裡的答案會隨視窗消失。檔案可以在流量改變時重跑，可以和上個月的版本比較，也可以讓審查者閱讀。</p>
+<p>分工和<a href="ai-03-verification.html">第 3 篇</a>一樣。AI 起草程式碼。你閱讀、執行，並把結果和手算估值比較。</p>
+<p>試算表、Mathcad 和 MATLAB 是需授權的工具，許多團隊用得很好。本篇的要點也適用於它們。這裡的範例用 Python，因為它免費，而且程式碼是純文字，AI 處理得很好。</p>
+
+<h2>這裡用到的工具</h2>
+<ul>
+<li>Python：程式語言，可免費安裝。</li>
+<li>Pint：處理帶單位數量的 Python 套件。開源，BSD 3-clause 授權。</li>
+<li>Jupyter：把文字、程式碼與結果放在一起的筆記本。開源，BSD 3-clause 授權。</li>
+<li>venv：Python 內建的工具，為一個專案建立獨立的套件集合。</li>
+</ul>
+<p>安裝 Pint 時，在虛擬環境裡執行 <code>python -m pip install pint</code>。</p>
+
+<h2>計算檔案的四個區塊</h2>
+<ol>
+<li>輸入：每個數字都附單位，並以註解說明來源。</li>
+<li>計算：公式，裡面不放裸數字。</li>
+<li>檢查：當結果超出你設定的範圍時讓執行停下來的程式行。</li>
+<li>輸出：把輸入和結果一起印出來。</li>
+</ol>
+<p><b>範例 1：膜通量。</b>一套 UF 系統在 1,200 m² 的膜面積上處理 120 m³/h。</p>
+<pre data-notranslate><code>from pint import UnitRegistry
+u = UnitRegistry()
+Q = u.Quantity
+
+# 1. Inputs
+flow = Q(120, "m**3/hour")   # feed flow, from the design basis
+area = Q(1200, "m**2")       # membrane area, from the vendor datasheet
+
+# 2. Calculation
+flux = (flow / area).to("liter/(m**2*hour)")
+
+# 3. Check
+assert 50 &lt; flux.magnitude &lt; 150, "flux outside the range in the design basis"
+
+# 4. Output
+print(f"Flow {flow:~P}, area {area:~P}, flux {flux:.1f~P}")</code></pre>
+<p>它印出：<code>Flow 120 m³/h, area 1200 m², flux 100.0 l/h/m²</code>。同樣的通量是 58.9 gallon 每平方英尺每天，改變目標單位，Pint 就會做這個換算。</p>
+<p>檢查裡的 50 到 150 只是佔位用的範圍。請從設計基準或廠商取得真正的範圍。</p>
+
+<h2>單位函式庫能抓到什麼</h2>
+<p>假設有一行程式誤把流量加上面積：<code>flow + area</code>。Pint 會以錯誤停下來。</p>
+<pre data-notranslate><code>DimensionalityError: Cannot convert from 'meter ** 3 / hour'
+([length] ** 3 / [time]) to 'meter ** 2' ([length] ** 2)</code></pre>
+<p>試算表會把兩個數字相加，顯示 1,320。一般的 Python 也會這樣。</p>
+<p>準備這一篇時我碰到兩個陷阱：</p>
+<ul>
+<li>Pint 沒有定義 gpm 這個單位名稱。要寫 <code>gallon/minute</code>。明顯的錯誤勝過悄悄用錯單位。</li>
+<li>Pint 的 gallon 是美制加侖。我核對過：150 m³/h 換算成 660.4 gallon/minute，與每 m³ 有 264.17 美制加侖相符。如果你的來源用英制加侖，數字會差約 20 %。</li>
+</ul>
+<p>回收率這類比值沒有單位。存成 0.75，列印時顯示為 75 %。</p>
+
+<h2>範例 2：泵浦功率，附檢查</h2>
+<p>第 4 篇給的答案是 200 m³/h、30 m、效率 70 % 時為 23.4 kW。下面是同一個計算的程式碼。</p>
+<pre data-notranslate><code>rho = Q(1000, "kg/m**3")
+g = Q(9.81, "m/s**2")
+flow = Q(200, "m**3/hour")
+head = Q(30, "m")
+eta = 0.70
+
+p_hyd = (rho * g * flow * head).to("kW")   # 16.35 kW
+p_shaft = p_hyd / eta                      # 23.36 kW
+assert 10 &lt; p_shaft.magnitude &lt; 40       # the hand estimate from note 3 was about 23 kW</code></pre>
+<p>檢查就是第 3 篇的手算估值，寫成一個範圍。如果 AI 的草稿誤把 0.7 當成揚程，這個 assert 就會觸發。</p>
+
+<h2>筆記本還是腳本</h2>
+<p>筆記本適合探索，也適合附上計算過程的報告。它的弱點是隱藏狀態：不按順序執行的儲存格，會留下重新執行時不會出現的數值。</p>
+<p>解法很簡單。分享筆記本之前，重新啟動核心，從頭執行所有儲存格。</p>
+<p>我的建議，背後沒有來源：在筆記本裡探索，然後把最終的計算搬到腳本裡，讓腳本從單一區塊讀取輸入。</p>
+
+<h2>可重現計算的檢查表</h2>
+<ol>
+<li>每個計算一個資料夾，放腳本、簡短的 README 和需求檔。</li>
+<li>建立虛擬環境：<code>python -m venv .venv</code>。</li>
+<li>安裝需要的套件，然後存下版本：<code>python -m pip freeze &gt; requirements.txt</code>。</li>
+<li>每個輸入都附單位和來源（文件與頁碼）。</li>
+<li>每個結果都加一行檢查。</li>
+<li>把日期、輸入和結果一起印出，並把輸出和設計檔案一起保存。</li>
+<li>把資料夾放進版本控制。</li>
+</ol>
+<p>Python 教學文件說明了 venv 和需求檔的步驟。</p>
+
+<h2>可以當起點的提示詞</h2>
+<pre data-notranslate><code>Write a Python script using Pint.
+Put all inputs in one block at the top. Give each a unit and a
+comment saying where the value comes from.
+Use no bare numbers inside formulas.
+After each result add an assert against a range I give you.
+Print inputs and results together.
+Then list every formula you used, with its name.</code></pre>
+<p>最後一行給你一份清單，可以對照教科書或標準。然後執行腳本，並和你的手算估值比較。</p>
+
+<h2>下一步</h2>
+<p>挑一個你常重複的計算，例如水槽體積或膜通量。用上面的提示詞要一份腳本，執行它，並和你的手算數字比較。第 6 篇會用這個版面來做質量平衡。</p>
+</div><div data-l="vi"><h2>Vì sao phép tính nên nằm trong một tệp</h2>
+<p>Câu trả lời trong cửa sổ chat biến mất cùng cửa sổ. Một tệp có thể chạy lại khi lưu lượng đổi, so với phiên bản tháng trước và để người rà soát đọc.</p>
+<p>Cách chia việc giống <a href="ai-03-verification.html">bài 3</a>. AI viết nháp mã. Bạn đọc, chạy, và so kết quả với ước tính tay.</p>
+<p>Bảng tính, Mathcad và MATLAB là công cụ có bản quyền và nhiều nhóm dùng tốt. Các điểm trong bài này cũng áp dụng cho chúng. Ví dụ ở đây dùng Python vì nó miễn phí, và mã là văn bản thuần mà AI xử lý tốt.</p>
+
+<h2>Các công cụ dùng ở đây</h2>
+<ul>
+<li>Python: ngôn ngữ, cài miễn phí.</li>
+<li>Pint: gói Python xử lý đại lượng có đơn vị. Mã nguồn mở, giấy phép BSD 3-clause.</li>
+<li>Jupyter: notebook trộn văn bản, mã và kết quả. Mã nguồn mở, giấy phép BSD 3-clause.</li>
+<li>venv: công cụ trong Python tạo một bộ gói riêng cho một dự án.</li>
+</ul>
+<p>Để cài Pint, chạy <code>python -m pip install pint</code> trong một môi trường ảo.</p>
+
+<h2>Bốn khối của một tệp tính toán</h2>
+<ol>
+<li>Đầu vào: mọi con số, kèm đơn vị và một ghi chú về nguồn.</li>
+<li>Tính toán: các công thức, không có số trần bên trong.</li>
+<li>Kiểm tra: các dòng làm dừng lần chạy khi kết quả nằm ngoài khoảng bạn đặt.</li>
+<li>Đầu ra: in đầu vào và kết quả cùng nhau.</li>
+</ol>
+<p><b>Ví dụ 1: thông lượng màng.</b> Một hệ UF xử lý 120 m³/h trên 1,200 m² màng.</p>
+<pre data-notranslate><code>from pint import UnitRegistry
+u = UnitRegistry()
+Q = u.Quantity
+
+# 1. Inputs
+flow = Q(120, "m**3/hour")   # feed flow, from the design basis
+area = Q(1200, "m**2")       # membrane area, from the vendor datasheet
+
+# 2. Calculation
+flux = (flow / area).to("liter/(m**2*hour)")
+
+# 3. Check
+assert 50 &lt; flux.magnitude &lt; 150, "flux outside the range in the design basis"
+
+# 4. Output
+print(f"Flow {flow:~P}, area {area:~P}, flux {flux:.1f~P}")</code></pre>
+<p>Nó in ra: <code>Flow 120 m³/h, area 1200 m², flux 100.0 l/h/m²</code>. Cùng thông lượng đó là 58.9 gallon trên foot vuông mỗi ngày, và Pint làm phép đổi này khi bạn đổi đơn vị đích.</p>
+<p>Khoảng 50 đến 150 trong phần kiểm tra chỉ là giá trị giữ chỗ. Hãy lấy khoảng thật từ cơ sở thiết kế hoặc nhà cung cấp.</p>
+
+<h2>Thư viện đơn vị bắt được gì</h2>
+<p>Giả sử một dòng cộng nhầm lưu lượng với diện tích: <code>flow + area</code>. Pint dừng lại với một lỗi.</p>
+<pre data-notranslate><code>DimensionalityError: Cannot convert from 'meter ** 3 / hour'
+([length] ** 3 / [time]) to 'meter ** 2' ([length] ** 2)</code></pre>
+<p>Một bảng tính sẽ cộng hai số và hiện 1,320. Python thường cũng làm vậy.</p>
+<p>Hai cái bẫy tôi gặp khi chuẩn bị bài này:</p>
+<ul>
+<li>Tên đơn vị gpm không được Pint định nghĩa. Hãy viết <code>gallon/minute</code>. Một lỗi rõ ràng tốt hơn một đơn vị sai âm thầm.</li>
+<li>Gallon trong Pint là gallon Mỹ. Tôi đã kiểm: 150 m³/h đổi ra 660.4 gallon/minute, khớp với 264.17 gallon Mỹ mỗi m³. Nếu nguồn của bạn dùng gallon Anh, số sẽ lệch khoảng 20 %.</li>
+</ul>
+<p>Các tỷ lệ như hiệu suất thu hồi không có đơn vị. Lưu 0.75 và in ra dạng 75 %.</p>
+
+<h2>Ví dụ 2: công suất bơm, có kiểm tra</h2>
+<p>Bài 4 cho đáp án 23.4 kW với 200 m³/h, cột áp 30 m và hiệu suất 70 %. Đây là phép tính đó dưới dạng mã.</p>
+<pre data-notranslate><code>rho = Q(1000, "kg/m**3")
+g = Q(9.81, "m/s**2")
+flow = Q(200, "m**3/hour")
+head = Q(30, "m")
+eta = 0.70
+
+p_hyd = (rho * g * flow * head).to("kW")   # 16.35 kW
+p_shaft = p_hyd / eta                      # 23.36 kW
+assert 10 &lt; p_shaft.magnitude &lt; 40       # the hand estimate from note 3 was about 23 kW</code></pre>
+<p>Phần kiểm tra chính là ước tính tay ở bài 3, viết thành một khoảng. Nếu bản nháp của AI dùng nhầm 0.7 làm cột áp, lệnh assert sẽ báo.</p>
+
+<h2>Notebook hay script</h2>
+<p>Notebook hợp để khám phá và cho báo cáo cho thấy cách làm. Điểm yếu của nó là trạng thái ẩn: các ô chạy không theo thứ tự để lại giá trị mà một lần chạy mới sẽ không tạo ra.</p>
+<p>Cách chữa ngắn gọn. Trước khi chia sẻ notebook, khởi động lại kernel và chạy tất cả các ô từ đầu.</p>
+<p>Gợi ý của tôi, không có nguồn đằng sau: khám phá trong notebook, rồi chuyển phép tính cuối vào một script đọc đầu vào từ một khối.</p>
+
+<h2>Danh sách kiểm cho một phép tính tái lập được</h2>
+<ol>
+<li>Một thư mục cho mỗi phép tính, chứa script, một README ngắn và tệp yêu cầu.</li>
+<li>Tạo môi trường ảo: <code>python -m venv .venv</code>.</li>
+<li>Cài những gì cần, rồi lưu phiên bản: <code>python -m pip freeze &gt; requirements.txt</code>.</li>
+<li>Cho mỗi đầu vào một đơn vị và một nguồn (tài liệu và trang).</li>
+<li>Thêm một dòng kiểm tra cho mỗi kết quả.</li>
+<li>In ngày, đầu vào và kết quả cùng nhau, và giữ đầu ra đó cùng tệp thiết kế.</li>
+<li>Đặt thư mục dưới quản lý phiên bản.</li>
+</ol>
+<p>Hướng dẫn Python mô tả các bước venv và tệp yêu cầu.</p>
+
+<h2>Một prompt để bắt đầu</h2>
+<pre data-notranslate><code>Write a Python script using Pint.
+Put all inputs in one block at the top. Give each a unit and a
+comment saying where the value comes from.
+Use no bare numbers inside formulas.
+After each result add an assert against a range I give you.
+Print inputs and results together.
+Then list every formula you used, with its name.</code></pre>
+<p>Dòng cuối cho bạn một danh sách để đối chiếu với giáo trình hoặc tiêu chuẩn. Rồi chạy script và so với ước tính tay của bạn.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Chọn một phép tính bạn hay lặp lại, như thể tích bể hoặc thông lượng màng. Xin một script bằng prompt ở trên, chạy nó và so với số tính tay. Bài 6 dùng bố cục này cho cân bằng khối lượng.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 6, not yet published.</span><span data-l="zh-TW">解答在第 6 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 6 (chưa đăng).</span></p><ol data-l="en"><li><b>Conversion.</b> A skid is rated at 250 gallon per minute (US). Give the flow in m³/h and in L/s. Then write the Pint unit string for the input, knowing that gpm is not accepted.</li><li><b>Flux and area.</b> A UF unit treats 90 m³/h over 1,250 m² of membrane. Find the flux in L/(m²·h) and in gallon per square foot per day. Then find the area needed to keep the flux at 60 L/(m²·h) for the same flow.</li><li><b>Tank volume.</b> A break tank receives 75 m³/h and must hold 15 minutes of flow at normal level. Add 25 % above that for freeboard. Find the working volume and the total volume, and write the four blocks of the script in outline.</li><li><b>Find the bug.</b> An assistant writes: <code>flow = 120 * u.m**3/u.hour</code>, <code>area = 1200 * u.m**2</code>, <code>total = flow + area</code>. What does Pint do, and what did the author probably mean to compute?</li><li><b>Pressure and head.</b> A gauge reads 0.3 MPa on a water line. Use a density of 1,000 kg/m³ and g of 9.81 m/s². Find the head in metres of water and the pressure in psi. Which of the two figures would you put in a pump datasheet?</li><li><b>Open-ended.</b> Take one calculation you now do in a spreadsheet. List its inputs with units and sources, its result, and two check lines you would add. Say what would change if a colleague reran it next year.</li></ol><ol data-l="zh-TW"><li><b>換算。</b>一台設備的額定流量是 250 gallon 每分鐘（美制）。求以 m³/h 和 L/s 表示的流量。然後寫出輸入用的 Pint 單位字串，已知 gpm 不被接受。</li><li><b>通量與面積。</b>一套 UF 在 1,250 m² 的膜面積上處理 90 m³/h。求以 L/(m²·h) 和 gallon 每平方英尺每天表示的通量。再求同樣流量下，要把通量維持在 60 L/(m²·h) 所需的面積。</li><li><b>水槽體積。</b>一個緩衝水槽進水 75 m³/h，正常水位要容納 15 分鐘的流量。在此之上再加 25 % 乾舷。求工作容積與總容積，並列出腳本四個區塊的大綱。</li><li><b>找出錯誤。</b>一個助手寫出：<code>flow = 120 * u.m**3/u.hour</code>、<code>area = 1200 * u.m**2</code>、<code>total = flow + area</code>。Pint 會怎麼做？作者原本大概想算什麼？</li><li><b>壓力與揚程。</b>水管上的壓力錶讀數是 0.3 MPa。密度用 1,000 kg/m³，g 用 9.81 m/s²。求以公尺水柱表示的揚程，以及以 psi 表示的壓力。這兩個數字，你會把哪一個放進泵浦資料表？</li><li><b>開放題。</b>挑一個你現在用試算表做的計算。列出它的輸入（附單位與來源）、結果，以及你會加上的兩行檢查。說明如果同事明年重跑它，會有什麼改變。</li></ol><ol data-l="vi"><li><b>Quy đổi.</b> Một skid có định mức 250 gallon mỗi phút (Mỹ). Cho lưu lượng theo m³/h và theo L/s. Sau đó viết chuỗi đơn vị Pint cho đầu vào, biết rằng gpm không được chấp nhận.</li><li><b>Thông lượng và diện tích.</b> Một hệ UF xử lý 90 m³/h trên 1,250 m² màng. Tìm thông lượng theo L/(m²·h) và theo gallon trên foot vuông mỗi ngày. Rồi tìm diện tích cần để giữ thông lượng ở 60 L/(m²·h) với cùng lưu lượng.</li><li><b>Thể tích bể.</b> Một bể đệm nhận 75 m³/h và phải chứa 15 phút lưu lượng ở mức thường. Cộng thêm 25 % phía trên cho khoảng trống. Tìm thể tích làm việc và tổng thể tích, và viết dàn ý bốn khối của script.</li><li><b>Tìm lỗi.</b> Một trợ lý viết: <code>flow = 120 * u.m**3/u.hour</code>, <code>area = 1200 * u.m**2</code>, <code>total = flow + area</code>. Pint sẽ làm gì, và tác giả có lẽ muốn tính cái gì?</li><li><b>Áp suất và cột áp.</b> Đồng hồ trên đường nước chỉ 0.3 MPa. Dùng khối lượng riêng 1,000 kg/m³ và g bằng 9.81 m/s². Tìm cột áp theo mét nước và áp suất theo psi. Bạn sẽ ghi số nào vào datasheet bơm?</li><li><b>Mở.</b> Chọn một phép tính bạn đang làm trong bảng tính. Liệt kê đầu vào (kèm đơn vị và nguồn), kết quả, và hai dòng kiểm tra bạn sẽ thêm. Nói điều gì sẽ thay đổi nếu đồng nghiệp chạy lại nó vào năm sau.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://pypi.org/project/Pint/" rel="noopener" target="_blank">Pint: operate and manipulate physical quantities in Python (PyPI and documentation)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed version 0.26.2 and ran every code line in this note. Licence read from the installed package metadata: BSD-3-Clause. The documentation site (pint.readthedocs.io) is not reachable from the build environment, so only a web search summary of it was read.</small></li><li><span class="k official"><span data-l="en">Official docs</span><span data-l="zh-TW">官方文件</span><span data-l="vi">Tài liệu chính thức</span></span> <a href="https://docs.python.org/3/tutorial/venv.html" rel="noopener" target="_blank">Python tutorial: Virtual Environments and Packages (docs.python.org)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read (venv, pip freeze, requirements.txt, install with -r). The page itself was not opened from the build environment.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://jupyter.org/governance/projectlicense/" rel="noopener" target="_blank">Project Jupyter: project license</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read (3-Clause BSD licence, shared copyright of contributors). The page was not opened from the build environment.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://arxiv.org/abs/2102.09562" rel="noopener" target="_blank">Using Jupyter for reproducible scientific workflows (arXiv 2102.09562)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read (order of cell execution is not saved, so restart the kernel and run all cells before sharing). The full text was not opened because the host is not reachable from the build environment. The author list is not confirmed here, so none is named.</small></li></ul><p class="pager"><a href="ai-04-own-documents.html">← <span data-l="en">Note 4: previous</span><span data-l="zh-TW">第 4 篇：上一篇</span><span data-l="vi">Bài 4: bài trước</span></a><span class="off"><span data-l="en">Note 6: pending</span><span data-l="zh-TW">第 6 篇：待發布</span><span data-l="vi">Bài 6: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-5" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
