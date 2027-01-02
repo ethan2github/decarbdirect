@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Equipment lists, BOQ and vendor quote comparison | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 14 of 24</span><span data-l="zh-TW">第 14 篇，共 24 篇</span><span data-l="vi">Bài 14 / 24</span></p><h1><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></h1><p class="lead"><span data-l="en">Vendor quotes arrive in different units, with different scope. Put them in one table with code, and let AI draft the table and the queries. Includes the answers to note 13.</span><span data-l="zh-TW">廠商報價的單位不同，範圍也不同。用程式碼把它們放進同一張表，讓 AI 起草表格與查詢信。內含第 13 篇的解答。</span><span data-l="vi">Báo giá của nhà cung cấp dùng đơn vị khác nhau và phạm vi khác nhau. Hãy dùng mã để đưa chúng vào một bảng, và để AI soạn bảng và các câu hỏi gửi nhà cung cấp. Có đáp án của bài 13.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><a href="ai-05-python-units.html"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></a></li><li><a href="ai-06-mass-balance.html"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></a></li><li><a href="ai-07-hydraulics.html"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></a></li><li><a href="ai-08-membrane-projections.html"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></a></li><li><a href="ai-09-watertap-idaes.html"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></a></li><li><a href="ai-10-qsdsan-biology.html"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></a></li><li><a href="ai-11-networks-stormwater.html"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></a></li><li><a href="ai-12-process-simulators.html"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></a></li><li><a href="ai-13-pid-review.html"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></a></li><li><strong><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></strong></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>Quotes differ in units, scope and wording, so the prices do not compare as they stand.</li>
+<li>AI can draft the table from the PDFs. Code converts the units and adds up the lines.</li>
+<li>The example compares three made-up pump quotes and moves one price by 6,000 units.</li>
+<li>Fuzzy matching of line names fails on abbreviations. A person reads every weak match.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>報價在單位、範圍與用詞上都不同，所以價格不能直接比。</li>
+<li>AI 可以從 PDF 起草表格。程式碼負責換算單位與加總各行。</li>
+<li>範例比較三份虛構的泵報價，並把其中一個價格調整了 6,000 單位。</li>
+<li>品名的模糊比對會在縮寫上失敗。每一個比對分數低的項目都要由人來讀。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>Báo giá khác nhau về đơn vị, phạm vi và cách dùng từ, nên giá không so trực tiếp được.</li>
+<li>AI có thể soạn bảng từ các PDF. Mã đổi đơn vị và cộng các dòng.</li>
+<li>Ví dụ so ba báo giá bơm tự đặt ra và làm một mức giá thay đổi 6,000 đơn vị.</li>
+<li>So khớp mờ tên dòng sai với các từ viết tắt. Người phải đọc mọi kết quả khớp yếu.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-13-pid-review.html"><span data-l="en">note 13</span><span data-l="zh-TW">第 13 篇</span><span data-l="vi">bài 13</span></a></h2><div data-l="en">
+<p>All answers were recomputed in Python.</p>
+<ol>
+<li><b>Run the checker.</b> The list has 12 strings and 11 different tags.
+<ul>
+<li>PIT-2O2 fails the format. It has the letter O where a zero belongs.</li>
+<li>FIT-201 repeats.</li>
+<li>PSV-2010 passes, because the rule allows four digits. It is probably a typo for PSV-201, which is also on the drawing. The rule checks shape and does not check length against your own numbering scheme.</li>
+</ul></li>
+<li><b>Write the rule.</b> <code>^[A-Z]{1,4}-\d{3}[A-Z]?$</code> accepts 4 of the 8:
+<ul>
+<li>Accepted: FT-101, FT-101A, P-101, LSHH-305.</li>
+<li>Rejected: FT101 (no hyphen), ft-101 (lower case), PDIT-1201 (four digits), FCV-12 (two digits).</li>
+</ul></li>
+<li><b>Text size.</b> 2.5 × 2,000 / 841 = <b>5.9 pixels</b>.
+<ul>
+<li>At about 6 pixels, an O and a 0 look the same.</li>
+<li>Cut the sheet into tiles, or read the tags from the file as text.</li>
+</ul></li>
+<li><b>Find the bug.</b> A photo cannot be counted reliably, and the answer lists no tags, so nothing in it can be checked.
+<ul>
+<li>Read the tags from the file as text, or type them in from the drawing.</li>
+<li>Compare the two lists as sets in code.</li>
+<li>Ask the assistant to explain each tag that differs. Do not ask it to do the comparison.</li>
+</ul></li>
+<li><b>Reconcile.</b> On the drawing only: 48 − 43 = <b>5</b>. In the list only: 45 − 43 = <b>2</b>.
+<ul>
+<li>Print the 5 and the 2 next to each other first. One typo makes one tag of each kind.</li>
+<li>Ask the drafter whether the 5 are missing from the list or drawn by mistake.</li>
+<li>Ask whether the 2 were deleted or are not drawn yet.</li>
+</ul></li>
+<li><b>Open-ended.</b> No single answer. Five examples:
+<ul>
+<li>Two valid tags swapped: compare each tag's service with the line list.</li>
+<li>An instrument on the wrong line: trace the line by eye from source to destination.</li>
+<li>Flow direction: check the arrows against the sequence of operation.</li>
+<li>Line size and class: check against the line list.</li>
+<li>Valve fail position: check against the interlock table.</li>
+</ul></li>
+</ol>
+</div><div data-l="zh-TW">
+<p>所有答案都在 Python 中重算過。</p>
+<ol>
+<li><b>執行檢查程式。</b>清單有 12 個字串、11 個不同的標籤。
+<ul>
+<li>PIT-2O2 格式不符。該是零的地方用了字母 O。</li>
+<li>FIT-201 重複。</li>
+<li>PSV-2010 通過，因為規則允許四位數字。它很可能是 PSV-201 的筆誤，而 PSV-201 也在圖面上。規則只檢查形狀，沒有依你自己的編號方式檢查長度。</li>
+</ul></li>
+<li><b>寫出規則。</b><code>^[A-Z]{1,4}-\d{3}[A-Z]?$</code> 接受 8 個中的 4 個：
+<ul>
+<li>接受：FT-101、FT-101A、P-101、LSHH-305。</li>
+<li>拒絕：FT101（沒有連字號）、ft-101（小寫）、PDIT-1201（四位數字）、FCV-12（兩位數字）。</li>
+</ul></li>
+<li><b>文字大小。</b>2.5 × 2,000 / 841 = <b>5.9 像素</b>。
+<ul>
+<li>約 6 像素高時，O 與 0 看起來一樣。</li>
+<li>把圖紙切成小塊，或直接從檔案以文字讀出標籤。</li>
+</ul></li>
+<li><b>找出錯誤。</b>照片無法可靠地計數，而且回答沒有列出任何標籤，所以裡面沒有一項可以檢查。
+<ul>
+<li>從檔案以文字讀出標籤，或從圖面手動輸入。</li>
+<li>用程式把兩份清單當集合比較。</li>
+<li>請助手解釋每個不同的標籤。不要請它做比對。</li>
+</ul></li>
+<li><b>對帳。</b>只在圖面上：48 − 43 = <b>5</b>。只在清單裡：45 − 43 = <b>2</b>。
+<ul>
+<li>先把這 5 個和 2 個並排印出來。一個筆誤會造成兩邊各一個標籤。</li>
+<li>問繪圖人員，這 5 個是清單漏列，還是圖面畫錯。</li>
+<li>問這 2 個是已刪除，還是尚未畫上。</li>
+</ul></li>
+<li><b>開放題。</b>沒有唯一答案。五個例子：
+<ul>
+<li>兩個有效標籤對調：把每個標籤的用途與管線清單比對。</li>
+<li>儀器在錯的管線上：用眼睛從來源追到目的地。</li>
+<li>流向：把箭頭與動作順序比對。</li>
+<li>管徑與管級：與管線清單比對。</li>
+<li>閥的失效位置：與連鎖表比對。</li>
+</ul></li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi đáp án đều được tính lại bằng Python.</p>
+<ol>
+<li><b>Chạy bộ kiểm tra.</b> Danh sách có 12 chuỗi và 11 tag khác nhau.
+<ul>
+<li>PIT-2O2 sai định dạng. Nó có chữ O ở chỗ cần số không.</li>
+<li>FIT-201 bị lặp.</li>
+<li>PSV-2010 vượt qua, vì quy tắc cho phép bốn chữ số. Có lẽ đó là lỗi gõ của PSV-201, tag cũng có trên bản vẽ. Quy tắc chỉ kiểm tra hình dạng, không kiểm tra độ dài theo cách đánh số của bạn.</li>
+</ul></li>
+<li><b>Viết quy tắc.</b> <code>^[A-Z]{1,4}-\d{3}[A-Z]?$</code> chấp nhận 4 trong 8:
+<ul>
+<li>Chấp nhận: FT-101, FT-101A, P-101, LSHH-305.</li>
+<li>Từ chối: FT101 (không có dấu gạch nối), ft-101 (chữ thường), PDIT-1201 (bốn chữ số), FCV-12 (hai chữ số).</li>
+</ul></li>
+<li><b>Cỡ chữ.</b> 2.5 × 2,000 / 841 = <b>5.9 pixel</b>.
+<ul>
+<li>Ở khoảng 6 pixel, chữ O và số 0 trông giống nhau.</li>
+<li>Cắt tờ giấy thành các ô nhỏ, hoặc đọc tag từ tệp dưới dạng văn bản.</li>
+</ul></li>
+<li><b>Tìm lỗi.</b> Không thể đếm đáng tin cậy từ ảnh chụp, và câu trả lời không liệt kê tag nào, nên không có gì trong đó để kiểm tra.
+<ul>
+<li>Đọc tag từ tệp dưới dạng văn bản, hoặc gõ từ bản vẽ.</li>
+<li>So sánh hai danh sách như hai tập hợp bằng mã.</li>
+<li>Nhờ trợ lý giải thích từng tag khác nhau. Đừng nhờ nó làm phép so sánh.</li>
+</ul></li>
+<li><b>Đối chiếu.</b> Chỉ trên bản vẽ: 48 − 43 = <b>5</b>. Chỉ trong danh sách: 45 − 43 = <b>2</b>.
+<ul>
+<li>In 5 tag và 2 tag cạnh nhau trước. Một lỗi gõ tạo ra mỗi bên một tag.</li>
+<li>Hỏi người vẽ xem 5 tag đó bị thiếu trong danh sách hay vẽ nhầm.</li>
+<li>Hỏi xem 2 tag kia đã bị xóa hay chưa được vẽ.</li>
+</ul></li>
+<li><b>Câu mở.</b> Không có đáp án duy nhất. Năm ví dụ:
+<ul>
+<li>Hai tag hợp lệ bị đổi chỗ: so công dụng của mỗi tag với danh sách đường ống.</li>
+<li>Thiết bị nằm sai đường ống: lần theo đường ống bằng mắt từ nguồn đến đích.</li>
+<li>Chiều dòng chảy: so các mũi tên với trình tự vận hành.</li>
+<li>Cỡ và cấp đường ống: so với danh sách đường ống.</li>
+<li>Vị trí van khi hỏng: so với bảng liên động.</li>
+</ul></li>
+</ol>
+</div></section><div data-l="en"><h2>What this note covers</h2>
+<p>Note 13 checked tags on a drawing. This note checks tables: the equipment list, the BOQ and the quotes that answer them.</p>
+<p>The quotes below are made up, and the prices are in invented price units. No client or vendor data is in them.</p>
+
+<h2>Why quotes do not line up</h2>
+<ul>
+<li>One vendor quotes gpm and feet, another m³/h and metres.</li>
+<li>Lead time runs from order for one vendor and from approved drawings for another.</li>
+<li>One quote leaves out the drive or the freight, often in a footnote.</li>
+<li>Line names differ: "VFD", "variable frequency drive", "inverter".</li>
+<li>A total can be wrong. A typed line total is not always quantity times unit price.</li>
+</ul>
+<p>The lowest price on the front page often belongs to the quote with the most exclusions.</p>
+
+<h2>The workflow</h2>
+<ol>
+<li>Write the spec as one row: the values you require, with units.</li>
+<li>Get each quote into rows. Use the file when it has a text layer, and a model reading the page when it does not.</li>
+<li>Convert every value to one set of units, in code.</li>
+<li>Add up each quote's lines and compare with its stated total.</li>
+<li>Mark each deviation from the spec.</li>
+<li>Add the missing scope at your own estimate, and say that it is an estimate.</li>
+<li>Read the result against the PDFs, page by page, for every value that sizes equipment or moves the ranking.</li>
+</ol>
+
+<h2>Example: three pump quotes in one table</h2>
+<p>The spec row is 20 m³/h at 35 m, 316L wetted parts, VFD and freight included, lead time 12 weeks at most, warranty 24 months at least. Quote B leaves out the VFD and the freight. The adders in the script are my own estimates.</p>
+<pre data-notranslate><code>import pandas as pd
+from rapidfuzz import fuzz
+
+# 1. Three quotes as received. The data is made up; prices are in invented "price units".
+raw = pd.DataFrame([
+    {"vendor": "A", "flow": 22,  "flow_u": "m3/h", "hd": 38,  "hd_u": "m",  "power": 5.5, "power_u": "kW", "wetted": "316L",  "vfd": "incl", "freight": "incl", "lead": 10, "lead_u": "wk",  "warranty_mo": 24, "price": 41000},
+    {"vendor": "B", "flow": 100, "flow_u": "gpm",  "hd": 120, "hd_u": "ft", "power": 7.5, "power_u": "hp", "wetted": "316L",  "vfd": "excl", "freight": "excl", "lead": 70, "lead_u": "day", "warranty_mo": 18, "price": 36500},
+    {"vendor": "C", "flow": 25,  "flow_u": "m3/h", "hd": 40,  "hd_u": "m",  "power": 7.5, "power_u": "kW", "wetted": "CF8M",  "vfd": "incl", "freight": "incl", "lead": 14, "lead_u": "wk",  "warranty_mo": 24, "price": 44000},
+])
+
+# 2. Convert every row to one unit set.
+to_m3h = {"m3/h": 1, "gpm": 0.2271247}
+to_m   = {"m": 1, "ft": 0.3048}
+to_kw  = {"kW": 1, "hp": 0.7456999}
+to_wk  = {"wk": 1, "day": 1 / 7}
+t = raw[["vendor", "wetted", "vfd", "freight", "warranty_mo", "price"]].copy()
+t["flow_m3h"] = (raw.flow * raw.flow_u.map(to_m3h)).round(1)
+t["head_m"]   = (raw.hd * raw.hd_u.map(to_m)).round(1)
+t["power_kw"] = (raw.power * raw.power_u.map(to_kw)).round(2)
+t["lead_wk"]  = (raw.lead * raw.lead_u.map(to_wk)).round(1)
+
+# 3. Deviations from the spec.
+spec = {"flow_m3h": 20, "head_m": 35, "lead_wk": 12, "warranty_mo": 24}
+t["deviations"] = t.apply(lambda r: ", ".join(
+    [k for k in ("flow_m3h", "head_m", "warranty_mo") if r[k] < spec[k]]
+    + (["lead_wk"] if r.lead_wk > spec["lead_wk"] else [])
+    + (["wetted"] if r.wetted != "316L" else [])
+    + (["vfd excluded"] if r.vfd == "excl" else [])
+    + (["freight excluded"] if r.freight == "excl" else [])), axis=1)
+
+# 4. Put the missing scope in. The adders are my own estimates, made up for this demo.
+add = {"vfd": 4200, "freight": 1800}
+t["adjusted"] = t.price + (t.vfd == "excl") * add["vfd"] + (t.freight == "excl") * add["freight"]
+print(t[["vendor", "flow_m3h", "head_m", "power_kw", "lead_wk", "price", "adjusted", "deviations"]].to_string(index=False))
+
+# 5. Match BOQ lines to quote lines by name, and send weak matches to a person.
+boq = ["Centrifugal pump, 316L wetted", "Variable frequency drive, 5.5 kW", "Skid freight to site"]
+quote = ["Pump, centrifugal, stainless 316L", "VFD 5.5kW", "Transport"]
+for b in boq:
+    best = max(quote, key=lambda q: fuzz.token_set_ratio(b.lower(), q.lower()))
+    s = round(fuzz.token_set_ratio(b.lower(), best.lower()))
+    print(f"{b!r:40} -> {best!r:36} {s:3d}", "CHECK" if s < 80 else "")</code></pre>
+<p>It printed:</p>
+<pre data-notranslate><code>vendor  flow_m3h  head_m  power_kw  lead_wk  price  adjusted                                  deviations
+     A      22.0    38.0      5.50     10.0  41000     41000                                            
+     B      22.7    36.6      5.59     10.0  36500     42500 warranty_mo, vfd excluded, freight excluded
+     C      25.0    40.0      7.50     14.0  44000     44000                             lead_wk, wetted
+'Centrifugal pump, 316L wetted'          -> 'Pump, centrifugal, stainless 316L'   81 
+'Variable frequency drive, 5.5 kW'       -> 'VFD 5.5kW'                           34 CHECK
+'Skid freight to site'                   -> 'Pump, centrifugal, stainless 316L'   30 CHECK</code></pre>
+<ul>
+<li>B was 4,500 below A on the front page. After the missing VFD and freight it is 1,500 above.</li>
+<li>B also has an 18-month warranty against the 24 required.</li>
+<li>C has the most flow margin, 25 against 20 m³/h. It is 2 weeks late, and CF8M is not the 316L in the spec.</li>
+<li>A has no deviation.</li>
+<li>The conversion gave 100 gpm as 22.7 m³/h and 120 ft as 36.6 m. Both pass the spec, with a thin margin on head.</li>
+</ul>
+
+<h2>Where fuzzy matching breaks</h2>
+<p>The last block of the script matches BOQ lines to quote lines by name with RapidFuzz. The pump line scored 81. "Variable frequency drive" against "VFD" scored 34, and "Skid freight" against "Transport" scored 30.</p>
+<ul>
+<li>A score measures shared letters. It does not know that VFD is a drive.</li>
+<li>Keep a small dictionary of abbreviations and synonyms for your own work, and apply it before matching.</li>
+<li>Send every match below a threshold to a person. The threshold of 80 here is my choice and has no source.</li>
+<li>Ask the model to propose the match, and give it the two lists. You still decide.</li>
+</ul>
+
+<h2>What the table cannot show</h2>
+<ul>
+<li>Whether the pump curve gives 22 m³/h at 38 m at the efficiency you want.</li>
+<li>Exclusions that sit in the terms and not in the price table.</li>
+<li>Payment terms, validity dates and price escalation.</li>
+<li>Whether a 7.5 kW motor was quoted for a different duty point.</li>
+</ul>
+<p>For membrane and other vendor software, the output has its own checks. <a href="ai-08-membrane-projections.html">Note 8</a> covers those.</p>
+
+<h2>Getting the quote into rows</h2>
+<ul>
+<li>An Excel quote loads straight into a table. pandas reads it with openpyxl.</li>
+<li>A PDF with a text layer can be read with pdfplumber, or converted to Markdown with markitdown.</li>
+<li>A scanned PDF needs OCR or a model that reads the image. Numbers from a scan are unreliable.</li>
+<li>Published studies compare table extraction tools and models. Their results vary with the table layout.</li>
+</ul>
+<p>I installed these packages and read their metadata. I did not run markitdown or pdfplumber on a quote here, and I did not run a model on a scanned table.</p>
+<p>Whatever the method, check the numbers as <a href="ai-03-verification.html">note 3</a> describes. Quotes are usually confidential, so read <a href="ai-04-own-documents.html">note 4</a> before you paste one into a public tool.</p>
+
+<h2>Open and licensed tools</h2>
+<p>pandas, RapidFuzz, openpyxl, pdfplumber and markitdown are free, and their licences are listed below. Units can live in a small table of factors, or in Pint, which <a href="ai-05-python-units.html">note 5</a> covers.</p>
+<p>Commercial procurement and bid-tabulation software exists. I did not open any of it, so I say nothing about what it does.</p>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>I have three vendor quotes for one pump skid, as PDF text pasted below, each in its own tag with the file name.
+Build a table with one row per vendor and these columns: flow, head, power, wetted material, VFD included, freight included,
+lead time, warranty, price. Convert everything to m3/h, m, kW, weeks and months, and show the conversion factor you used.
+Give every value as "value (page, quoted text)". If a value is missing, write MISSING. Do not estimate.
+Then check that each quote's line prices add up to its stated total, and list the lines that do not.
+Last, list every place where a quote differs from this spec: 20 m3/h at 35 m, 316L wetted parts, VFD and freight included, lead time 12 weeks, warranty 24 months.</code></pre>
+<p>Run it on the three demo quotes first. The answers should match the table above.</p>
+
+<h2>Next step</h2>
+<p>Take one past quote comparison that you are allowed to use, and rebuild it in a script like the one above. Check whether a unit or an exclusion changes the ranking. Note 15 turns to control: <a href="ai-15-soo-io.html">sequence of operation, control narratives and I/O lists</a>.</p>
+</div><div data-l="zh-TW"><h2>本篇內容</h2>
+<p>第 13 篇檢查圖面上的標籤。本篇檢查表格：設備清單、BOQ，以及回應它們的報價。</p>
+<p>下面的報價是虛構的，價格以虛構的價格單位表示。裡面沒有任何客戶或廠商資料。</p>
+
+<h2>報價為什麼對不起來</h2>
+<ul>
+<li>一家廠商用 gpm 和英尺，另一家用 m³/h 和公尺。</li>
+<li>交期對一家廠商從下訂單起算，對另一家從圖面核准起算。</li>
+<li>有一份報價漏掉驅動器或運費，常常寫在註腳裡。</li>
+<li>品名不同：「VFD」、「變頻器」、「inverter」。</li>
+<li>總價可能是錯的。手打的各行小計不一定等於數量乘單價。</li>
+</ul>
+<p>首頁上最低的價格，常常屬於排除項目最多的那份報價。</p>
+
+<h2>作業流程</h2>
+<ol>
+<li>把規格寫成一列：你要求的數值與單位。</li>
+<li>把每份報價變成列。檔案有文字層就讀檔案，沒有就用模型讀頁面。</li>
+<li>用程式把每個值換成同一組單位。</li>
+<li>把每份報價的各行加總，與它標示的總價比較。</li>
+<li>標出每一項與規格的偏差。</li>
+<li>把漏掉的範圍用你自己的估計補進去，並註明那是估計。</li>
+<li>凡是決定設備大小或改變排名的值，都逐頁對照 PDF 閱讀結果。</li>
+</ol>
+
+<h2>範例：三份泵報價合成一張表</h2>
+<p>規格列是 20 m³/h、35 m 揚程、316L 接液部位、含 VFD 與運費、交期最多 12 週、保固至少 24 個月。報價 B 漏掉 VFD 與運費。程式中的加價是我自己的估計。</p>
+<pre data-notranslate><code>import pandas as pd
+from rapidfuzz import fuzz
+
+# 1. Three quotes as received. The data is made up; prices are in invented "price units".
+raw = pd.DataFrame([
+    {"vendor": "A", "flow": 22,  "flow_u": "m3/h", "hd": 38,  "hd_u": "m",  "power": 5.5, "power_u": "kW", "wetted": "316L",  "vfd": "incl", "freight": "incl", "lead": 10, "lead_u": "wk",  "warranty_mo": 24, "price": 41000},
+    {"vendor": "B", "flow": 100, "flow_u": "gpm",  "hd": 120, "hd_u": "ft", "power": 7.5, "power_u": "hp", "wetted": "316L",  "vfd": "excl", "freight": "excl", "lead": 70, "lead_u": "day", "warranty_mo": 18, "price": 36500},
+    {"vendor": "C", "flow": 25,  "flow_u": "m3/h", "hd": 40,  "hd_u": "m",  "power": 7.5, "power_u": "kW", "wetted": "CF8M",  "vfd": "incl", "freight": "incl", "lead": 14, "lead_u": "wk",  "warranty_mo": 24, "price": 44000},
+])
+
+# 2. Convert every row to one unit set.
+to_m3h = {"m3/h": 1, "gpm": 0.2271247}
+to_m   = {"m": 1, "ft": 0.3048}
+to_kw  = {"kW": 1, "hp": 0.7456999}
+to_wk  = {"wk": 1, "day": 1 / 7}
+t = raw[["vendor", "wetted", "vfd", "freight", "warranty_mo", "price"]].copy()
+t["flow_m3h"] = (raw.flow * raw.flow_u.map(to_m3h)).round(1)
+t["head_m"]   = (raw.hd * raw.hd_u.map(to_m)).round(1)
+t["power_kw"] = (raw.power * raw.power_u.map(to_kw)).round(2)
+t["lead_wk"]  = (raw.lead * raw.lead_u.map(to_wk)).round(1)
+
+# 3. Deviations from the spec.
+spec = {"flow_m3h": 20, "head_m": 35, "lead_wk": 12, "warranty_mo": 24}
+t["deviations"] = t.apply(lambda r: ", ".join(
+    [k for k in ("flow_m3h", "head_m", "warranty_mo") if r[k] < spec[k]]
+    + (["lead_wk"] if r.lead_wk > spec["lead_wk"] else [])
+    + (["wetted"] if r.wetted != "316L" else [])
+    + (["vfd excluded"] if r.vfd == "excl" else [])
+    + (["freight excluded"] if r.freight == "excl" else [])), axis=1)
+
+# 4. Put the missing scope in. The adders are my own estimates, made up for this demo.
+add = {"vfd": 4200, "freight": 1800}
+t["adjusted"] = t.price + (t.vfd == "excl") * add["vfd"] + (t.freight == "excl") * add["freight"]
+print(t[["vendor", "flow_m3h", "head_m", "power_kw", "lead_wk", "price", "adjusted", "deviations"]].to_string(index=False))
+
+# 5. Match BOQ lines to quote lines by name, and send weak matches to a person.
+boq = ["Centrifugal pump, 316L wetted", "Variable frequency drive, 5.5 kW", "Skid freight to site"]
+quote = ["Pump, centrifugal, stainless 316L", "VFD 5.5kW", "Transport"]
+for b in boq:
+    best = max(quote, key=lambda q: fuzz.token_set_ratio(b.lower(), q.lower()))
+    s = round(fuzz.token_set_ratio(b.lower(), best.lower()))
+    print(f"{b!r:40} -> {best!r:36} {s:3d}", "CHECK" if s < 80 else "")</code></pre>
+<p>它印出：</p>
+<pre data-notranslate><code>vendor  flow_m3h  head_m  power_kw  lead_wk  price  adjusted                                  deviations
+     A      22.0    38.0      5.50     10.0  41000     41000                                            
+     B      22.7    36.6      5.59     10.0  36500     42500 warranty_mo, vfd excluded, freight excluded
+     C      25.0    40.0      7.50     14.0  44000     44000                             lead_wk, wetted
+'Centrifugal pump, 316L wetted'          -> 'Pump, centrifugal, stainless 316L'   81 
+'Variable frequency drive, 5.5 kW'       -> 'VFD 5.5kW'                           34 CHECK
+'Skid freight to site'                   -> 'Pump, centrifugal, stainless 316L'   30 CHECK</code></pre>
+<ul>
+<li>首頁上 B 比 A 低 4,500。補上漏掉的 VFD 與運費後，它比 A 高 1,500。</li>
+<li>B 的保固也只有 18 個月，要求是 24 個月。</li>
+<li>C 的流量餘裕最大，25 對 20 m³/h。它晚了 2 週，而且 CF8M 不是規格中的 316L。</li>
+<li>A 沒有任何偏差。</li>
+<li>換算得出 100 gpm 是 22.7 m³/h，120 ft 是 36.6 m。兩者都通過規格，揚程的餘裕很小。</li>
+</ul>
+
+<h2>模糊比對在哪裡失效</h2>
+<p>程式的最後一段用 RapidFuzz 依名稱把 BOQ 各行與報價各行配對。泵那一行得 81 分。「Variable frequency drive」對「VFD」得 34 分，「Skid freight」對「Transport」得 30 分。</p>
+<ul>
+<li>分數衡量的是共有的字母。它不知道 VFD 就是驅動器。</li>
+<li>為自己的工作維護一份縮寫與同義詞的小字典，比對前先套用。</li>
+<li>低於門檻的比對全部交給人看。這裡的門檻 80 是我的選擇，沒有來源。</li>
+<li>請模型提出配對，並把兩份清單給它。決定的人還是你。</li>
+</ul>
+
+<h2>表格看不到的東西</h2>
+<ul>
+<li>泵浦曲線在 38 m 時是否真的給出 22 m³/h，以及效率是否是你要的。</li>
+<li>寫在條款裡、沒有寫在價格表裡的排除項目。</li>
+<li>付款條件、有效期限與價格調整。</li>
+<li>7.5 kW 的馬達是否是針對另一個操作點報的。</li>
+</ul>
+<p>膜系統與其他廠商軟體的輸出有各自的檢查方式。<a href="ai-08-membrane-projections.html">第 8 篇</a>涵蓋這些。</p>
+
+<h2>把報價變成列</h2>
+<ul>
+<li>Excel 報價可以直接載入成表格。pandas 透過 openpyxl 讀取。</li>
+<li>有文字層的 PDF 可以用 pdfplumber 讀，或用 markitdown 轉成 Markdown。</li>
+<li>掃描的 PDF 需要 OCR，或能讀影像的模型。掃描得到的數字不可靠。</li>
+<li>已發表的研究比較了表格擷取的工具與模型。結果隨表格版面而異。</li>
+</ul>
+<p>我安裝了這些套件並讀了它們的中繼資料。我在這裡沒有用 markitdown 或 pdfplumber 處理報價，也沒有用模型處理掃描的表格。</p>
+<p>不論用哪種方法，都要照<a href="ai-03-verification.html">第 3 篇</a>的做法檢查數字。報價通常是機密，所以貼進公開工具之前先讀<a href="ai-04-own-documents.html">第 4 篇</a>。</p>
+
+<h2>開源與授權工具</h2>
+<p>pandas、RapidFuzz、openpyxl、pdfplumber 與 markitdown 都免費，授權列在下面。單位可以放在一張小小的係數表裡，或用 Pint，<a href="ai-05-python-units.html">第 5 篇</a>有說明。</p>
+<p>市面上有商用的採購與報價比較軟體。我沒有打開任何一套，所以不評論它們的功能。</p>
+
+<h2>起手的提示詞</h2>
+<pre data-notranslate><code>I have three vendor quotes for one pump skid, as PDF text pasted below, each in its own tag with the file name.
+Build a table with one row per vendor and these columns: flow, head, power, wetted material, VFD included, freight included,
+lead time, warranty, price. Convert everything to m3/h, m, kW, weeks and months, and show the conversion factor you used.
+Give every value as "value (page, quoted text)". If a value is missing, write MISSING. Do not estimate.
+Then check that each quote's line prices add up to its stated total, and list the lines that do not.
+Last, list every place where a quote differs from this spec: 20 m3/h at 35 m, 316L wetted parts, VFD and freight included, lead time 12 weeks, warranty 24 months.</code></pre>
+<p>先用三份示範報價執行。答案應該與上面的表格一致。</p>
+
+<h2>下一步</h2>
+<p>找一份你可以使用的過去報價比較，用像上面那樣的程式重做一遍。看看某個單位或某個排除項目會不會改變排名。第 15 篇轉向控制：<a href="ai-15-soo-io.html">動作順序、控制說明與 I/O 清單</a>。</p>
+</div><div data-l="vi"><h2>Bài này nói về gì</h2>
+<p>Bài 13 kiểm tra tag trên bản vẽ. Bài này kiểm tra các bảng: danh mục thiết bị, BOQ và các báo giá đáp lại chúng.</p>
+<p>Các báo giá dưới đây là tự đặt ra, và giá tính bằng đơn vị giá tự đặt. Không có dữ liệu của khách hàng hay nhà cung cấp.</p>
+
+<h2>Vì sao báo giá không khớp nhau</h2>
+<ul>
+<li>Một nhà cung cấp báo gpm và feet, nhà khác báo m³/h và mét.</li>
+<li>Thời gian giao hàng tính từ lúc đặt hàng với một nhà, và từ lúc duyệt bản vẽ với nhà khác.</li>
+<li>Một báo giá bỏ sót bộ điều khiển hoặc cước vận chuyển, thường nằm ở chú thích cuối trang.</li>
+<li>Tên dòng khác nhau: "VFD", "biến tần", "inverter".</li>
+<li>Tổng có thể sai. Tổng dòng gõ tay không phải lúc nào cũng bằng số lượng nhân đơn giá.</li>
+</ul>
+<p>Giá thấp nhất trên trang đầu thường thuộc báo giá có nhiều hạng mục loại trừ nhất.</p>
+
+<h2>Quy trình</h2>
+<ol>
+<li>Viết yêu cầu kỹ thuật thành một hàng: các giá trị bạn yêu cầu, kèm đơn vị.</li>
+<li>Đưa mỗi báo giá thành các hàng. Đọc tệp nếu có lớp văn bản, và dùng mô hình đọc trang nếu không có.</li>
+<li>Đổi mọi giá trị về cùng một bộ đơn vị, bằng mã.</li>
+<li>Cộng các dòng của từng báo giá và so với tổng được ghi.</li>
+<li>Đánh dấu từng điểm lệch so với yêu cầu kỹ thuật.</li>
+<li>Thêm phạm vi còn thiếu theo ước tính của bạn, và ghi rõ đó là ước tính.</li>
+<li>Đọc kết quả đối chiếu với PDF, từng trang, cho mọi giá trị quyết định cỡ thiết bị hoặc làm đổi thứ hạng.</li>
+</ol>
+
+<h2>Ví dụ: ba báo giá bơm trong một bảng</h2>
+<p>Hàng yêu cầu là 20 m³/h ở 35 m, bộ phận tiếp xúc nước bằng 316L, đã gồm VFD và cước vận chuyển, thời gian giao tối đa 12 tuần, bảo hành tối thiểu 24 tháng. Báo giá B bỏ sót VFD và cước vận chuyển. Các khoản cộng thêm trong đoạn mã là ước tính của tôi.</p>
+<pre data-notranslate><code>import pandas as pd
+from rapidfuzz import fuzz
+
+# 1. Three quotes as received. The data is made up; prices are in invented "price units".
+raw = pd.DataFrame([
+    {"vendor": "A", "flow": 22,  "flow_u": "m3/h", "hd": 38,  "hd_u": "m",  "power": 5.5, "power_u": "kW", "wetted": "316L",  "vfd": "incl", "freight": "incl", "lead": 10, "lead_u": "wk",  "warranty_mo": 24, "price": 41000},
+    {"vendor": "B", "flow": 100, "flow_u": "gpm",  "hd": 120, "hd_u": "ft", "power": 7.5, "power_u": "hp", "wetted": "316L",  "vfd": "excl", "freight": "excl", "lead": 70, "lead_u": "day", "warranty_mo": 18, "price": 36500},
+    {"vendor": "C", "flow": 25,  "flow_u": "m3/h", "hd": 40,  "hd_u": "m",  "power": 7.5, "power_u": "kW", "wetted": "CF8M",  "vfd": "incl", "freight": "incl", "lead": 14, "lead_u": "wk",  "warranty_mo": 24, "price": 44000},
+])
+
+# 2. Convert every row to one unit set.
+to_m3h = {"m3/h": 1, "gpm": 0.2271247}
+to_m   = {"m": 1, "ft": 0.3048}
+to_kw  = {"kW": 1, "hp": 0.7456999}
+to_wk  = {"wk": 1, "day": 1 / 7}
+t = raw[["vendor", "wetted", "vfd", "freight", "warranty_mo", "price"]].copy()
+t["flow_m3h"] = (raw.flow * raw.flow_u.map(to_m3h)).round(1)
+t["head_m"]   = (raw.hd * raw.hd_u.map(to_m)).round(1)
+t["power_kw"] = (raw.power * raw.power_u.map(to_kw)).round(2)
+t["lead_wk"]  = (raw.lead * raw.lead_u.map(to_wk)).round(1)
+
+# 3. Deviations from the spec.
+spec = {"flow_m3h": 20, "head_m": 35, "lead_wk": 12, "warranty_mo": 24}
+t["deviations"] = t.apply(lambda r: ", ".join(
+    [k for k in ("flow_m3h", "head_m", "warranty_mo") if r[k] < spec[k]]
+    + (["lead_wk"] if r.lead_wk > spec["lead_wk"] else [])
+    + (["wetted"] if r.wetted != "316L" else [])
+    + (["vfd excluded"] if r.vfd == "excl" else [])
+    + (["freight excluded"] if r.freight == "excl" else [])), axis=1)
+
+# 4. Put the missing scope in. The adders are my own estimates, made up for this demo.
+add = {"vfd": 4200, "freight": 1800}
+t["adjusted"] = t.price + (t.vfd == "excl") * add["vfd"] + (t.freight == "excl") * add["freight"]
+print(t[["vendor", "flow_m3h", "head_m", "power_kw", "lead_wk", "price", "adjusted", "deviations"]].to_string(index=False))
+
+# 5. Match BOQ lines to quote lines by name, and send weak matches to a person.
+boq = ["Centrifugal pump, 316L wetted", "Variable frequency drive, 5.5 kW", "Skid freight to site"]
+quote = ["Pump, centrifugal, stainless 316L", "VFD 5.5kW", "Transport"]
+for b in boq:
+    best = max(quote, key=lambda q: fuzz.token_set_ratio(b.lower(), q.lower()))
+    s = round(fuzz.token_set_ratio(b.lower(), best.lower()))
+    print(f"{b!r:40} -> {best!r:36} {s:3d}", "CHECK" if s < 80 else "")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>vendor  flow_m3h  head_m  power_kw  lead_wk  price  adjusted                                  deviations
+     A      22.0    38.0      5.50     10.0  41000     41000                                            
+     B      22.7    36.6      5.59     10.0  36500     42500 warranty_mo, vfd excluded, freight excluded
+     C      25.0    40.0      7.50     14.0  44000     44000                             lead_wk, wetted
+'Centrifugal pump, 316L wetted'          -> 'Pump, centrifugal, stainless 316L'   81 
+'Variable frequency drive, 5.5 kW'       -> 'VFD 5.5kW'                           34 CHECK
+'Skid freight to site'                   -> 'Pump, centrifugal, stainless 316L'   30 CHECK</code></pre>
+<ul>
+<li>Trên trang đầu, B thấp hơn A 4,500. Sau khi thêm VFD và cước vận chuyển còn thiếu, nó cao hơn A 1,500.</li>
+<li>B cũng chỉ bảo hành 18 tháng, trong khi yêu cầu là 24 tháng.</li>
+<li>C có dư lưu lượng lớn nhất, 25 so với 20 m³/h. Nó trễ 2 tuần, và CF8M không phải là 316L trong yêu cầu.</li>
+<li>A không có điểm lệch nào.</li>
+<li>Phép đổi cho 100 gpm là 22.7 m³/h và 120 ft là 36.6 m. Cả hai đều đạt yêu cầu, với phần dư cột áp rất mỏng.</li>
+</ul>
+
+<h2>Khi so khớp mờ bị hỏng</h2>
+<p>Khối cuối của đoạn mã ghép các dòng BOQ với các dòng báo giá theo tên bằng RapidFuzz. Dòng bơm được 81 điểm. "Variable frequency drive" so với "VFD" được 34 điểm, và "Skid freight" so với "Transport" được 30 điểm.</p>
+<ul>
+<li>Điểm đo số chữ cái chung. Nó không biết VFD là một bộ điều khiển.</li>
+<li>Giữ một từ điển nhỏ về từ viết tắt và từ đồng nghĩa cho công việc của bạn, và áp dụng trước khi so khớp.</li>
+<li>Chuyển mọi kết quả khớp dưới ngưỡng cho người xem. Ngưỡng 80 ở đây là lựa chọn của tôi và không có nguồn.</li>
+<li>Nhờ mô hình đề xuất cặp khớp, và đưa cho nó hai danh sách. Bạn vẫn là người quyết định.</li>
+</ul>
+
+<h2>Những gì bảng không cho thấy</h2>
+<ul>
+<li>Đường cong bơm có thực sự cho 22 m³/h ở 38 m hay không, và ở hiệu suất bạn muốn hay không.</li>
+<li>Các hạng mục loại trừ nằm trong điều khoản chứ không nằm trong bảng giá.</li>
+<li>Điều kiện thanh toán, thời hạn hiệu lực và điều chỉnh giá.</li>
+<li>Động cơ 7.5 kW có được báo cho một điểm làm việc khác hay không.</li>
+</ul>
+<p>Với hệ màng và phần mềm khác của nhà cung cấp, kết quả đầu ra có các cách kiểm tra riêng. <a href="ai-08-membrane-projections.html">Bài 8</a> nói về chúng.</p>
+
+<h2>Đưa báo giá thành các hàng</h2>
+<ul>
+<li>Báo giá Excel nạp thẳng vào một bảng. pandas đọc nó qua openpyxl.</li>
+<li>PDF có lớp văn bản đọc được bằng pdfplumber, hoặc chuyển sang Markdown bằng markitdown.</li>
+<li>PDF quét cần OCR hoặc mô hình đọc được ảnh. Số lấy từ bản quét không đáng tin.</li>
+<li>Các nghiên cứu đã công bố so sánh công cụ và mô hình trích bảng. Kết quả thay đổi theo bố cục bảng.</li>
+</ul>
+<p>Tôi đã cài các gói này và đọc siêu dữ liệu của chúng. Ở đây tôi chưa chạy markitdown hay pdfplumber trên báo giá nào, và chưa chạy mô hình trên một bảng quét.</p>
+<p>Dù dùng cách nào, hãy kiểm tra số như <a href="ai-03-verification.html">bài 3</a> mô tả. Báo giá thường là bí mật, nên hãy đọc <a href="ai-04-own-documents.html">bài 4</a> trước khi dán vào công cụ công khai.</p>
+
+<h2>Công cụ mở và công cụ có giấy phép</h2>
+<p>pandas, RapidFuzz, openpyxl, pdfplumber và markitdown đều miễn phí, giấy phép được ghi bên dưới. Đơn vị có thể nằm trong một bảng hệ số nhỏ, hoặc trong Pint, được nói ở <a href="ai-05-python-units.html">bài 5</a>.</p>
+<p>Có phần mềm thương mại về mua sắm và lập bảng so sánh báo giá. Tôi chưa mở phần mềm nào, nên tôi không nói gì về chức năng của chúng.</p>
+
+<h2>Một lời nhắc để bắt đầu</h2>
+<pre data-notranslate><code>I have three vendor quotes for one pump skid, as PDF text pasted below, each in its own tag with the file name.
+Build a table with one row per vendor and these columns: flow, head, power, wetted material, VFD included, freight included,
+lead time, warranty, price. Convert everything to m3/h, m, kW, weeks and months, and show the conversion factor you used.
+Give every value as "value (page, quoted text)". If a value is missing, write MISSING. Do not estimate.
+Then check that each quote's line prices add up to its stated total, and list the lines that do not.
+Last, list every place where a quote differs from this spec: 20 m3/h at 35 m, 316L wetted parts, VFD and freight included, lead time 12 weeks, warranty 24 months.</code></pre>
+<p>Hãy chạy nó trên ba báo giá mẫu trước. Các câu trả lời phải khớp với bảng ở trên.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Lấy một bảng so sánh báo giá cũ mà bạn được phép dùng, và dựng lại bằng một đoạn mã như trên. Xem một đơn vị hay một hạng mục loại trừ có làm đổi thứ hạng không. Bài 15 chuyển sang điều khiển: <a href="ai-15-soo-io.html">trình tự vận hành, thuyết minh điều khiển và danh sách I/O</a>.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 15, not yet published.</span><span data-l="zh-TW">解答在第 15 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 15 (chưa đăng).</span></p><ol data-l="en"><li><b>Convert.</b> Quote D says 150 gpm at 90 ft, a 10 hp motor and a lead time of 84 days. Convert each to m³/h, m, kW and weeks. Which lines of the spec in the example does it meet? (Factors: 1 gpm = 0.2271 m³/h, 1 ft = 0.3048 m, 1 hp = 0.7457 kW.)</li><li><b>Adjust the price.</b> Quote E is 38,900 and leaves out the VFD, the freight and commissioning. Use 4,200 for the VFD, 1,800 for freight and 2,500 for commissioning. Rank A (41,000, nothing excluded), B (36,500, VFD and freight excluded) and E by adjusted price.</li><li><b>Check the arithmetic.</b> A quote lists 2 pumps at 9,800, 12 valves at 310 with a line total of 3,270, 6 instruments at 1,150 with a line total of 6,900, and a skid at 8,400. Its stated total is 38,500. Which numbers are wrong, and what is the corrected total?</li><li><b>Find the bug.</b> An assistant converts 100 gpm to m³/h and gets 378.5. What did it do, and what is the right value? What quick check would have caught it?</li><li><b>Lead time.</b> Vendor X quotes 12 weeks from order. Vendor Y quotes 10 weeks from approved drawings, and your drawing approval usually takes 3 weeks. Which is faster, and by how much? What do you ask both vendors in writing?</li><li><b>Open-ended.</b> List five exclusions or conditions in a quote that the price table hides, and where in the document you would look for each.</li></ol><ol data-l="zh-TW"><li><b>換算。</b>報價 D 寫 150 gpm、90 ft、10 hp 馬達、交期 84 天。把每一項換成 m³/h、m、kW 與週。它符合範例規格中的哪幾項？（係數：1 gpm = 0.2271 m³/h，1 ft = 0.3048 m，1 hp = 0.7457 kW。）</li><li><b>調整價格。</b>報價 E 是 38,900，不含 VFD、運費與試車。VFD 用 4,200，運費用 1,800，試車用 2,500。依調整後價格為 A（41,000，沒有排除項目）、B（36,500，排除 VFD 與運費）與 E 排名。</li><li><b>檢查算術。</b>一份報價列出 2 台泵，每台 9,800；12 個閥，每個 310，行小計寫 3,270；6 台儀器，每台 1,150，行小計寫 6,900；一個底座 8,400。它標示的總價是 38,500。哪些數字是錯的？修正後的總價是多少？</li><li><b>找出錯誤。</b>助手把 100 gpm 換成 m³/h，得到 378.5。它做了什麼？正確的值是多少？什麼快速檢查本來可以抓到它？</li><li><b>交期。</b>廠商 X 報價從下訂單起算 12 週。廠商 Y 報價從圖面核准起算 10 週，而你的圖面核准通常要 3 週。哪一家比較快，快多少？你要用書面問兩家廠商什麼？</li><li><b>開放題。</b>列出五項報價中被價格表藏起來的排除項目或條件，以及你會在文件的哪裡找每一項。</li></ol><ol data-l="vi"><li><b>Quy đổi.</b> Báo giá D ghi 150 gpm ở 90 ft, động cơ 10 hp và thời gian giao 84 ngày. Đổi từng giá trị sang m³/h, m, kW và tuần. Nó đạt những dòng nào của yêu cầu trong ví dụ? (Hệ số: 1 gpm = 0.2271 m³/h, 1 ft = 0.3048 m, 1 hp = 0.7457 kW.)</li><li><b>Điều chỉnh giá.</b> Báo giá E là 38,900 và không gồm VFD, cước vận chuyển và chạy thử. Dùng 4,200 cho VFD, 1,800 cho cước vận chuyển và 2,500 cho chạy thử. Xếp hạng A (41,000, không loại trừ gì), B (36,500, loại trừ VFD và cước vận chuyển) và E theo giá đã điều chỉnh.</li><li><b>Kiểm tra số học.</b> Một báo giá liệt kê 2 bơm giá 9,800, 12 van giá 310 với tổng dòng ghi 3,270, 6 thiết bị đo giá 1,150 với tổng dòng ghi 6,900, và một skid giá 8,400. Tổng được ghi là 38,500. Những số nào sai, và tổng đã sửa là bao nhiêu?</li><li><b>Tìm lỗi.</b> Một trợ lý đổi 100 gpm sang m³/h và được 378.5. Nó đã làm gì, và giá trị đúng là bao nhiêu? Phép kiểm tra nhanh nào lẽ ra đã bắt được lỗi?</li><li><b>Thời gian giao.</b> Nhà cung cấp X báo 12 tuần từ lúc đặt hàng. Nhà cung cấp Y báo 10 tuần từ lúc duyệt bản vẽ, và việc duyệt bản vẽ của bạn thường mất 3 tuần. Bên nào nhanh hơn, và nhanh hơn bao nhiêu? Bạn hỏi cả hai nhà cung cấp điều gì bằng văn bản?</li><li><b>Câu mở.</b> Liệt kê năm hạng mục loại trừ hoặc điều kiện trong báo giá mà bảng giá giấu đi, và bạn sẽ tìm từng cái ở đâu trong tài liệu.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://pypi.org/project/pandas/" rel="noopener" target="_blank">pandas: Python data analysis library (PyPI and documentation)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed version 3.0.5 and ran the example with it. Licence read from the installed package metadata: BSD 3-Clause. I could not open the pandas documentation site from this session.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://pypi.org/project/RapidFuzz/" rel="noopener" target="_blank">RapidFuzz: fast fuzzy string matching (PyPI)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed version 4.1.0 and ran token_set_ratio on the three BOQ lines in the example. Licence read from the installed package metadata: MIT. I did not open its documentation site, which was not reachable.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://pypi.org/project/openpyxl/" rel="noopener" target="_blank">openpyxl: read and write Excel xlsx files (PyPI)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed version 3.1.5 and read its metadata: MIT licence. I did not read a quote from an Excel file in this session.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://pypi.org/project/markitdown/" rel="noopener" target="_blank">markitdown: convert files to Markdown (PyPI)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed version 0.1.9 and read its metadata: MIT licence. I did not run it on a quote and did not check how it handles tables.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://pypi.org/project/pdfplumber/" rel="noopener" target="_blank">pdfplumber: extract text and tables from PDF files (PyPI)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed version 0.11.11 and read its metadata: MIT licence classifier. I did not run it on a quote.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://arxiv.org/abs/2511.16134" rel="noopener" target="_blank">Benchmarking table extraction from scientific PDFs (arXiv 2511.16134)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Search summary only: it compares off-the-shelf libraries, software tools and large vision-language models on scientific PDFs. The arXiv host was not reachable from this session, so I did not read the paper or its results.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://doaj.org/article/1c6bccb391a44037b29189db5b657ac6" rel="noopener" target="_blank">Balsiger et al., financial tables from Swiss annual reports with ChatGPT-4 and BARD (Computers, 2024)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Search summary only: page text pasted into two chatbots, with ChatGPT-4 generally more accurate and a list of error sources. I did not open the article. The tables were financial statements, not vendor quotes.</small></li></ul><p class="pager"><a href="ai-13-pid-review.html">← <span data-l="en">Note 13: previous</span><span data-l="zh-TW">第 13 篇：上一篇</span><span data-l="vi">Bài 13: bài trước</span></a><span class="off"><span data-l="en">Note 15: pending</span><span data-l="zh-TW">第 15 篇：待發布</span><span data-l="vi">Bài 15: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-14" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
