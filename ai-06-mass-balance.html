@@ -1,0 +1,565 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Mass balances with AI and code: flows, concentrations and recycle loops | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 6 of 24</span><span data-l="zh-TW">第 6 篇，共 24 篇</span><span data-l="vi">Bài 6 / 24</span></p><h1><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></h1><p class="lead"><span data-l="en">A mass balance for one RO stage and for a two-pass train with a recycle, written as a short Python file that checks itself. Includes the answers to note 5.</span><span data-l="zh-TW">用一個會自我檢查的短 Python 檔案，做單段 RO 與含回流的兩段式系統的物料平衡。內含第 5 篇的解答。</span><span data-l="vi">Cân bằng vật chất cho một cấp RO và cho hệ hai cấp có dòng tuần hoàn, viết thành một tệp Python ngắn tự kiểm tra. Có đáp án của bài 5.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><a href="ai-05-python-units.html"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></a></li><li><strong><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></strong></li><li><span class="off"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>Every stream gets a flow and a concentration. Flow in equals flow out.</li>
+<li>Salt in also equals salt out. If it does not, a number is wrong.</li>
+<li>Let AI write the balance as code, then make the code check its own closure.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>每條流股都有流量和濃度。進的流量等於出的流量。</li>
+<li>進的鹽量也等於出的鹽量。兩者對不起來，就是某個數字錯了。</li>
+<li>讓 AI 把平衡寫成程式碼，再讓程式碼自己檢查閉合。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>Mỗi dòng có một lưu lượng và một nồng độ. Lưu lượng vào bằng lưu lượng ra.</li>
+<li>Lượng muối vào cũng bằng lượng muối ra. Nếu không khớp thì có một con số sai.</li>
+<li>Để AI viết cân bằng thành mã, rồi cho mã tự kiểm tra độ khép kín.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-05-python-units.html"><span data-l="en">note 5</span><span data-l="zh-TW">第 5 篇</span><span data-l="vi">bài 5</span></a></h2><div data-l="en">
+<p>All numbers below were recomputed with Pint.</p>
+<ol>
+<li><b>Conversion.</b> 250 gallon/minute is <b>56.78 m³/h</b> and <b>15.77 L/s</b>.
+<ul>
+<li>The Pint unit string is <code>Q(250, "gallon/minute")</code>.</li>
+<li>Then <code>.to("m**3/hour")</code> and <code>.to("L/s")</code> give the two results.</li>
+</ul></li>
+<li><b>Flux and area.</b>
+<ul>
+<li>Flux = 90 / 1,250 = 0.072 m/h = <b>72 L/(m²·h)</b>.</li>
+<li>In US units that is <b>42.4 gallon per square foot per day</b>.</li>
+<li>Area for 60 L/(m²·h): 90,000 / 60 = <b>1,500 m²</b>.</li>
+</ul></li>
+<li><b>Tank volume.</b>
+<ul>
+<li>Working volume = 75 × 0.25 h = <b>18.75 m³</b>.</li>
+<li>Total volume = 18.75 × 1.25 = <b>23.44 m³</b>.</li>
+<li>The four blocks: inputs (flow, minutes, freeboard fraction), calculation (two lines), check (total is above working), output (both volumes with units).</li>
+</ul></li>
+<li><b>Find the bug.</b> Pint stops with a DimensionalityError, because a flow (m³/h) cannot be added to an area (m²). The author most likely meant the flux, which is <code>flow / area</code>.</li>
+<li><b>Pressure and head.</b>
+<ul>
+<li>Head = 300,000 / (1,000 × 9.81) = <b>30.58 m</b>.</li>
+<li>Pressure = 0.3 MPa = <b>43.51 psi</b>.</li>
+<li>Put the head in a pump datasheet. A pump's head does not change with the liquid, while the pressure does.</li>
+</ul></li>
+<li><b>Open-ended.</b> No single answer. A good reply lists each input with a unit and a source, one result, two asserts (a range and a hand estimate), and says the pinned versions and the printed inputs let a colleague rerun it next year and see what changed.</li>
+</ol>
+</div><div data-l="zh-TW">
+<p>以下所有數字都用 Pint 重算過。</p>
+<ol>
+<li><b>換算。</b>250 gallon/minute 是 <b>56.78 m³/h</b>，也是 <b>15.77 L/s</b>。
+<ul>
+<li>Pint 的單位字串是 <code>Q(250, "gallon/minute")</code>。</li>
+<li>再用 <code>.to("m**3/hour")</code> 和 <code>.to("L/s")</code> 得到兩個結果。</li>
+</ul></li>
+<li><b>通量與面積。</b>
+<ul>
+<li>通量 = 90 / 1,250 = 0.072 m/h = <b>72 L/(m²·h)</b>。</li>
+<li>換成美制單位是 <b>42.4 gallon 每平方英尺每天</b>。</li>
+<li>通量要維持 60 L/(m²·h) 所需面積：90,000 / 60 = <b>1,500 m²</b>。</li>
+</ul></li>
+<li><b>水槽體積。</b>
+<ul>
+<li>工作容積 = 75 × 0.25 h = <b>18.75 m³</b>。</li>
+<li>總容積 = 18.75 × 1.25 = <b>23.44 m³</b>。</li>
+<li>四個區塊：輸入（流量、分鐘數、乾舷比例）、計算（兩行）、檢查（總容積大於工作容積）、輸出（兩個容積，附單位）。</li>
+</ul></li>
+<li><b>找出錯誤。</b>Pint 會以 DimensionalityError 停下來，因為流量（m³/h）不能和面積（m²）相加。作者很可能想算的是通量，也就是 <code>flow / area</code>。</li>
+<li><b>壓力與揚程。</b>
+<ul>
+<li>揚程 = 300,000 / (1,000 × 9.81) = <b>30.58 m</b>。</li>
+<li>壓力 = 0.3 MPa = <b>43.51 psi</b>。</li>
+<li>泵浦資料表寫揚程。泵浦的揚程不因液體而變，壓力則會。</li>
+</ul></li>
+<li><b>開放題。</b>沒有唯一答案。好的回答會列出每個輸入的單位與來源、一個結果、兩行 assert（一個範圍、一個手算估值），並說明鎖定版本與列印輸入，讓同事明年能重跑並看出哪裡變了。</li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi con số dưới đây đã được tính lại bằng Pint.</p>
+<ol>
+<li><b>Quy đổi.</b> 250 gallon/minute bằng <b>56.78 m³/h</b> và <b>15.77 L/s</b>.
+<ul>
+<li>Chuỗi đơn vị Pint là <code>Q(250, "gallon/minute")</code>.</li>
+<li>Sau đó <code>.to("m**3/hour")</code> và <code>.to("L/s")</code> cho hai kết quả.</li>
+</ul></li>
+<li><b>Thông lượng và diện tích.</b>
+<ul>
+<li>Thông lượng = 90 / 1,250 = 0.072 m/h = <b>72 L/(m²·h)</b>.</li>
+<li>Theo đơn vị Mỹ là <b>42.4 gallon trên foot vuông mỗi ngày</b>.</li>
+<li>Diện tích để giữ 60 L/(m²·h): 90,000 / 60 = <b>1,500 m²</b>.</li>
+</ul></li>
+<li><b>Thể tích bể.</b>
+<ul>
+<li>Thể tích làm việc = 75 × 0.25 h = <b>18.75 m³</b>.</li>
+<li>Thể tích tổng = 18.75 × 1.25 = <b>23.44 m³</b>.</li>
+<li>Bốn khối: đầu vào (lưu lượng, số phút, tỷ lệ chiều cao an toàn), tính toán (hai dòng), kiểm tra (thể tích tổng lớn hơn thể tích làm việc), đầu ra (hai thể tích kèm đơn vị).</li>
+</ul></li>
+<li><b>Tìm lỗi.</b> Pint dừng với DimensionalityError, vì lưu lượng (m³/h) không cộng được với diện tích (m²). Tác giả nhiều khả năng muốn tính thông lượng, tức là <code>flow / area</code>.</li>
+<li><b>Áp suất và cột áp.</b>
+<ul>
+<li>Cột áp = 300,000 / (1,000 × 9.81) = <b>30.58 m</b>.</li>
+<li>Áp suất = 0.3 MPa = <b>43.51 psi</b>.</li>
+<li>Ghi cột áp vào bảng dữ liệu bơm. Cột áp của bơm không đổi theo chất lỏng, còn áp suất thì đổi.</li>
+</ul></li>
+<li><b>Mở.</b> Không có đáp án duy nhất. Một câu trả lời tốt liệt kê từng đầu vào kèm đơn vị và nguồn, một kết quả, hai dòng assert (một khoảng giá trị, một ước tính bằng tay), và nói rằng phiên bản được ghim cùng đầu vào được in ra giúp đồng nghiệp chạy lại năm sau và thấy điều gì đã đổi.</li>
+</ol>
+</div></section><div data-l="en"><h2>Why start with a balance</h2>
+<p>Every later sizing depends on the flows. If the balance is wrong, the pump, the tank and the membrane area are wrong as well.</p>
+<p>This note uses the layout from <a href="ai-05-python-units.html">note 5</a>: inputs, calculation, checks, output.</p>
+
+<h2>The two balances</h2>
+<p>For one RO stage, with feed F, permeate P and concentrate C:</p>
+<ol>
+<li>Flow: F = P + C.</li>
+<li>Salt: F × c<sub>F</sub> = P × c<sub>P</sub> + C × c<sub>C</sub>.</li>
+<li>Recovery: R = P / F.</li>
+<li>Rejection: Rej = 1 − c<sub>P</sub> / c<sub>F</sub>.</li>
+</ol>
+<p>With flow in m³/h and concentration in mg/L, the product is in g/h. Divide by 1,000 for kg/h. Pint does this conversion for you.</p>
+<p>Here rejection is taken against the feed concentration. Vendor programs may define it on an average of the feed and concentrate sides, so read the definition before you copy a number. Note 8 comes back to this.</p>
+
+<h2>Example 1: one RO stage</h2>
+<p>Feed 100 m³/h at 800 mg/L, recovery 75 %, rejection 98 %. The recovery and rejection are placeholders for this example.</p>
+<pre data-notranslate><code>from pint import UnitRegistry
+u = UnitRegistry()
+Q = u.Quantity
+
+# Inputs
+feed = Q(100, "m**3/hour")        # RO feed flow, design basis
+c_feed = Q(800, "mg/L")           # feed TDS, water analysis
+recovery = 0.75                   # permeate / feed, design basis
+rejection = 0.98                  # 1 - Cp/Cf, vendor value (assumed)
+
+# Calculation
+perm = recovery * feed
+conc = feed - perm
+c_perm = (1 - rejection) * c_feed
+salt_in = (feed * c_feed).to("kg/hour")
+salt_perm = (perm * c_perm).to("kg/hour")
+salt_conc = salt_in - salt_perm
+c_conc = (salt_conc / conc).to("mg/L")
+
+# Checks
+assert abs(feed - perm - conc) &lt; Q(1e-9, "m**3/hour")
+assert abs(salt_in - salt_perm - (conc * c_conc).to("kg/hour")) &lt; Q(1e-9, "kg/hour")
+
+# Output
+print(f"Permeate {perm:.1f~P} at {c_perm:.0f~P}")
+print(f"Concentrate {conc:.1f~P} at {c_conc:.0f~P}")
+print(f"Salt in {salt_in:.1f~P}, out {salt_perm + salt_conc:.1f~P}")</code></pre>
+<p>It prints:</p>
+<pre data-notranslate><code>Permeate 75.0 m³/h at 16 mg/l
+Concentrate 25.0 m³/h at 3152 mg/l
+Salt in 80.0 kg/h, out 80.0 kg/h</code></pre>
+<p>The concentrate is 3,152 / 800 = 3.94 times stronger than the feed.</p>
+<p>If no salt passed the membrane, the factor would be 1 / (1 − 0.75) = 4. That is my own derivation from the balance, and it is the shortcut most people use. It overstates the concentrate by about 1.5 % here.</p>
+
+<h2>Where the recycle makes it harder</h2>
+<p>A reclaim train often sends a reject back upstream. Then the feed to pass 1 depends on a stream that is calculated later.</p>
+<p>The flows can be solved by working backwards from the product. The concentrations need a loop.</p>
+<ol>
+<li>Guess the recycle concentration, for example zero.</li>
+<li>Calculate the pass 1 feed, both permeates and the pass 2 reject.</li>
+<li>Use the new reject concentration as the next guess.</li>
+<li>Stop when it changes by less than a set limit.</li>
+</ol>
+
+<h2>Example 2: two passes, pass 2 reject recycled</h2>
+<p>Product 100 m³/h. Raw water 500 mg/L. Pass 1 at 75 % recovery and 97 % rejection. Pass 2 at 90 % recovery and 95 % rejection. All four values are illustrative.</p>
+<pre data-notranslate><code>from pint import UnitRegistry
+u = UnitRegistry()
+Q = u.Quantity
+
+# Inputs (illustrative numbers, not from a vendor)
+product = Q(100, "m**3/hour")     # pass 2 permeate, the flow you need
+c_raw = Q(500, "mg/L")            # fresh feed TDS
+rec1, rej1 = 0.75, 0.97           # pass 1
+rec2, rej2 = 0.90, 0.95           # pass 2
+
+# Flows: work backwards from the product
+q2 = product / rec2               # pass 2 feed = pass 1 permeate
+q1 = q2 / rec1                    # pass 1 feed
+recycle = q2 - product            # pass 2 reject goes back to pass 1 feed
+fresh = q1 - recycle
+
+# Concentrations: guess the recycle, repeat until it stops changing
+c_rec = Q(0, "mg/L")
+for i in range(1, 100):
+    c1 = (fresh * c_raw + recycle * c_rec) / q1
+    cp1 = (1 - rej1) * c1
+    cp2 = (1 - rej2) * cp1
+    new = ((q2 * cp1 - product * cp2) / recycle).to("mg/L")
+    if abs(new - c_rec) &lt; Q(1e-6, "mg/L"):
+        break
+    c_rec = new
+
+# Checks
+reject1 = q1 - q2
+c_rej1 = ((q1 * c1 - q2 * cp1) / reject1).to("mg/L")
+assert abs(fresh - product - reject1) &lt; Q(1e-9, "m**3/hour")
+salt_gap = fresh * c_raw - product * cp2 - reject1 * c_rej1
+assert abs(salt_gap.to("kg/hour")) &lt; Q(1e-6, "kg/hour")
+
+print(f"Fresh {fresh:.1f~P}, recycle {recycle:.1f~P}, pass 1 feed {q1:.1f~P}")
+print(f"Overall recovery {(product / fresh).magnitude:.1%}")
+print(f"Pass 1 feed {c1:.0f~P}, product {cp2:.2f~P}, {i} iterations")</code></pre>
+<p>It prints:</p>
+<pre data-notranslate><code>Fresh 137.0 m³/h, recycle 11.1 m³/h, pass 1 feed 148.1 m³/h
+Overall recovery 73.0%
+Pass 1 feed 473 mg/l, product 0.71 mg/l, 6 iterations</code></pre>
+<p>Three things to read from this:</p>
+<ul>
+<li>The passes recover 75 % and 90 %, but the train recovers 73.0 %, because the pass 1 concentrate leaves the train.</li>
+<li>The recycle is 135 mg/L, cleaner than the 500 mg/L raw water, so the pass 1 feed ends at 473 mg/L.</li>
+<li>The stream that leaves is 37.0 m³/h of pass 1 concentrate at 1,848 mg/L.</li>
+</ul>
+<p>A check on the loop by algebra: with k = c<sub>recycle</sub> / c<sub>1</sub> = 0.03 × (111.1 − 5) / 11.1 = 0.2865, the feed is c<sub>1</sub> = 137.04 × 500 / (148.15 − 11.11 × 0.2865) = 472.7 mg/L. It agrees with the loop.</p>
+<p>For a larger network with many recycles, solve all the balances together. SciPy's <code>fsolve</code> does that, and WaterTAP in note 9 does it inside a model.</p>
+
+<h2>Closure: the test that catches most errors</h2>
+<p>After every run, print the gap for the flow and for the salt.</p>
+<ul>
+<li>Flow gap: total in minus total out.</li>
+<li>Salt gap: salt in minus salt out, in kg/h.</li>
+<li>For calculated streams the gap is zero apart from rounding.</li>
+<li>For measured streams a gap of a few percent is normal. My suggestion, with no source behind it: investigate above 5 %.</li>
+</ul>
+
+<h2>Checklist for a balance you can hand over</h2>
+<ol>
+<li>Draw a block diagram and number every stream.</li>
+<li>List each stream with its flow, its concentration and whether it is measured, calculated or assumed.</li>
+<li>Write the flow balance around every block and around the whole train.</li>
+<li>Write one solute balance the same way.</li>
+<li>Calculate from the product backwards, then solve the loop.</li>
+<li>Print both gaps and stop the run if either is large.</li>
+<li>Compare with the vendor projection when you have one.</li>
+</ol>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>Write a Python script using Pint for a two-pass RO train
+with the pass 2 reject recycled to the pass 1 feed.
+Inputs in one block with units: product flow, raw TDS,
+recovery and rejection of each pass.
+Calculate flows from the product backwards.
+Solve the recycle concentration by iteration and print the count.
+Assert flow closure and salt closure.
+List every equation you used.</code></pre>
+<p>Run the result and compare it with the numbers above. If your version gives a different fresh flow, read its equation list first.</p>
+
+<h2>Next step</h2>
+<p>Take one RO skid you know. Draw its streams, fill in the table from the checklist, and run the closure check on the numbers you have. Note 7 uses the same layout for pipe sizing and pump duty.</p>
+</div><div data-l="zh-TW"><h2>為什麼先做平衡</h2>
+<p>之後所有的選用都取決於流量。平衡錯了，泵浦、水槽和膜面積也都會錯。</p>
+<p>這一篇沿用<a href="ai-05-python-units.html">第 5 篇</a>的結構：輸入、計算、檢查、輸出。</p>
+
+<h2>兩個平衡</h2>
+<p>對單段 RO，進水為 F，產水為 P，濃縮水為 C：</p>
+<ol>
+<li>流量：F = P + C。</li>
+<li>鹽量：F × c<sub>F</sub> = P × c<sub>P</sub> + C × c<sub>C</sub>。</li>
+<li>回收率：R = P / F。</li>
+<li>脫鹽率：Rej = 1 − c<sub>P</sub> / c<sub>F</sub>。</li>
+</ol>
+<p>流量用 m³/h、濃度用 mg/L 時，乘積的單位是 g/h。除以 1,000 得到 kg/h。Pint 會幫你做這個換算。</p>
+<p>這裡的脫鹽率是對進水濃度而言。廠商的程式可能改用進水側與濃縮水側的平均值來定義，所以抄數字之前先讀定義。第 8 篇會再談。</p>
+
+<h2>範例 1：單段 RO</h2>
+<p>進水 100 m³/h、800 mg/L，回收率 75 %，脫鹽率 98 %。回收率與脫鹽率在這個範例中只是暫定值。</p>
+<pre data-notranslate><code>from pint import UnitRegistry
+u = UnitRegistry()
+Q = u.Quantity
+
+# Inputs
+feed = Q(100, "m**3/hour")        # RO feed flow, design basis
+c_feed = Q(800, "mg/L")           # feed TDS, water analysis
+recovery = 0.75                   # permeate / feed, design basis
+rejection = 0.98                  # 1 - Cp/Cf, vendor value (assumed)
+
+# Calculation
+perm = recovery * feed
+conc = feed - perm
+c_perm = (1 - rejection) * c_feed
+salt_in = (feed * c_feed).to("kg/hour")
+salt_perm = (perm * c_perm).to("kg/hour")
+salt_conc = salt_in - salt_perm
+c_conc = (salt_conc / conc).to("mg/L")
+
+# Checks
+assert abs(feed - perm - conc) &lt; Q(1e-9, "m**3/hour")
+assert abs(salt_in - salt_perm - (conc * c_conc).to("kg/hour")) &lt; Q(1e-9, "kg/hour")
+
+# Output
+print(f"Permeate {perm:.1f~P} at {c_perm:.0f~P}")
+print(f"Concentrate {conc:.1f~P} at {c_conc:.0f~P}")
+print(f"Salt in {salt_in:.1f~P}, out {salt_perm + salt_conc:.1f~P}")</code></pre>
+<p>輸出如下：</p>
+<pre data-notranslate><code>Permeate 75.0 m³/h at 16 mg/l
+Concentrate 25.0 m³/h at 3152 mg/l
+Salt in 80.0 kg/h, out 80.0 kg/h</code></pre>
+<p>濃縮水比進水濃 3,152 / 800 = 3.94 倍。</p>
+<p>如果沒有任何鹽穿過膜，倍數會是 1 / (1 − 0.75) = 4。這是我自己從平衡推導出來的，也是多數人用的捷徑。在這裡它把濃縮水高估約 1.5 %。</p>
+
+<h2>回流讓事情變難的地方</h2>
+<p>回收系統常把某一股排放水送回上游。這時第一段的進水取決於後面才算出來的流股。</p>
+<p>流量可以從產水往回推算。濃度則需要一個迴圈。</p>
+<ol>
+<li>先猜回流的濃度，例如零。</li>
+<li>算出第一段進水、兩段產水與第二段排放水。</li>
+<li>用新算出的排放水濃度當作下一次的猜值。</li>
+<li>變化小於設定的限值時停止。</li>
+</ol>
+
+<h2>範例 2：兩段式，第二段排放水回流</h2>
+<p>產水 100 m³/h。原水 500 mg/L。第一段回收率 75 %、脫鹽率 97 %。第二段回收率 90 %、脫鹽率 95 %。這四個值都只是示意。</p>
+<pre data-notranslate><code>from pint import UnitRegistry
+u = UnitRegistry()
+Q = u.Quantity
+
+# Inputs (illustrative numbers, not from a vendor)
+product = Q(100, "m**3/hour")     # pass 2 permeate, the flow you need
+c_raw = Q(500, "mg/L")            # fresh feed TDS
+rec1, rej1 = 0.75, 0.97           # pass 1
+rec2, rej2 = 0.90, 0.95           # pass 2
+
+# Flows: work backwards from the product
+q2 = product / rec2               # pass 2 feed = pass 1 permeate
+q1 = q2 / rec1                    # pass 1 feed
+recycle = q2 - product            # pass 2 reject goes back to pass 1 feed
+fresh = q1 - recycle
+
+# Concentrations: guess the recycle, repeat until it stops changing
+c_rec = Q(0, "mg/L")
+for i in range(1, 100):
+    c1 = (fresh * c_raw + recycle * c_rec) / q1
+    cp1 = (1 - rej1) * c1
+    cp2 = (1 - rej2) * cp1
+    new = ((q2 * cp1 - product * cp2) / recycle).to("mg/L")
+    if abs(new - c_rec) &lt; Q(1e-6, "mg/L"):
+        break
+    c_rec = new
+
+# Checks
+reject1 = q1 - q2
+c_rej1 = ((q1 * c1 - q2 * cp1) / reject1).to("mg/L")
+assert abs(fresh - product - reject1) &lt; Q(1e-9, "m**3/hour")
+salt_gap = fresh * c_raw - product * cp2 - reject1 * c_rej1
+assert abs(salt_gap.to("kg/hour")) &lt; Q(1e-6, "kg/hour")
+
+print(f"Fresh {fresh:.1f~P}, recycle {recycle:.1f~P}, pass 1 feed {q1:.1f~P}")
+print(f"Overall recovery {(product / fresh).magnitude:.1%}")
+print(f"Pass 1 feed {c1:.0f~P}, product {cp2:.2f~P}, {i} iterations")</code></pre>
+<p>輸出如下：</p>
+<pre data-notranslate><code>Fresh 137.0 m³/h, recycle 11.1 m³/h, pass 1 feed 148.1 m³/h
+Overall recovery 73.0%
+Pass 1 feed 473 mg/l, product 0.71 mg/l, 6 iterations</code></pre>
+<p>從結果可以讀出三件事：</p>
+<ul>
+<li>兩段各回收 75 % 和 90 %，但整個系統回收 73.0 %，因為第一段的濃縮水離開了系統。</li>
+<li>回流是 135 mg/L，比 500 mg/L 的原水乾淨，所以第一段進水最後是 473 mg/L。</li>
+<li>離開系統的是 37.0 m³/h 的第一段濃縮水，濃度 1,848 mg/L。</li>
+</ul>
+<p>用代數檢查這個迴圈：令 k = c<sub>回流</sub> / c<sub>1</sub> = 0.03 × (111.1 − 5) / 11.1 = 0.2865，則進水 c<sub>1</sub> = 137.04 × 500 / (148.15 − 11.11 × 0.2865) = 472.7 mg/L。與迴圈的結果一致。</p>
+<p>回流很多的大型網路，要把所有平衡一起解。SciPy 的 <code>fsolve</code> 可以做這件事，第 9 篇的 WaterTAP 則在模型內部處理。</p>
+
+<h2>閉合：抓出多數錯誤的檢查</h2>
+<p>每次執行後，列印流量和鹽量的差值。</p>
+<ul>
+<li>流量差：總進量減總出量。</li>
+<li>鹽量差：進鹽量減出鹽量，單位 kg/h。</li>
+<li>計算出來的流股，差值除了四捨五入外是零。</li>
+<li>量測的流股有百分之幾的差是正常的。我的建議沒有來源：超過 5 % 就去查。</li>
+</ul>
+
+<h2>可交接的平衡檢查清單</h2>
+<ol>
+<li>畫方塊圖，幫每條流股編號。</li>
+<li>列出每條流股的流量、濃度，以及它是量測值、計算值還是假設值。</li>
+<li>在每個方塊和整個系統周圍寫流量平衡。</li>
+<li>用同樣方式寫一個溶質平衡。</li>
+<li>從產水往回算，再解回流的迴圈。</li>
+<li>列印兩個差值，任何一個偏大就讓程式停下。</li>
+<li>有廠商的預測結果時，拿來比較。</li>
+</ol>
+
+<h2>可以起步的提示詞</h2>
+<pre data-notranslate><code>Write a Python script using Pint for a two-pass RO train
+with the pass 2 reject recycled to the pass 1 feed.
+Inputs in one block with units: product flow, raw TDS,
+recovery and rejection of each pass.
+Calculate flows from the product backwards.
+Solve the recycle concentration by iteration and print the count.
+Assert flow closure and salt closure.
+List every equation you used.</code></pre>
+<p>執行腳本，並把結果和上面的數字比較。如果你的版本算出不同的新鮮進水量，先讀它列出的公式。</p>
+
+<h2>下一步</h2>
+<p>挑一套你熟悉的 RO 設備。畫出它的流股，填好檢查清單裡的表，並用手上的數字跑閉合檢查。第 7 篇用同樣的結構處理管徑與泵浦工況。</p>
+</div><div data-l="vi"><h2>Vì sao bắt đầu bằng cân bằng</h2>
+<p>Mọi bước chọn kích thước sau đó đều phụ thuộc vào lưu lượng. Cân bằng sai thì bơm, bể và diện tích màng cũng sai.</p>
+<p>Bài này dùng lại bố cục của <a href="ai-05-python-units.html">bài 5</a>: đầu vào, tính toán, kiểm tra, đầu ra.</p>
+
+<h2>Hai phương trình cân bằng</h2>
+<p>Với một cấp RO, nước cấp F, nước sản phẩm P, nước cô đặc C:</p>
+<ol>
+<li>Lưu lượng: F = P + C.</li>
+<li>Muối: F × c<sub>F</sub> = P × c<sub>P</sub> + C × c<sub>C</sub>.</li>
+<li>Hiệu suất thu hồi: R = P / F.</li>
+<li>Độ loại bỏ: Rej = 1 − c<sub>P</sub> / c<sub>F</sub>.</li>
+</ol>
+<p>Với lưu lượng theo m³/h và nồng độ theo mg/L, tích số có đơn vị g/h. Chia cho 1,000 để ra kg/h. Pint làm phép quy đổi này cho bạn.</p>
+<p>Ở đây độ loại bỏ tính theo nồng độ nước cấp. Phần mềm của nhà cung cấp có thể định nghĩa theo giá trị trung bình của phía cấp và phía cô đặc, nên hãy đọc định nghĩa trước khi chép một con số. Bài 8 sẽ quay lại điểm này.</p>
+
+<h2>Ví dụ 1: một cấp RO</h2>
+<p>Nước cấp 100 m³/h ở 800 mg/L, thu hồi 75 %, độ loại bỏ 98 %. Hai giá trị thu hồi và loại bỏ chỉ là giá trị tạm cho ví dụ.</p>
+<pre data-notranslate><code>from pint import UnitRegistry
+u = UnitRegistry()
+Q = u.Quantity
+
+# Inputs
+feed = Q(100, "m**3/hour")        # RO feed flow, design basis
+c_feed = Q(800, "mg/L")           # feed TDS, water analysis
+recovery = 0.75                   # permeate / feed, design basis
+rejection = 0.98                  # 1 - Cp/Cf, vendor value (assumed)
+
+# Calculation
+perm = recovery * feed
+conc = feed - perm
+c_perm = (1 - rejection) * c_feed
+salt_in = (feed * c_feed).to("kg/hour")
+salt_perm = (perm * c_perm).to("kg/hour")
+salt_conc = salt_in - salt_perm
+c_conc = (salt_conc / conc).to("mg/L")
+
+# Checks
+assert abs(feed - perm - conc) &lt; Q(1e-9, "m**3/hour")
+assert abs(salt_in - salt_perm - (conc * c_conc).to("kg/hour")) &lt; Q(1e-9, "kg/hour")
+
+# Output
+print(f"Permeate {perm:.1f~P} at {c_perm:.0f~P}")
+print(f"Concentrate {conc:.1f~P} at {c_conc:.0f~P}")
+print(f"Salt in {salt_in:.1f~P}, out {salt_perm + salt_conc:.1f~P}")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>Permeate 75.0 m³/h at 16 mg/l
+Concentrate 25.0 m³/h at 3152 mg/l
+Salt in 80.0 kg/h, out 80.0 kg/h</code></pre>
+<p>Nước cô đặc đậm hơn nước cấp 3,152 / 800 = 3.94 lần.</p>
+<p>Nếu không có muối nào qua màng, hệ số sẽ là 1 / (1 − 0.75) = 4. Đây là suy ra của riêng tôi từ phương trình cân bằng, và là lối tắt nhiều người dùng. Ở đây nó cho nồng độ cô đặc cao hơn khoảng 1.5 %.</p>
+
+<h2>Khi dòng tuần hoàn làm bài toán khó hơn</h2>
+<p>Hệ thống tái sử dụng thường đưa một dòng thải về đầu nguồn. Khi đó nước cấp của cấp 1 phụ thuộc vào một dòng chỉ tính được sau.</p>
+<p>Có thể tính lưu lượng bằng cách đi ngược từ sản phẩm. Nồng độ thì cần một vòng lặp.</p>
+<ol>
+<li>Đoán nồng độ dòng tuần hoàn, ví dụ bằng không.</li>
+<li>Tính nước cấp cấp 1, hai dòng sản phẩm và dòng thải cấp 2.</li>
+<li>Dùng nồng độ dòng thải mới tính làm giá trị đoán kế tiếp.</li>
+<li>Dừng khi thay đổi nhỏ hơn một giới hạn đã đặt.</li>
+</ol>
+
+<h2>Ví dụ 2: hai cấp, dòng thải cấp 2 quay về</h2>
+<p>Sản phẩm 100 m³/h. Nước thô 500 mg/L. Cấp 1 thu hồi 75 %, loại bỏ 97 %. Cấp 2 thu hồi 90 %, loại bỏ 95 %. Cả bốn giá trị chỉ để minh họa.</p>
+<pre data-notranslate><code>from pint import UnitRegistry
+u = UnitRegistry()
+Q = u.Quantity
+
+# Inputs (illustrative numbers, not from a vendor)
+product = Q(100, "m**3/hour")     # pass 2 permeate, the flow you need
+c_raw = Q(500, "mg/L")            # fresh feed TDS
+rec1, rej1 = 0.75, 0.97           # pass 1
+rec2, rej2 = 0.90, 0.95           # pass 2
+
+# Flows: work backwards from the product
+q2 = product / rec2               # pass 2 feed = pass 1 permeate
+q1 = q2 / rec1                    # pass 1 feed
+recycle = q2 - product            # pass 2 reject goes back to pass 1 feed
+fresh = q1 - recycle
+
+# Concentrations: guess the recycle, repeat until it stops changing
+c_rec = Q(0, "mg/L")
+for i in range(1, 100):
+    c1 = (fresh * c_raw + recycle * c_rec) / q1
+    cp1 = (1 - rej1) * c1
+    cp2 = (1 - rej2) * cp1
+    new = ((q2 * cp1 - product * cp2) / recycle).to("mg/L")
+    if abs(new - c_rec) &lt; Q(1e-6, "mg/L"):
+        break
+    c_rec = new
+
+# Checks
+reject1 = q1 - q2
+c_rej1 = ((q1 * c1 - q2 * cp1) / reject1).to("mg/L")
+assert abs(fresh - product - reject1) &lt; Q(1e-9, "m**3/hour")
+salt_gap = fresh * c_raw - product * cp2 - reject1 * c_rej1
+assert abs(salt_gap.to("kg/hour")) &lt; Q(1e-6, "kg/hour")
+
+print(f"Fresh {fresh:.1f~P}, recycle {recycle:.1f~P}, pass 1 feed {q1:.1f~P}")
+print(f"Overall recovery {(product / fresh).magnitude:.1%}")
+print(f"Pass 1 feed {c1:.0f~P}, product {cp2:.2f~P}, {i} iterations")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>Fresh 137.0 m³/h, recycle 11.1 m³/h, pass 1 feed 148.1 m³/h
+Overall recovery 73.0%
+Pass 1 feed 473 mg/l, product 0.71 mg/l, 6 iterations</code></pre>
+<p>Ba điều rút ra từ kết quả:</p>
+<ul>
+<li>Hai cấp thu hồi 75 % và 90 %, nhưng cả hệ thu hồi 73.0 %, vì nước cô đặc cấp 1 rời khỏi hệ.</li>
+<li>Dòng tuần hoàn là 135 mg/L, sạch hơn nước thô 500 mg/L, nên nước cấp cấp 1 cuối cùng là 473 mg/L.</li>
+<li>Dòng rời hệ là 37.0 m³/h nước cô đặc cấp 1 ở 1,848 mg/L.</li>
+</ul>
+<p>Kiểm tra vòng lặp bằng đại số: đặt k = c<sub>tuần hoàn</sub> / c<sub>1</sub> = 0.03 × (111.1 − 5) / 11.1 = 0.2865, khi đó c<sub>1</sub> = 137.04 × 500 / (148.15 − 11.11 × 0.2865) = 472.7 mg/L. Khớp với vòng lặp.</p>
+<p>Với mạng lớn có nhiều dòng tuần hoàn, hãy giải tất cả các cân bằng cùng lúc. <code>fsolve</code> của SciPy làm được việc này, và WaterTAP ở bài 9 làm ngay bên trong mô hình.</p>
+
+<h2>Độ khép kín: phép thử bắt được đa số lỗi</h2>
+<p>Sau mỗi lần chạy, in chênh lệch của lưu lượng và của muối.</p>
+<ul>
+<li>Chênh lệch lưu lượng: tổng vào trừ tổng ra.</li>
+<li>Chênh lệch muối: muối vào trừ muối ra, tính theo kg/h.</li>
+<li>Với các dòng tính ra, chênh lệch bằng không trừ sai số làm tròn.</li>
+<li>Với các dòng đo, chênh lệch vài phần trăm là bình thường. Gợi ý của tôi, không có nguồn: kiểm tra khi vượt 5 %.</li>
+</ul>
+
+<h2>Danh sách kiểm tra cho một cân bằng có thể bàn giao</h2>
+<ol>
+<li>Vẽ sơ đồ khối và đánh số mọi dòng.</li>
+<li>Liệt kê mỗi dòng với lưu lượng, nồng độ, và dòng đó là đo, tính hay giả định.</li>
+<li>Viết cân bằng lưu lượng quanh từng khối và quanh cả hệ.</li>
+<li>Viết một cân bằng chất tan theo cách tương tự.</li>
+<li>Tính ngược từ sản phẩm, rồi giải vòng tuần hoàn.</li>
+<li>In cả hai chênh lệch và dừng chương trình nếu một trong hai lớn.</li>
+<li>So với bản dự báo của nhà cung cấp khi có.</li>
+</ol>
+
+<h2>Một lời nhắc để bắt đầu</h2>
+<pre data-notranslate><code>Write a Python script using Pint for a two-pass RO train
+with the pass 2 reject recycled to the pass 1 feed.
+Inputs in one block with units: product flow, raw TDS,
+recovery and rejection of each pass.
+Calculate flows from the product backwards.
+Solve the recycle concentration by iteration and print the count.
+Assert flow closure and salt closure.
+List every equation you used.</code></pre>
+<p>Chạy kết quả và so với các con số ở trên. Nếu bản của bạn cho lưu lượng nước cấp mới khác đi, hãy đọc danh sách phương trình của nó trước.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Chọn một skid RO bạn quen. Vẽ các dòng của nó, điền bảng theo danh sách kiểm tra, và chạy phép kiểm tra độ khép kín trên các số bạn có. Bài 7 dùng cùng bố cục cho chọn đường ống và điểm làm việc của bơm.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 7, not yet published.</span><span data-l="zh-TW">解答在第 7 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 7 (chưa đăng).</span></p><ol data-l="en"><li><b>One stage.</b> Feed 60 m³/h at 1,200 mg/L, recovery 80 %, rejection 97 %. Find the permeate and concentrate flows, their concentrations and the salt flows in kg/h. Show that salt in equals salt out.</li><li><b>Sizing from the product.</b> A single stage must deliver 50 m³/h of permeate at 75 % recovery. Find the feed and concentrate flows.</li><li><b>Change the recycle.</b> Repeat example 2 with pass 2 recovery at 85 % and the other inputs unchanged. Find the fresh flow, the recycle flow and the overall recovery. Say why the overall recovery went down.</li><li><b>Find the bug.</b> An assistant calculates the concentrate as <code>c_conc = c_feed * feed / conc</code>. Apply it to example 1. What does it give, what does it assume, and how far is it from the right value?</li><li><b>Closure.</b> A report lists feed 120 m³/h at 600 mg/L, permeate 90 m³/h at 12 mg/L and concentrate 32 m³/h at 2,000 mg/L. Calculate the flow gap and the salt gap in kg/h and in percent. Say which you would check first.</li><li><b>Open-ended.</b> Pick a process you know with at least one recycle. Draw the streams, mark each as measured, calculated or assumed, and say which single measurement would best test the balance.</li></ol><ol data-l="zh-TW"><li><b>單段。</b>進水 60 m³/h、1,200 mg/L，回收率 80 %，脫鹽率 97 %。求產水與濃縮水的流量、它們的濃度，以及以 kg/h 表示的鹽量。證明進鹽量等於出鹽量。</li><li><b>從產水反推。</b>單段系統必須在回收率 75 % 下產出 50 m³/h。求進水與濃縮水流量。</li><li><b>改變回流。</b>範例 2 其他輸入不變，把第二段回收率改為 85 %。求新鮮進水量、回流量和整體回收率。說明整體回收率為什麼下降。</li><li><b>找出錯誤。</b>一個助手把濃縮水算成 <code>c_conc = c_feed * feed / conc</code>。把它套用到範例 1。結果是多少？它假設了什麼？與正確值差多少？</li><li><b>閉合。</b>一份報告列出進水 120 m³/h、600 mg/L，產水 90 m³/h、12 mg/L，濃縮水 32 m³/h、2,000 mg/L。計算流量差與鹽量差，單位 kg/h 與百分比。說明你會先查哪一個。</li><li><b>開放題。</b>挑一個你熟悉、至少有一條回流的製程。畫出流股，標明每條是量測、計算還是假設，並說哪一個量測最能檢驗這個平衡。</li></ol><ol data-l="vi"><li><b>Một cấp.</b> Nước cấp 60 m³/h ở 1,200 mg/L, thu hồi 80 %, độ loại bỏ 97 %. Tìm lưu lượng nước sản phẩm và nước cô đặc, nồng độ của chúng và lượng muối theo kg/h. Chứng minh muối vào bằng muối ra.</li><li><b>Tính từ sản phẩm.</b> Một cấp phải cho 50 m³/h nước sản phẩm ở thu hồi 75 %. Tìm lưu lượng nước cấp và nước cô đặc.</li><li><b>Đổi dòng tuần hoàn.</b> Làm lại ví dụ 2 với thu hồi cấp 2 là 85 % và các đầu vào khác giữ nguyên. Tìm lưu lượng nước cấp mới, lưu lượng tuần hoàn và thu hồi tổng. Giải thích vì sao thu hồi tổng giảm.</li><li><b>Tìm lỗi.</b> Một trợ lý tính nước cô đặc là <code>c_conc = c_feed * feed / conc</code>. Áp dụng vào ví dụ 1. Kết quả là bao nhiêu, nó giả định điều gì và lệch bao xa so với giá trị đúng?</li><li><b>Độ khép kín.</b> Một báo cáo ghi nước cấp 120 m³/h ở 600 mg/L, nước sản phẩm 90 m³/h ở 12 mg/L và nước cô đặc 32 m³/h ở 2,000 mg/L. Tính chênh lệch lưu lượng và chênh lệch muối theo kg/h và theo phần trăm. Bạn sẽ kiểm tra cái nào trước?</li><li><b>Mở.</b> Chọn một quy trình bạn biết có ít nhất một dòng tuần hoàn. Vẽ các dòng, đánh dấu từng dòng là đo, tính hay giả định, và nói phép đo nào kiểm tra cân bằng tốt nhất.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://pypi.org/project/Pint/" rel="noopener" target="_blank">Pint: operate and manipulate physical quantities in Python (PyPI)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed version 0.26.2 and ran every code block in this note. Licence read from the installed package metadata: BSD-3-Clause.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.fsolve.html" rel="noopener" target="_blank">SciPy: scipy.optimize.fsolve (reference page)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read (solves func(x) = 0 from a starting estimate, wraps MINPACK). The page was not opened because the host is not reachable from the build environment. Installed SciPy 1.18.1 and read its licence metadata, which begins with the BSD 3-clause text; bundled libraries carry their own licences. fsolve was not run for this note.</small></li><li><span class="k official"><span data-l="en">Official docs</span><span data-l="zh-TW">官方文件</span><span data-l="vi">Tài liệu chính thức</span></span> <a href="https://www.lenntech.com/data-sheets/filmtec-design-equations-l.pdf" rel="noopener" target="_blank">FILMTEC reverse osmosis membranes: design equations (copy on Lenntech)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read (salt mass balances around each element, averaged values for the whole system, passage as the complement of rejection). The PDF was not opened because the host is not reachable from the build environment. Rejection as defined in this note is my own simplification.</small></li><li><span class="k official"><span data-l="en">Official docs</span><span data-l="zh-TW">官方文件</span><span data-l="vi">Tài liệu chính thức</span></span> <a href="https://water-membrane-solutions.mann-hummel.com/content/dam/lse-wfs/product-related-assets/manuals-guides/TB-018-Reverse-Osmosis-Nanofiltration-Performance-Design-Calculations.pdf" rel="noopener" target="_blank">Mann+Hummel technical bulletin TB-018: reverse osmosis and nanofiltration performance design calculations</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Found in a web search result list; only its title was seen. Not opened and not used for any number in this note. Listed as a place to compare the definitions of recovery and rejection.</small></li></ul><p class="pager"><a href="ai-05-python-units.html">← <span data-l="en">Note 5: previous</span><span data-l="zh-TW">第 5 篇：上一篇</span><span data-l="vi">Bài 5: bài trước</span></a><span class="off"><span data-l="en">Note 7: pending</span><span data-l="zh-TW">第 7 篇：待發布</span><span data-l="vi">Bài 7: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-6" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
