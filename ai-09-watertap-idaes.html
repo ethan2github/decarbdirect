@@ -1,0 +1,685 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Open-source process models: WaterTAP and IDAES | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 9 of 24</span><span data-l="zh-TW">第 9 篇，共 24 篇</span><span data-l="vi">Bài 9 / 24</span></p><h1><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></h1><p class="lead"><span data-l="en">Build one RO unit in WaterTAP and IDAES, solve it, and audit the result with the checks from note 8. Includes the answers to note 8.</span><span data-l="zh-TW">用 WaterTAP 與 IDAES 建一個 RO 單元、求解，再用第 8 篇的檢查稽核結果。內含第 8 篇的解答。</span><span data-l="vi">Xây một khối RO bằng WaterTAP và IDAES, giải nó, rồi kiểm tra kết quả bằng các bước của bài 8. Có đáp án của bài 8.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><a href="ai-05-python-units.html"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></a></li><li><a href="ai-06-mass-balance.html"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></a></li><li><a href="ai-07-hydraulics.html"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></a></li><li><a href="ai-08-membrane-projections.html"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></a></li><li><strong><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></strong></li><li><span class="off"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>WaterTAP is an open-source Python library of water treatment unit models. It runs on IDAES and Pyomo.</li>
+<li>You fix the inputs in code until no free variables remain, then ask a solver for the rest.</li>
+<li>A solved model is still a model. Audit its output the way you audit a vendor projection.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>WaterTAP 是開源的 Python 水處理單元模型庫，建在 IDAES 與 Pyomo 之上。</li>
+<li>在程式碼中固定輸入，直到沒有自由變數，再讓求解器算出其餘。</li>
+<li>求解成功的模型仍然是模型。稽核它的輸出，就像稽核廠商的模擬報告。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>WaterTAP là thư viện Python mã nguồn mở gồm các mô hình đơn vị xử lý nước. Nó chạy trên IDAES và Pyomo.</li>
+<li>Bạn cố định đầu vào trong mã cho đến khi không còn biến tự do, rồi nhờ bộ giải tính phần còn lại.</li>
+<li>Mô hình giải được vẫn chỉ là mô hình. Hãy kiểm tra đầu ra như kiểm tra bản chiếu của nhà cung cấp.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-08-membrane-projections.html"><span data-l="en">note 8</span><span data-l="zh-TW">第 8 篇</span><span data-l="vi">bài 8</span></a></h2><div data-l="en">
+<p>All numbers below were recomputed in Python. The NaCl-equivalent osmotic pressure is the van't Hoff form from note 8, at 20 °C.</p>
+<ol>
+<li><b>Flux.</b> Stage 1 has 8 × 7 × 37 = 2,072 m². Stage 2 has 4 × 7 × 37 = 1,036 m².
+<ul>
+<li>Stage 1 flux = 27,000 / 2,072 = <b>13.03 L/m²/h</b>.</li>
+<li>Stage 2 flux = 13,000 / 1,036 = <b>12.55 L/m²/h</b>.</li>
+<li>Average = 40,000 / 3,108 = <b>12.87 L/m²/h</b>.</li>
+<li>No stage is above 22 L/m²/h.</li>
+</ul></li>
+<li><b>Flow per vessel.</b> Concentrate = 70 × (1 − 0.72) = 19.6 m³/h.
+<ul>
+<li>Per vessel in stage 2: 19.6 / 4 = <b>4.9 m³/h</b>.</li>
+<li>That is above the 3.6 m³/h minimum, so it passes. There is nothing to change.</li>
+</ul></li>
+<li><b>Osmotic pressure.</b> 8,000 mg/L is 8,000 / 58,440 = 0.137 mol/L of NaCl.
+<ul>
+<li>π = 2 × 0.137 × 0.083145 × 293.15 = <b>6.67 bar</b>.</li>
+<li>The feed pressure must beat π plus the 2.0 bar drop, so it must be above <b>8.67 bar</b>.</li>
+</ul></li>
+<li><b>Salt closure.</b> Salt in = 80 × 2,000 / 1,000 = 160 kg/h.
+<ul>
+<li>Salt out = 60 × 18 / 1,000 + 20 × 7,200 / 1,000 = 1.08 + 144 = 145.08 kg/h.</li>
+<li>The gap is <b>−14.92 kg/h, or −9.3 %</b>. The outlets carry less salt than the feed.</li>
+<li>The concentrate that closes it is (160 − 1.08) / 20 × 1,000 = <b>7,946 mg/L</b>.</li>
+</ul></li>
+<li><b>Find the bug.</b> The code divides by one element area per vessel and leaves out the 6 elements.
+<ul>
+<li>The flux comes out <b>6 times too high</b>.</li>
+<li>Stage 1: 52,000 / (12 × 37) = 117.1 L/m²/h instead of 19.5.</li>
+<li>Average: 75,000 / (18 × 37) = 112.6 L/m²/h instead of 18.8.</li>
+<li>A value of 113 would fail a 22 L/m²/h limit, so the error would be seen. With a lenient limit it would not be.</li>
+</ul></li>
+<li><b>Open-ended.</b> No single answer. A good list has flow and salt closure, flux, flow per vessel, the aged-case pressure, and the source of each limit. Most people start with salt closure, because it fails when a number was copied wrongly.</li>
+</ol>
+</div><div data-l="zh-TW">
+<p>以下所有數字都用 Python 重算過。NaCl 當量滲透壓用第 8 篇的 van't Hoff 式，20 °C。</p>
+<ol>
+<li><b>通量。</b>第 1 段面積 8 × 7 × 37 = 2,072 m²，第 2 段 4 × 7 × 37 = 1,036 m²。
+<ul>
+<li>第 1 段通量 = 27,000 / 2,072 = <b>13.03 L/m²/h</b>。</li>
+<li>第 2 段通量 = 13,000 / 1,036 = <b>12.55 L/m²/h</b>。</li>
+<li>平均 = 40,000 / 3,108 = <b>12.87 L/m²/h</b>。</li>
+<li>沒有任何一段高於 22 L/m²/h。</li>
+</ul></li>
+<li><b>每支容器流量。</b>濃縮水 = 70 × (1 − 0.72) = 19.6 m³/h。
+<ul>
+<li>第 2 段每支容器：19.6 / 4 = <b>4.9 m³/h</b>。</li>
+<li>高於最低 3.6 m³/h，合格，不必更動。</li>
+</ul></li>
+<li><b>滲透壓。</b>8,000 mg/L 即 8,000 / 58,440 = 0.137 mol/L 的 NaCl。
+<ul>
+<li>π = 2 × 0.137 × 0.083145 × 293.15 = <b>6.67 bar</b>。</li>
+<li>進水壓力要高過 π 加上 2.0 bar 壓降，所以必須高於 <b>8.67 bar</b>。</li>
+</ul></li>
+<li><b>鹽量閉合。</b>進鹽量 = 80 × 2,000 / 1,000 = 160 kg/h。
+<ul>
+<li>出鹽量 = 60 × 18 / 1,000 + 20 × 7,200 / 1,000 = 1.08 + 144 = 145.08 kg/h。</li>
+<li>差額 <b>−14.92 kg/h，即 −9.3 %</b>。出口帶走的鹽比進水少。</li>
+<li>使之閉合的濃縮水濃度 = (160 − 1.08) / 20 × 1,000 = <b>7,946 mg/L</b>。</li>
+</ul></li>
+<li><b>找出錯誤。</b>程式碼只除以每支容器一個元件的面積，漏掉 6 個元件。
+<ul>
+<li>通量 <b>高了 6 倍</b>。</li>
+<li>第 1 段：52,000 / (12 × 37) = 117.1 L/m²/h，正確是 19.5。</li>
+<li>平均：75,000 / (18 × 37) = 112.6 L/m²/h，正確是 18.8。</li>
+<li>113 會超過 22 L/m²/h 的限值，錯誤會被發現。限值若訂得寬鬆就不會。</li>
+</ul></li>
+<li><b>開放題。</b>沒有唯一答案。好的清單包含流量與鹽量閉合、通量、每支容器流量、老化工況壓力，以及每個限值的出處。多數人先查鹽量閉合，因為數字抄錯時它會失敗。</li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi số dưới đây đều được tính lại bằng Python. Áp suất thẩm thấu tương đương NaCl dùng dạng van't Hoff của bài 8, ở 20 °C.</p>
+<ol>
+<li><b>Thông lượng.</b> Cấp 1 có 8 × 7 × 37 = 2,072 m². Cấp 2 có 4 × 7 × 37 = 1,036 m².
+<ul>
+<li>Thông lượng cấp 1 = 27,000 / 2,072 = <b>13.03 L/m²/h</b>.</li>
+<li>Thông lượng cấp 2 = 13,000 / 1,036 = <b>12.55 L/m²/h</b>.</li>
+<li>Trung bình = 40,000 / 3,108 = <b>12.87 L/m²/h</b>.</li>
+<li>Không cấp nào vượt 22 L/m²/h.</li>
+</ul></li>
+<li><b>Lưu lượng mỗi vỏ.</b> Nước cô đặc = 70 × (1 − 0.72) = 19.6 m³/h.
+<ul>
+<li>Mỗi vỏ ở cấp 2: 19.6 / 4 = <b>4.9 m³/h</b>.</li>
+<li>Cao hơn mức tối thiểu 3.6 m³/h nên đạt. Không cần đổi gì.</li>
+</ul></li>
+<li><b>Áp suất thẩm thấu.</b> 8,000 mg/L là 8,000 / 58,440 = 0.137 mol/L NaCl.
+<ul>
+<li>π = 2 × 0.137 × 0.083145 × 293.15 = <b>6.67 bar</b>.</li>
+<li>Áp suất cấp phải lớn hơn π cộng tổn thất 2.0 bar, tức phải trên <b>8.67 bar</b>.</li>
+</ul></li>
+<li><b>Cân bằng muối.</b> Muối vào = 80 × 2,000 / 1,000 = 160 kg/h.
+<ul>
+<li>Muối ra = 60 × 18 / 1,000 + 20 × 7,200 / 1,000 = 1.08 + 144 = 145.08 kg/h.</li>
+<li>Chênh lệch là <b>−14.92 kg/h, tức −9.3 %</b>. Các đầu ra mang ít muối hơn nước cấp.</li>
+<li>Nước cô đặc làm cân bằng khép kín là (160 − 1.08) / 20 × 1,000 = <b>7,946 mg/L</b>.</li>
+</ul></li>
+<li><b>Tìm lỗi.</b> Mã chia cho diện tích một phần tử mỗi vỏ và bỏ sót 6 phần tử.
+<ul>
+<li>Thông lượng ra <b>cao gấp 6 lần</b>.</li>
+<li>Cấp 1: 52,000 / (12 × 37) = 117.1 L/m²/h thay vì 19.5.</li>
+<li>Trung bình: 75,000 / (18 × 37) = 112.6 L/m²/h thay vì 18.8.</li>
+<li>Giá trị 113 sẽ vượt giới hạn 22 L/m²/h nên lỗi bị phát hiện. Nếu giới hạn đặt lỏng thì không.</li>
+</ul></li>
+<li><b>Mở.</b> Không có đáp án duy nhất. Một danh sách tốt gồm cân bằng lưu lượng và muối, thông lượng, lưu lượng mỗi vỏ, áp suất ở trường hợp đã già hóa, và nguồn của mỗi giới hạn. Phần lớn mọi người bắt đầu từ cân bằng muối, vì nó sai khi một con số bị chép nhầm.</li>
+</ol>
+</div></section><div data-l="en"><h2>What this note covers</h2>
+<p>Note 8 audited a projection somebody else ran. This note builds a small model of your own and audits that.</p>
+<p>You will run one RO unit, read the result, and learn what the solver is telling you when it says no.</p>
+
+<h2>What WaterTAP and IDAES are</h2>
+<p>The WaterTAP repository says it was developed as part of the National Alliance for Water Innovation project. The copyright line names the Regents of the University of California, through Lawrence Berkeley National Laboratory.</p>
+<p>WaterTAP builds on IDAES, a Python framework for process systems engineering. IDAES in turn uses Pyomo, an open-source modelling package. An NETL page describes WaterTAP's models as written in Pyomo.</p>
+<p>The licences I found: WaterTAP uses a BSD-style 3-clause licence with an added clause on enhancements. Pyomo is BSD. The installed IDAES package lists BSD in its metadata.</p>
+<p>Read the licence file before you build a product on any of them. I read only its opening lines.</p>
+
+<h2>What is inside</h2>
+<p>The installed WaterTAP 1.9.0 has unit models for:</p>
+<ul>
+<li>RO in 0D and 1D forms, nanofiltration, and osmotically assisted RO.</li>
+<li>Electrodialysis, ion exchange, granular activated carbon, and UV with advanced oxidation.</li>
+<li>Pressure changers (pumps) and pressure exchangers.</li>
+</ul>
+<p>Each unit is a block of equations. It needs a property package that says what the water is. This note uses the NaCl package.</p>
+
+<h2>How a model is built</h2>
+<ol>
+<li>Make a flowsheet and choose a property package.</li>
+<li>Add the unit models, and connect them if there is more than one.</li>
+<li>Fix inputs until the degrees of freedom are zero.</li>
+<li>Set scaling factors so the numbers are of similar size.</li>
+<li>Initialize the unit, then solve.</li>
+<li>Read the solver status before you read the results.</li>
+</ol>
+<p>Degrees of freedom is the count of variables you still have to fix. The solver needs zero.</p>
+<p>For this RO unit it takes nine values: two feed flows, feed pressure, temperature, pressure drop, membrane area, water permeability A, salt permeability B, and permeate pressure.</p>
+
+<h2>Example: one RO stage, solved and audited</h2>
+<p>The array is the 18 vessels from note 8, treated as one lump. The water is 3,000 mg/L NaCl, 100 m³/h, at 15 bar. A is 2.25 L/m²/h/bar as before. B is an assumed value.</p>
+<p>The model wants SI units. A is in m/s/Pa and B in m/s, as the model's own definitions show.</p>
+<pre data-notranslate><code>from pyomo.environ import ConcreteModel, value, assert_optimal_termination
+from idaes.core import FlowsheetBlock
+from idaes.core.util.model_statistics import degrees_of_freedom
+import idaes.core.util.scaling as iscale
+import watertap.property_models.NaCl_prop_pack as props
+from watertap.core.solvers import get_solver
+from watertap.unit_models.reverse_osmosis_0D import (
+    ReverseOsmosis0D, ConcentrationPolarizationType, MassTransferCoefficient)
+
+# Inputs (illustrative numbers, not from a project). The model works in SI units.
+feed_m3h, feed_mgL = 100.0, 3000.0
+feed_bar, dp_bar = 15.0, 2.0
+area_m2 = 3996.0            # 18 vessels x 6 elements x 37 m2
+A = 6.25e-12                # water permeability, m/s/Pa (= 2.25 L/m2/h/bar)
+B = 2.0e-8                  # salt permeability, m/s (assumed)
+
+m = ConcreteModel()
+m.fs = FlowsheetBlock(dynamic=False)
+m.fs.properties = props.NaClParameterBlock()
+m.fs.ro = ReverseOsmosis0D(
+    property_package=m.fs.properties,
+    has_pressure_change=True,
+    concentration_polarization_type=ConcentrationPolarizationType.none,
+    mass_transfer_coefficient=MassTransferCoefficient.none)
+
+kg_s = feed_m3h * 1000 / 3600          # about 1000 kg/m3
+x = feed_mgL / 1e6
+ro = m.fs.ro
+ro.inlet.flow_mass_phase_comp[0, "Liq", "NaCl"].fix(kg_s * x)
+ro.inlet.flow_mass_phase_comp[0, "Liq", "H2O"].fix(kg_s * (1 - x))
+ro.inlet.pressure[0].fix(feed_bar * 1e5)
+ro.inlet.temperature[0].fix(293.15)
+ro.deltaP.fix(-dp_bar * 1e5)
+ro.area.fix(area_m2)
+ro.A_comp.fix(A)
+ro.B_comp.fix(B)
+ro.permeate.pressure[0].fix(101325)
+
+m.fs.properties.set_default_scaling("flow_mass_phase_comp", 1 / kg_s, index=("Liq", "H2O"))
+m.fs.properties.set_default_scaling("flow_mass_phase_comp", 1 / (kg_s * x), index=("Liq", "NaCl"))
+iscale.calculate_scaling_factors(m)
+
+print("degrees of freedom:", degrees_of_freedom(m))   # must be 0
+ro.initialize()
+assert_optimal_termination(get_solver().solve(m))
+
+fin = ro.feed_side.properties_in[0]
+out = ro.feed_side.properties_out[0]
+perm = ro.mixed_permeate[0]
+q = lambda s: value(s.flow_vol_phase["Liq"]) * 3600                      # m3/h
+c = lambda s: value(s.conc_mass_phase_comp["Liq", "NaCl"]) * 1000        # mg/L
+print(f"feed {q(fin):.2f} m3/h {c(fin):.0f} mg/L | permeate {q(perm):.2f} m3/h {c(perm):.1f} mg/L | "
+      f"concentrate {q(out):.2f} m3/h {c(out):.0f} mg/L")
+print(f"recovery {q(perm) / q(fin):.1%}, flux {q(perm) * 1000 / area_m2:.2f} L/m2/h")
+print(f"flow gap {q(fin) - q(perm) - q(out):+.4f} m3/h")
+salt_in = q(fin) * c(fin) / 1000
+salt_out = (q(perm) * c(perm) + q(out) * c(out)) / 1000
+print(f"salt in {salt_in:.2f} kg/h, out {salt_out:.2f} kg/h")
+
+# Hand check with the van't Hoff form from note 8
+osm = lambda mgL: 2 * mgL / 58440 * 0.083145 * 293.15
+ndp = feed_bar - dp_bar / 2 - (osm(c(fin)) + osm(c(out))) / 2
+print(f"hand flux {A * 3.6e11 * ndp:.2f} L/m2/h at driving force {ndp:.2f} bar")
+
+# Feed pressure sweep
+for bar in (13, 15, 17):
+    ro.inlet.pressure[0].fix(bar * 1e5)
+    assert_optimal_termination(get_solver().solve(m))
+    print(f"{bar} bar: recovery {q(perm) / q(fin):.1%}, permeate {c(perm):.1f} mg/L, concentrate {c(out):.0f} mg/L")</code></pre>
+<p>I ran it with WaterTAP 1.9.0 and IDAES 2.14.0. It printed:</p>
+<pre data-notranslate><code>degrees of freedom: 0
+feed 100.27 m3/h 2992 mg/L | permeate 71.31 m3/h 26.6 mg/L | concentrate 28.97 m3/h 10292 mg/L
+recovery 71.1%, flux 17.85 L/m2/h
+flow gap -0.0012 m3/h
+salt in 300.00 kg/h, out 300.00 kg/h
+hand flux 19.03 L/m2/h at driving force 8.46 bar
+13 bar: recovery 61.8%, permeate 24.9 mg/L, concentrate 7788 mg/L
+15 bar: recovery 71.1%, permeate 26.6 mg/L, concentrate 10292 mg/L
+17 bar: recovery 78.0%, permeate 30.1 mg/L, concentrate 13502 mg/L</code></pre>
+<p>Read it in this order:</p>
+<ul>
+<li>The degrees of freedom are zero, so the model is fully specified.</li>
+<li>The model turned 100 m³/h of mass flow into 100.27 m³/h of volume, because it has its own density for salt water.</li>
+<li>The flows close within 0.0012 m³/h, and the salt closes to the second decimal.</li>
+<li>The flux is 17.85 L/m²/h. The hand estimate with the note 8 formula is 19.03, which is 6.6 % higher.</li>
+<li>More pressure gives more recovery and a little more salt in the permeate.</li>
+</ul>
+<p>The hand estimate is rough by design. It agrees within 7 %, and that is the point of having one. A factor of two would send you back to the inputs.</p>
+<p>Closure is almost free here, because the model is built on mass balances. A model that closes has not been checked against a real membrane. A and B come from you.</p>
+
+<h2>When the solver says no</h2>
+<p>Two of my runs failed, and the message was the same both times: the solver found the problem locally infeasible.</p>
+<ul>
+<li>The same set-up at 1,500 mg/L failed to initialize.</li>
+<li>The example at 19 bar failed at the solve.</li>
+</ul>
+<p>I did not trace either cause. The failure did not come with a reason, and the unit looks physically reasonable in both cases.</p>
+<p>What to try, in order:</p>
+<ol>
+<li>Read the termination status. Never print results from a failed solve.</li>
+<li>Check the units of every fixed value.</li>
+<li>Go back to the last working case and move in smaller steps.</li>
+<li>Check the scaling factors against the size of the flows.</li>
+<li>Ask what the case would mean physically. At 19 bar the recovery would be far above 78 %.</li>
+</ol>
+
+<h2>Mistakes that AI makes here</h2>
+<ul>
+<li>Writes code for an older release. WaterTAP examples show that the solve helper and the flowsheet arguments changed between versions.</li>
+<li>Fixes A in L/m²/h/bar when the model wants m/s/Pa.</li>
+<li>Skips scaling or the degrees-of-freedom check.</li>
+<li>Prints results after a failed solve.</li>
+<li>Names a unit model or an option that is not in the installed package.</li>
+</ul>
+<p>Pin the versions in the prompt and in the script. Check every name against the installed source.</p>
+
+<h2>Open source and vendor software</h2>
+<p>Note 8 covered vendor projection tools. WaterTAP differs in three ways.</p>
+<ul>
+<li>You can read and change every equation.</li>
+<li>You bring A, B and the rest. It has no element database.</li>
+<li>It can sit inside a larger flowsheet, and a solver can optimise it.</li>
+</ul>
+<p>This is my view, not a finding from a source: use a vendor run for the guarantee, and use WaterTAP to explore, to cross-check, and to study the whole train.</p>
+
+<h2>Checklist for a first model</h2>
+<ol>
+<li>Make a fresh virtual environment. Python 3.13 worked here.</li>
+<li>Run <code>pip install watertap==1.9.0</code>. It pulled in idaes-pse 2.14.0 and Pyomo 6.11.0.</li>
+<li>Run <code>idaes get-extensions</code> to download the solvers. It needs internet access.</li>
+<li>Run the example and confirm the degrees of freedom print as 0.</li>
+<li>Compare the result with one hand estimate before you change anything.</li>
+</ol>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>Write a WaterTAP script for one reverse osmosis unit.
+Pin these versions: watertap 1.9.0, idaes-pse 2.14.0, Python 3.13.
+Use ReverseOsmosis0D with the NaCl property package.
+List every variable you fix, with its unit, and print the degrees of freedom before solving.
+Convert my inputs (m3/h, mg/L, bar, L/m2/h/bar) to the model's SI units in code.
+After the solve, print flow and salt closure, and check the solver status.
+Tell me anything you are unsure of, and do not use a model name you cannot show me in the installed package.</code></pre>
+<p>Run the script it gives you on the example numbers first. If it does not give 71.1 % at 15 bar, read its set-up before you trust anything else.</p>
+
+<h2>Next step</h2>
+<p>Install WaterTAP in a fresh environment and run the example. Change the feed pressure to 16 bar and compare the result with your own guess. Note 10 moves to wastewater biology with QSDsan.</p>
+</div><div data-l="zh-TW"><h2>本篇內容</h2>
+<p>第 8 篇稽核別人跑出來的模擬報告。本篇自己建一個小模型，再稽核它。</p>
+<p>你會跑一個 RO 單元、讀結果，並弄清楚求解器說「不行」時在告訴你什麼。</p>
+
+<h2>WaterTAP 與 IDAES 是什麼</h2>
+<p>WaterTAP 程式庫頁面說，它是美國國家水創新聯盟（National Alliance for Water Innovation）計畫的一部分。版權行寫的是加州大學董事會，經由勞倫斯伯克萊國家實驗室。</p>
+<p>WaterTAP 建在 IDAES 上，IDAES 是 Python 的製程系統工程框架。IDAES 再使用開源建模套件 Pyomo。NETL 的一個頁面說 WaterTAP 的模型用 Pyomo 撰寫。</p>
+<p>我找到的授權：WaterTAP 用 BSD 式三條款授權，另加一條關於改良的條款。Pyomo 是 BSD。已安裝的 IDAES 套件在中繼資料中標示 BSD。</p>
+<p>以它們做產品之前，請先讀授權檔。我只讀了開頭幾行。</p>
+
+<h2>裡面有什麼</h2>
+<p>已安裝的 WaterTAP 1.9.0 有這些單元模型：</p>
+<ul>
+<li>0D 與 1D 的 RO、奈米過濾，以及滲透輔助 RO。</li>
+<li>電透析、離子交換、粒狀活性碳，以及 UV 高級氧化。</li>
+<li>增壓設備（泵）與壓力交換器。</li>
+</ul>
+<p>每個單元是一組方程式，需要一個性質套件來說明水是什麼。本篇用 NaCl 套件。</p>
+
+<h2>模型怎麼建</h2>
+<ol>
+<li>建立流程圖區塊，選定性質套件。</li>
+<li>加入單元模型，有多個時再連接。</li>
+<li>固定輸入，直到自由度為零。</li>
+<li>設定縮放係數，讓各數值大小相近。</li>
+<li>先初始化單元，再求解。</li>
+<li>先看求解器狀態，再看結果。</li>
+</ol>
+<p>自由度是你還必須固定的變數個數。求解器要求它為零。</p>
+<p>這個 RO 單元需要九個值：兩個進水流量、進水壓力、溫度、壓降、膜面積、水滲透係數 A、鹽滲透係數 B，以及產水壓力。</p>
+
+<h2>範例：一段 RO，求解並稽核</h2>
+<p>陣列是第 8 篇的 18 支容器，合併成一塊。水是 3,000 mg/L NaCl，100 m³/h，15 bar。A 同前為 2.25 L/m²/h/bar。B 是假設值。</p>
+<p>模型要求 SI 單位。A 的單位是 m/s/Pa，B 是 m/s，模型自己的定義如此。</p>
+<pre data-notranslate><code>from pyomo.environ import ConcreteModel, value, assert_optimal_termination
+from idaes.core import FlowsheetBlock
+from idaes.core.util.model_statistics import degrees_of_freedom
+import idaes.core.util.scaling as iscale
+import watertap.property_models.NaCl_prop_pack as props
+from watertap.core.solvers import get_solver
+from watertap.unit_models.reverse_osmosis_0D import (
+    ReverseOsmosis0D, ConcentrationPolarizationType, MassTransferCoefficient)
+
+# Inputs (illustrative numbers, not from a project). The model works in SI units.
+feed_m3h, feed_mgL = 100.0, 3000.0
+feed_bar, dp_bar = 15.0, 2.0
+area_m2 = 3996.0            # 18 vessels x 6 elements x 37 m2
+A = 6.25e-12                # water permeability, m/s/Pa (= 2.25 L/m2/h/bar)
+B = 2.0e-8                  # salt permeability, m/s (assumed)
+
+m = ConcreteModel()
+m.fs = FlowsheetBlock(dynamic=False)
+m.fs.properties = props.NaClParameterBlock()
+m.fs.ro = ReverseOsmosis0D(
+    property_package=m.fs.properties,
+    has_pressure_change=True,
+    concentration_polarization_type=ConcentrationPolarizationType.none,
+    mass_transfer_coefficient=MassTransferCoefficient.none)
+
+kg_s = feed_m3h * 1000 / 3600          # about 1000 kg/m3
+x = feed_mgL / 1e6
+ro = m.fs.ro
+ro.inlet.flow_mass_phase_comp[0, "Liq", "NaCl"].fix(kg_s * x)
+ro.inlet.flow_mass_phase_comp[0, "Liq", "H2O"].fix(kg_s * (1 - x))
+ro.inlet.pressure[0].fix(feed_bar * 1e5)
+ro.inlet.temperature[0].fix(293.15)
+ro.deltaP.fix(-dp_bar * 1e5)
+ro.area.fix(area_m2)
+ro.A_comp.fix(A)
+ro.B_comp.fix(B)
+ro.permeate.pressure[0].fix(101325)
+
+m.fs.properties.set_default_scaling("flow_mass_phase_comp", 1 / kg_s, index=("Liq", "H2O"))
+m.fs.properties.set_default_scaling("flow_mass_phase_comp", 1 / (kg_s * x), index=("Liq", "NaCl"))
+iscale.calculate_scaling_factors(m)
+
+print("degrees of freedom:", degrees_of_freedom(m))   # must be 0
+ro.initialize()
+assert_optimal_termination(get_solver().solve(m))
+
+fin = ro.feed_side.properties_in[0]
+out = ro.feed_side.properties_out[0]
+perm = ro.mixed_permeate[0]
+q = lambda s: value(s.flow_vol_phase["Liq"]) * 3600                      # m3/h
+c = lambda s: value(s.conc_mass_phase_comp["Liq", "NaCl"]) * 1000        # mg/L
+print(f"feed {q(fin):.2f} m3/h {c(fin):.0f} mg/L | permeate {q(perm):.2f} m3/h {c(perm):.1f} mg/L | "
+      f"concentrate {q(out):.2f} m3/h {c(out):.0f} mg/L")
+print(f"recovery {q(perm) / q(fin):.1%}, flux {q(perm) * 1000 / area_m2:.2f} L/m2/h")
+print(f"flow gap {q(fin) - q(perm) - q(out):+.4f} m3/h")
+salt_in = q(fin) * c(fin) / 1000
+salt_out = (q(perm) * c(perm) + q(out) * c(out)) / 1000
+print(f"salt in {salt_in:.2f} kg/h, out {salt_out:.2f} kg/h")
+
+# Hand check with the van't Hoff form from note 8
+osm = lambda mgL: 2 * mgL / 58440 * 0.083145 * 293.15
+ndp = feed_bar - dp_bar / 2 - (osm(c(fin)) + osm(c(out))) / 2
+print(f"hand flux {A * 3.6e11 * ndp:.2f} L/m2/h at driving force {ndp:.2f} bar")
+
+# Feed pressure sweep
+for bar in (13, 15, 17):
+    ro.inlet.pressure[0].fix(bar * 1e5)
+    assert_optimal_termination(get_solver().solve(m))
+    print(f"{bar} bar: recovery {q(perm) / q(fin):.1%}, permeate {c(perm):.1f} mg/L, concentrate {c(out):.0f} mg/L")</code></pre>
+<p>我用 WaterTAP 1.9.0 與 IDAES 2.14.0 跑過，輸出如下：</p>
+<pre data-notranslate><code>degrees of freedom: 0
+feed 100.27 m3/h 2992 mg/L | permeate 71.31 m3/h 26.6 mg/L | concentrate 28.97 m3/h 10292 mg/L
+recovery 71.1%, flux 17.85 L/m2/h
+flow gap -0.0012 m3/h
+salt in 300.00 kg/h, out 300.00 kg/h
+hand flux 19.03 L/m2/h at driving force 8.46 bar
+13 bar: recovery 61.8%, permeate 24.9 mg/L, concentrate 7788 mg/L
+15 bar: recovery 71.1%, permeate 26.6 mg/L, concentrate 10292 mg/L
+17 bar: recovery 78.0%, permeate 30.1 mg/L, concentrate 13502 mg/L</code></pre>
+<p>依這個順序閱讀：</p>
+<ul>
+<li>自由度為零，模型已完全指定。</li>
+<li>模型把 100 m³/h 的質量流量換成 100.27 m³/h 的體積流量，因為它對鹽水有自己的密度。</li>
+<li>流量閉合在 0.0012 m³/h 內，鹽量閉合到小數第二位。</li>
+<li>通量是 17.85 L/m²/h。用第 8 篇公式手算是 19.03，高 6.6 %。</li>
+<li>壓力越高，回收率越高，產水中的鹽也略多。</li>
+</ul>
+<p>手算本來就粗略。它在 7 % 內吻合，有一個手算就是為了這個。差到兩倍，就該回頭查輸入。</p>
+<p>這裡的閉合幾乎是免費的，因為模型建立在質量平衡上。閉合的模型不代表已對照真實的膜。A 與 B 由你提供。</p>
+
+<h2>求解器說不行的時候</h2>
+<p>我有兩次執行失敗，兩次訊息相同：求解器判定問題在局部不可行。</p>
+<ul>
+<li>同樣的設定在 1,500 mg/L 時初始化失敗。</li>
+<li>範例在 19 bar 時求解失敗。</li>
+</ul>
+<p>我沒有追出兩者的原因。失敗時沒有附上理由，而兩種情況的單元看起來在物理上都合理。</p>
+<p>依序可以試：</p>
+<ol>
+<li>讀終止狀態。求解失敗時絕不印出結果。</li>
+<li>檢查每個固定值的單位。</li>
+<li>回到最後一個能跑的案例，用較小的步距前進。</li>
+<li>對照流量大小，檢查縮放係數。</li>
+<li>問這個案例在物理上代表什麼。19 bar 時的回收率會遠高於 78 %。</li>
+</ol>
+
+<h2>AI 在這裡常犯的錯</h2>
+<ul>
+<li>寫出舊版本的程式碼。WaterTAP 的範例顯示，求解輔助函式與流程圖參數在版本之間改過。</li>
+<li>模型要 m/s/Pa，卻以 L/m²/h/bar 固定 A。</li>
+<li>跳過縮放或自由度檢查。</li>
+<li>求解失敗後仍印出結果。</li>
+<li>寫出已安裝套件中不存在的單元模型或選項名稱。</li>
+</ul>
+<p>在提示詞與程式中都固定版本。每個名稱都對照已安裝的原始碼。</p>
+
+<h2>開源軟體與廠商軟體</h2>
+<p>第 8 篇談過廠商的模擬軟體。WaterTAP 有三點不同。</p>
+<ul>
+<li>你能讀也能改每一條方程式。</li>
+<li>A、B 與其他參數由你提供，它沒有元件資料庫。</li>
+<li>它可以放進更大的流程中，也能由求解器最佳化。</li>
+</ul>
+<p>這是我的看法，不是來源的結論：保證值以廠商的模擬為準，用 WaterTAP 來探索、交叉檢查並研究整個處理流程。</p>
+
+<h2>第一個模型的檢查清單</h2>
+<ol>
+<li>建立全新的虛擬環境。這裡用 Python 3.13 可以執行。</li>
+<li>執行 <code>pip install watertap==1.9.0</code>。它會帶入 idaes-pse 2.14.0 與 Pyomo 6.11.0。</li>
+<li>執行 <code>idaes get-extensions</code> 下載求解器，需要連網。</li>
+<li>執行範例，確認自由度印出 0。</li>
+<li>改動任何東西之前，先拿結果與一個手算值比較。</li>
+</ol>
+
+<h2>可以當起點的提示詞</h2>
+<pre data-notranslate><code>Write a WaterTAP script for one reverse osmosis unit.
+Pin these versions: watertap 1.9.0, idaes-pse 2.14.0, Python 3.13.
+Use ReverseOsmosis0D with the NaCl property package.
+List every variable you fix, with its unit, and print the degrees of freedom before solving.
+Convert my inputs (m3/h, mg/L, bar, L/m2/h/bar) to the model's SI units in code.
+After the solve, print flow and salt closure, and check the solver status.
+Tell me anything you are unsure of, and do not use a model name you cannot show me in the installed package.</code></pre>
+<p>先用範例數字跑它給你的程式。若 15 bar 時沒有得到 71.1 %，先讀它的設定，再相信其他結果。</p>
+
+<h2>下一步</h2>
+<p>在全新環境安裝 WaterTAP 並執行範例。把進水壓力改成 16 bar，與你自己的預估比較。第 10 篇進入廢水生物處理，使用 QSDsan。</p>
+</div><div data-l="vi"><h2>Bài này nói về gì</h2>
+<p>Bài 8 kiểm tra một bản chiếu do người khác chạy. Bài này tự xây một mô hình nhỏ rồi kiểm tra nó.</p>
+<p>Bạn sẽ chạy một khối RO, đọc kết quả, và hiểu bộ giải đang nói gì khi nó trả lời không.</p>
+
+<h2>WaterTAP và IDAES là gì</h2>
+<p>Trang kho mã của WaterTAP nói nó được phát triển trong dự án của National Alliance for Water Innovation. Dòng bản quyền ghi Hội đồng Đại học California, thông qua Phòng thí nghiệm Quốc gia Lawrence Berkeley.</p>
+<p>WaterTAP xây trên IDAES, một khung Python cho kỹ thuật hệ thống quy trình. IDAES lại dùng Pyomo, một gói mô hình hóa mã nguồn mở. Một trang của NETL mô tả mô hình của WaterTAP được viết bằng Pyomo.</p>
+<p>Giấy phép tôi tìm thấy: WaterTAP dùng giấy phép kiểu BSD ba điều khoản, thêm một điều khoản về bản cải tiến. Pyomo là BSD. Gói IDAES đã cài ghi BSD trong siêu dữ liệu.</p>
+<p>Hãy đọc tệp giấy phép trước khi làm sản phẩm trên chúng. Tôi chỉ đọc vài dòng đầu.</p>
+
+<h2>Bên trong có gì</h2>
+<p>WaterTAP 1.9.0 đã cài có các mô hình đơn vị cho:</p>
+<ul>
+<li>RO dạng 0D và 1D, lọc nano, và RO hỗ trợ thẩm thấu.</li>
+<li>Điện thẩm tách, trao đổi ion, than hoạt tính dạng hạt, và UV với oxy hóa nâng cao.</li>
+<li>Thiết bị tăng áp (bơm) và bộ trao đổi áp suất.</li>
+</ul>
+<p>Mỗi đơn vị là một khối phương trình. Nó cần một gói tính chất để nói nước là gì. Bài này dùng gói NaCl.</p>
+
+<h2>Cách xây một mô hình</h2>
+<ol>
+<li>Tạo một sơ đồ dòng và chọn gói tính chất.</li>
+<li>Thêm các mô hình đơn vị, và nối chúng nếu có nhiều hơn một.</li>
+<li>Cố định đầu vào cho đến khi bậc tự do bằng không.</li>
+<li>Đặt hệ số tỉ lệ để các số có cùng độ lớn.</li>
+<li>Khởi tạo đơn vị, rồi giải.</li>
+<li>Đọc trạng thái bộ giải trước khi đọc kết quả.</li>
+</ol>
+<p>Bậc tự do là số biến bạn còn phải cố định. Bộ giải cần nó bằng không.</p>
+<p>Với khối RO này cần chín giá trị: hai lưu lượng nước cấp, áp suất cấp, nhiệt độ, tổn thất áp suất, diện tích màng, hệ số thấm nước A, hệ số thấm muối B, và áp suất nước thấm.</p>
+
+<h2>Ví dụ: một cấp RO, giải và kiểm tra</h2>
+<p>Mảng là 18 vỏ màng của bài 8, gộp thành một khối. Nước là 3,000 mg/L NaCl, 100 m³/h, ở 15 bar. A vẫn là 2.25 L/m²/h/bar. B là giá trị giả định.</p>
+<p>Mô hình cần đơn vị SI. A tính bằng m/s/Pa và B bằng m/s, theo định nghĩa của chính mô hình.</p>
+<pre data-notranslate><code>from pyomo.environ import ConcreteModel, value, assert_optimal_termination
+from idaes.core import FlowsheetBlock
+from idaes.core.util.model_statistics import degrees_of_freedom
+import idaes.core.util.scaling as iscale
+import watertap.property_models.NaCl_prop_pack as props
+from watertap.core.solvers import get_solver
+from watertap.unit_models.reverse_osmosis_0D import (
+    ReverseOsmosis0D, ConcentrationPolarizationType, MassTransferCoefficient)
+
+# Inputs (illustrative numbers, not from a project). The model works in SI units.
+feed_m3h, feed_mgL = 100.0, 3000.0
+feed_bar, dp_bar = 15.0, 2.0
+area_m2 = 3996.0            # 18 vessels x 6 elements x 37 m2
+A = 6.25e-12                # water permeability, m/s/Pa (= 2.25 L/m2/h/bar)
+B = 2.0e-8                  # salt permeability, m/s (assumed)
+
+m = ConcreteModel()
+m.fs = FlowsheetBlock(dynamic=False)
+m.fs.properties = props.NaClParameterBlock()
+m.fs.ro = ReverseOsmosis0D(
+    property_package=m.fs.properties,
+    has_pressure_change=True,
+    concentration_polarization_type=ConcentrationPolarizationType.none,
+    mass_transfer_coefficient=MassTransferCoefficient.none)
+
+kg_s = feed_m3h * 1000 / 3600          # about 1000 kg/m3
+x = feed_mgL / 1e6
+ro = m.fs.ro
+ro.inlet.flow_mass_phase_comp[0, "Liq", "NaCl"].fix(kg_s * x)
+ro.inlet.flow_mass_phase_comp[0, "Liq", "H2O"].fix(kg_s * (1 - x))
+ro.inlet.pressure[0].fix(feed_bar * 1e5)
+ro.inlet.temperature[0].fix(293.15)
+ro.deltaP.fix(-dp_bar * 1e5)
+ro.area.fix(area_m2)
+ro.A_comp.fix(A)
+ro.B_comp.fix(B)
+ro.permeate.pressure[0].fix(101325)
+
+m.fs.properties.set_default_scaling("flow_mass_phase_comp", 1 / kg_s, index=("Liq", "H2O"))
+m.fs.properties.set_default_scaling("flow_mass_phase_comp", 1 / (kg_s * x), index=("Liq", "NaCl"))
+iscale.calculate_scaling_factors(m)
+
+print("degrees of freedom:", degrees_of_freedom(m))   # must be 0
+ro.initialize()
+assert_optimal_termination(get_solver().solve(m))
+
+fin = ro.feed_side.properties_in[0]
+out = ro.feed_side.properties_out[0]
+perm = ro.mixed_permeate[0]
+q = lambda s: value(s.flow_vol_phase["Liq"]) * 3600                      # m3/h
+c = lambda s: value(s.conc_mass_phase_comp["Liq", "NaCl"]) * 1000        # mg/L
+print(f"feed {q(fin):.2f} m3/h {c(fin):.0f} mg/L | permeate {q(perm):.2f} m3/h {c(perm):.1f} mg/L | "
+      f"concentrate {q(out):.2f} m3/h {c(out):.0f} mg/L")
+print(f"recovery {q(perm) / q(fin):.1%}, flux {q(perm) * 1000 / area_m2:.2f} L/m2/h")
+print(f"flow gap {q(fin) - q(perm) - q(out):+.4f} m3/h")
+salt_in = q(fin) * c(fin) / 1000
+salt_out = (q(perm) * c(perm) + q(out) * c(out)) / 1000
+print(f"salt in {salt_in:.2f} kg/h, out {salt_out:.2f} kg/h")
+
+# Hand check with the van't Hoff form from note 8
+osm = lambda mgL: 2 * mgL / 58440 * 0.083145 * 293.15
+ndp = feed_bar - dp_bar / 2 - (osm(c(fin)) + osm(c(out))) / 2
+print(f"hand flux {A * 3.6e11 * ndp:.2f} L/m2/h at driving force {ndp:.2f} bar")
+
+# Feed pressure sweep
+for bar in (13, 15, 17):
+    ro.inlet.pressure[0].fix(bar * 1e5)
+    assert_optimal_termination(get_solver().solve(m))
+    print(f"{bar} bar: recovery {q(perm) / q(fin):.1%}, permeate {c(perm):.1f} mg/L, concentrate {c(out):.0f} mg/L")</code></pre>
+<p>Tôi chạy với WaterTAP 1.9.0 và IDAES 2.14.0. Kết quả in ra:</p>
+<pre data-notranslate><code>degrees of freedom: 0
+feed 100.27 m3/h 2992 mg/L | permeate 71.31 m3/h 26.6 mg/L | concentrate 28.97 m3/h 10292 mg/L
+recovery 71.1%, flux 17.85 L/m2/h
+flow gap -0.0012 m3/h
+salt in 300.00 kg/h, out 300.00 kg/h
+hand flux 19.03 L/m2/h at driving force 8.46 bar
+13 bar: recovery 61.8%, permeate 24.9 mg/L, concentrate 7788 mg/L
+15 bar: recovery 71.1%, permeate 26.6 mg/L, concentrate 10292 mg/L
+17 bar: recovery 78.0%, permeate 30.1 mg/L, concentrate 13502 mg/L</code></pre>
+<p>Đọc theo thứ tự này:</p>
+<ul>
+<li>Bậc tự do bằng không, nên mô hình đã được xác định đầy đủ.</li>
+<li>Mô hình đổi 100 m³/h lưu lượng khối lượng thành 100.27 m³/h thể tích, vì nó có khối lượng riêng riêng cho nước muối.</li>
+<li>Lưu lượng cân bằng trong phạm vi 0.0012 m³/h, và muối cân bằng đến chữ số thập phân thứ hai.</li>
+<li>Thông lượng là 17.85 L/m²/h. Ước tính tay bằng công thức bài 8 là 19.03, cao hơn 6.6 %.</li>
+<li>Áp suất cao hơn cho độ thu hồi cao hơn và nước thấm có thêm một chút muối.</li>
+</ul>
+<p>Ước tính tay vốn thô. Nó khớp trong 7 %, và đó là lý do có nó. Lệch gấp đôi thì phải quay lại kiểm tra đầu vào.</p>
+<p>Ở đây cân bằng gần như miễn phí, vì mô hình xây trên cân bằng khối lượng. Mô hình cân bằng chưa được đối chiếu với màng thật. A và B do bạn cung cấp.</p>
+
+<h2>Khi bộ giải trả lời không</h2>
+<p>Hai lần chạy của tôi thất bại, và cả hai lần thông báo giống nhau: bộ giải thấy bài toán không khả thi cục bộ.</p>
+<ul>
+<li>Cùng thiết lập ở 1,500 mg/L không khởi tạo được.</li>
+<li>Ví dụ ở 19 bar thất bại khi giải.</li>
+</ul>
+<p>Tôi không tìm ra nguyên nhân của cả hai. Lỗi không kèm lý do, và ở cả hai trường hợp khối trông hợp lý về vật lý.</p>
+<p>Những việc nên thử, theo thứ tự:</p>
+<ol>
+<li>Đọc trạng thái kết thúc. Không bao giờ in kết quả từ lần giải thất bại.</li>
+<li>Kiểm tra đơn vị của từng giá trị đã cố định.</li>
+<li>Quay về trường hợp chạy được gần nhất và đi từng bước nhỏ hơn.</li>
+<li>Đối chiếu hệ số tỉ lệ với độ lớn của các lưu lượng.</li>
+<li>Hỏi trường hợp đó có nghĩa gì về vật lý. Ở 19 bar độ thu hồi sẽ cao hơn 78 % nhiều.</li>
+</ol>
+
+<h2>Lỗi AI hay mắc ở đây</h2>
+<ul>
+<li>Viết mã cho bản cũ. Các ví dụ của WaterTAP cho thấy hàm hỗ trợ giải và tham số sơ đồ dòng đã đổi giữa các phiên bản.</li>
+<li>Cố định A theo L/m²/h/bar trong khi mô hình cần m/s/Pa.</li>
+<li>Bỏ qua hệ số tỉ lệ hoặc bước kiểm tra bậc tự do.</li>
+<li>In kết quả sau một lần giải thất bại.</li>
+<li>Gọi tên mô hình đơn vị hoặc tùy chọn không có trong gói đã cài.</li>
+</ul>
+<p>Hãy ghim phiên bản trong lời nhắc và trong mã. Đối chiếu mọi tên với mã nguồn đã cài.</p>
+
+<h2>Mã nguồn mở và phần mềm nhà cung cấp</h2>
+<p>Bài 8 đã nói về công cụ chiếu của nhà cung cấp. WaterTAP khác ở ba điểm.</p>
+<ul>
+<li>Bạn đọc và sửa được mọi phương trình.</li>
+<li>Bạn tự cung cấp A, B và các tham số còn lại. Nó không có cơ sở dữ liệu phần tử.</li>
+<li>Nó đặt được vào một sơ đồ dòng lớn hơn, và bộ giải có thể tối ưu hóa nó.</li>
+</ul>
+<p>Đây là quan điểm của tôi, không phải kết luận của một nguồn: dùng bản chạy của nhà cung cấp cho bảo đảm, và dùng WaterTAP để khám phá, đối chiếu và nghiên cứu cả dây chuyền.</p>
+
+<h2>Danh sách kiểm tra cho mô hình đầu tiên</h2>
+<ol>
+<li>Tạo môi trường ảo mới. Python 3.13 chạy được ở đây.</li>
+<li>Chạy <code>pip install watertap==1.9.0</code>. Nó kéo theo idaes-pse 2.14.0 và Pyomo 6.11.0.</li>
+<li>Chạy <code>idaes get-extensions</code> để tải bộ giải. Cần có internet.</li>
+<li>Chạy ví dụ và xác nhận bậc tự do in ra là 0.</li>
+<li>So kết quả với một ước tính tay trước khi đổi bất cứ thứ gì.</li>
+</ol>
+
+<h2>Lời nhắc để bắt đầu</h2>
+<pre data-notranslate><code>Write a WaterTAP script for one reverse osmosis unit.
+Pin these versions: watertap 1.9.0, idaes-pse 2.14.0, Python 3.13.
+Use ReverseOsmosis0D with the NaCl property package.
+List every variable you fix, with its unit, and print the degrees of freedom before solving.
+Convert my inputs (m3/h, mg/L, bar, L/m2/h/bar) to the model's SI units in code.
+After the solve, print flow and salt closure, and check the solver status.
+Tell me anything you are unsure of, and do not use a model name you cannot show me in the installed package.</code></pre>
+<p>Hãy chạy đoạn mã nó đưa bằng số của ví dụ trước. Nếu không ra 71.1 % ở 15 bar, hãy đọc thiết lập của nó trước khi tin bất cứ điều gì khác.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Cài WaterTAP trong một môi trường mới và chạy ví dụ. Đổi áp suất cấp thành 16 bar và so với dự đoán của bạn. Bài 10 chuyển sang sinh học nước thải với QSDsan.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 10, not yet published.</span><span data-l="zh-TW">解答在第 10 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 10 (chưa đăng).</span></p><ol data-l="en"><li><b>Units.</b> Convert A = 3.0 L/m²/h/bar and B = 0.05 L/m²/h into the units the model uses (m/s/Pa and m/s). Convert a pressure drop of 1.8 bar into Pa.</li><li><b>Degrees of freedom.</b> List the nine values fixed in the example. What would the degrees of freedom be if the code left out B? What would the solver do?</li><li><b>Salt closure.</b> A model run reports feed 50 m³/h at 3,000 mg/L, permeate 35 m³/h at 27 mg/L and concentrate 15 m³/h at 9,800 mg/L. Find the salt gap in kg/h and in %, and the concentrate TDS that closes it.</li><li><b>Hand check.</b> Feed 2,000 mg/L, concentrate 8,000 mg/L, feed pressure 14 bar, pressure drop 1.5 bar, A = 2.25 L/m²/h/bar, area 2,000 m². Use the note 8 formula to estimate the average flux and the permeate flow.</li><li><b>Find the bug.</b> An assistant writes <code>ro.A_comp.fix(2.25)</code> with the comment "L/m2/h/bar". By what factor is the value wrong for the model? What would you expect to see?</li><li><b>Open-ended.</b> The solver reports infeasible when you raise the feed pressure by 2 bar. List the first five things you would check, in order, and what each one would tell you.</li></ol><ol data-l="zh-TW"><li><b>單位。</b>把 A = 3.0 L/m²/h/bar 與 B = 0.05 L/m²/h 換成模型使用的單位（m/s/Pa 與 m/s）。並把 1.8 bar 的壓降換成 Pa。</li><li><b>自由度。</b>列出範例中固定的九個值。如果程式漏掉 B，自由度會是多少？求解器會怎樣？</li><li><b>鹽量閉合。</b>某次模型執行報告：進水 50 m³/h、3,000 mg/L，產水 35 m³/h、27 mg/L，濃縮水 15 m³/h、9,800 mg/L。求鹽量差額（kg/h 與 %），以及使之閉合的濃縮水 TDS。</li><li><b>手算檢查。</b>進水 2,000 mg/L，濃縮水 8,000 mg/L，進水壓力 14 bar，壓降 1.5 bar，A = 2.25 L/m²/h/bar，面積 2,000 m²。用第 8 篇公式估計平均通量與產水流量。</li><li><b>找出錯誤。</b>助理寫了 <code>ro.A_comp.fix(2.25)</code>，註解是「L/m2/h/bar」。這個值對模型來說差了多少倍？你預期會看到什麼？</li><li><b>開放題。</b>進水壓力提高 2 bar 後求解器回報不可行。依序列出你最先檢查的五件事，以及每件事能告訴你什麼。</li></ol><ol data-l="vi"><li><b>Đơn vị.</b> Đổi A = 3.0 L/m²/h/bar và B = 0.05 L/m²/h sang đơn vị mô hình dùng (m/s/Pa và m/s). Đổi tổn thất áp suất 1.8 bar sang Pa.</li><li><b>Bậc tự do.</b> Liệt kê chín giá trị được cố định trong ví dụ. Nếu mã bỏ sót B thì bậc tự do là bao nhiêu? Bộ giải sẽ làm gì?</li><li><b>Cân bằng muối.</b> Một lần chạy mô hình báo: nước cấp 50 m³/h ở 3,000 mg/L, nước thấm 35 m³/h ở 27 mg/L và nước cô đặc 15 m³/h ở 9,800 mg/L. Tìm chênh lệch muối theo kg/h và %, và TDS nước cô đặc làm cân bằng khép kín.</li><li><b>Kiểm tra tay.</b> Nước cấp 2,000 mg/L, nước cô đặc 8,000 mg/L, áp suất cấp 14 bar, tổn thất 1.5 bar, A = 2.25 L/m²/h/bar, diện tích 2,000 m². Dùng công thức bài 8 để ước tính thông lượng trung bình và lưu lượng nước thấm.</li><li><b>Tìm lỗi.</b> Một trợ lý viết <code>ro.A_comp.fix(2.25)</code> với ghi chú "L/m2/h/bar". Giá trị sai bao nhiêu lần đối với mô hình? Bạn mong đợi thấy gì?</li><li><b>Mở.</b> Bộ giải báo không khả thi khi bạn tăng áp suất cấp thêm 2 bar. Liệt kê năm việc bạn kiểm tra đầu tiên, theo thứ tự, và mỗi việc cho bạn biết điều gì.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/watertap-org/watertap" rel="noopener" target="_blank">WaterTAP repository (watertap-org/watertap, GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Opened the repository page: developed as part of the National Alliance for Water Innovation project; install steps are in the online docs. Opened the first lines of LICENSE.md: copyright 2020-2026 the Regents of the University of California through Lawrence Berkeley National Laboratory, described as BSD-style 3-clause with an added clause on enhancements. I did not read the full licence text. Installed version 1.9.0 from PyPI (metadata: BSD-3-Clause), read the unit model files and ran the RO 0D model in this note.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/IDAES/idaes-pse" rel="noopener" target="_blank">IDAES-PSE repository (IDAES/idaes-pse, GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Opened the README: a Python-based process systems engineering framework; install with pip, then idaes get-extensions for solvers; Python 3.10 to 3.14. The page does not name the licence. The installed package (2.14.0) lists BSD in its metadata. I did not read the licence file.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/Pyomo/pyomo" rel="noopener" target="_blank">Pyomo repository (Pyomo/pyomo, GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Opened the page: a Python-based open-source modelling package, available under the BSD License. I used version 6.11.0 through WaterTAP and did not read the licence file.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://watertap.readthedocs.io/en/0.5.0/_modules/watertap/examples/flowsheets/RO_with_energy_recovery/RO_with_energy_recovery.html" rel="noopener" target="_blank">WaterTAP documentation: RO with energy recovery example (release 0.5.0)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summaries were read (build, initialize, solve pattern with a degrees-of-freedom check, and helper and argument names that changed between releases). The documentation host was not reachable from this session, so the page was not opened. The script in this note was written against the installed 1.9.0 source, not this page.</small></li><li><span class="k official"><span data-l="en">Official docs</span><span data-l="zh-TW">官方文件</span><span data-l="vi">Tài liệu chính thức</span></span> <a href="https://netl.doe.gov/node/13501" rel="noopener" target="_blank">NETL: WaterTAP-based paper on optimising a water treatment train</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read: WaterTAP is open source, leverages IDAES, and its models are written in Pyomo. The page was not opened, and I could not find the journal, year or DOI of the paper it describes.</small></li></ul><p class="pager"><a href="ai-08-membrane-projections.html">← <span data-l="en">Note 8: previous</span><span data-l="zh-TW">第 8 篇：上一篇</span><span data-l="vi">Bài 8: bài trước</span></a><span class="off"><span data-l="en">Note 10: pending</span><span data-l="zh-TW">第 10 篇：待發布</span><span data-l="vi">Bài 10: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-9" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
