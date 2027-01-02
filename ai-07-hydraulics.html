@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Hydraulics: pipe sizing and pump duty, written by AI and checked by you | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 7 of 24</span><span data-l="zh-TW">第 7 篇，共 24 篇</span><span data-l="vi">Bài 7 / 24</span></p><h1><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></h1><p class="lead"><span data-l="en">Pipe sizing, system head and pump duty point as one short Python file that solves for the flow the pump really delivers. Includes the answers to note 6.</span><span data-l="zh-TW">用一個短 Python 檔案做管徑選用、系統揚程和泵浦工作點，並解出泵浦實際送出的流量。內含第 6 篇的解答。</span><span data-l="vi">Chọn đường kính ống, cột áp hệ thống và điểm làm việc của bơm trong một tệp Python ngắn, giải ra lưu lượng bơm thật sự cấp. Có đáp án của bài 6.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><a href="ai-05-python-units.html"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></a></li><li><a href="ai-06-mass-balance.html"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></a></li><li><strong><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></strong></li><li><span class="off"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>Pipe loss grows with the square of the flow. Double the flow and the loss is four times larger.</li>
+<li>A pump runs where its curve crosses the system curve. That crossing point sets the flow you get.</li>
+<li>Let AI write the hydraulics as code. Then check the velocity, the Reynolds number and the duty point yourself.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>管路損失與流量的平方成正比。流量加倍，損失就是四倍。</li>
+<li>泵浦在它的曲線與系統曲線相交處運轉。這個交點決定你實際得到的流量。</li>
+<li>讓 AI 把水力計算寫成程式碼。速度、雷諾數和工作點由你自己檢查。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>Tổn thất trên ống tăng theo bình phương lưu lượng. Lưu lượng gấp đôi thì tổn thất gấp bốn.</li>
+<li>Bơm chạy ở chỗ đường đặc tính bơm cắt đường đặc tính hệ thống. Giao điểm đó quyết định lưu lượng bạn nhận được.</li>
+<li>Để AI viết phần thủy lực thành mã. Vận tốc, số Reynolds và điểm làm việc do bạn tự kiểm tra.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-06-mass-balance.html"><span data-l="en">note 6</span><span data-l="zh-TW">第 6 篇</span><span data-l="vi">bài 6</span></a></h2><div data-l="en">
+<p>All numbers below were recomputed in Python with the same balance equations as note 6.</p>
+<ol>
+<li><b>One stage.</b> Feed 60 m³/h at 1,200 mg/L, recovery 80 %, rejection 97 %.
+<ul>
+<li>Permeate <b>48 m³/h</b> at 0.03 × 1,200 = <b>36 mg/L</b>.</li>
+<li>Concentrate <b>12 m³/h</b> at <b>5,856 mg/L</b>.</li>
+<li>Salt in 72.00 kg/h. Permeate 1.73 kg/h plus concentrate 70.27 kg/h is 72.00 kg/h, so the salt closes.</li>
+</ul></li>
+<li><b>Sizing from the product.</b> Feed = 50 / 0.75 = <b>66.7 m³/h</b>. Concentrate = 66.7 − 50 = <b>16.7 m³/h</b>.</li>
+<li><b>Change the recycle.</b> With pass 2 recovery at 85 %:
+<ul>
+<li>Fresh flow <b>139.2 m³/h</b>, recycle <b>17.6 m³/h</b>, pass 1 feed 156.9 m³/h.</li>
+<li>Overall recovery = 100 / 139.2 = <b>71.8 %</b>, down from 73.0 %.</li>
+<li>Pass 2 now rejects 15 % of its feed instead of 10 %, so more water circles back to pass 1.</li>
+<li>Pass 1 has to treat more water, and its concentrate grows from 37.0 to 39.2 m³/h. All of that leaves the train.</li>
+</ul></li>
+<li><b>Find the bug.</b> For example 1 it gives 800 × 100 / 25 = <b>3,200 mg/L</b>.
+<ul>
+<li>It assumes no salt leaves with the permeate, which means 100 % rejection.</li>
+<li>The right value is 3,152 mg/L, so the shortcut is 1.5 % too high.</li>
+</ul></li>
+<li><b>Closure.</b>
+<ul>
+<li>Flow: 120 − 90 − 32 = <b>−2 m³/h</b>, which is 1.7 % of the feed.</li>
+<li>Salt in: 120 × 600 / 1,000 = 72.00 kg/h. Salt out: 1.08 + 64.00 = 65.08 kg/h. The gap is <b>6.92 kg/h</b>, or 9.6 %.</li>
+<li>Check the salt first. The concentrate carries 64.00 of the 65.08 kg/h, so look at its flow and its 2,000 mg/L.</li>
+</ul></li>
+<li><b>Open-ended.</b> No single answer. A good reply draws the streams, marks each as measured, calculated or assumed, and picks the one measurement with the most leverage. In a recycle loop that is usually the recycle flow or its conductivity.</li>
+</ol>
+</div><div data-l="zh-TW">
+<p>以下所有數字都用 Python 依第 6 篇的同樣平衡式重算過。</p>
+<ol>
+<li><b>單段。</b>進水 60 m³/h、1,200 mg/L，回收率 80 %，脫鹽率 97 %。
+<ul>
+<li>產水 <b>48 m³/h</b>，濃度 0.03 × 1,200 = <b>36 mg/L</b>。</li>
+<li>濃縮水 <b>12 m³/h</b>，濃度 <b>5,856 mg/L</b>。</li>
+<li>進鹽量 72.00 kg/h。產水 1.73 kg/h 加濃縮水 70.27 kg/h 等於 72.00 kg/h，所以鹽量閉合。</li>
+</ul></li>
+<li><b>從產水反推。</b>進水 = 50 / 0.75 = <b>66.7 m³/h</b>。濃縮水 = 66.7 − 50 = <b>16.7 m³/h</b>。</li>
+<li><b>改變回流。</b>第二段回收率改為 85 %：
+<ul>
+<li>新鮮進水 <b>139.2 m³/h</b>，回流 <b>17.6 m³/h</b>，第一段進水 156.9 m³/h。</li>
+<li>整體回收率 = 100 / 139.2 = <b>71.8 %</b>，比原來的 73.0 % 低。</li>
+<li>第二段現在排出進水的 15 % 而不是 10 %，所以更多水繞回第一段。</li>
+<li>第一段要處理更多水，它的濃縮水從 37.0 增加到 39.2 m³/h。這些水全部離開系統。</li>
+</ul></li>
+<li><b>找出錯誤。</b>套用到範例 1 得 800 × 100 / 25 = <b>3,200 mg/L</b>。
+<ul>
+<li>它假設沒有鹽隨產水離開，也就是脫鹽率 100 %。</li>
+<li>正確值是 3,152 mg/L，所以這個捷徑高了 1.5 %。</li>
+</ul></li>
+<li><b>閉合。</b>
+<ul>
+<li>流量：120 − 90 − 32 = <b>−2 m³/h</b>，是進水的 1.7 %。</li>
+<li>進鹽量：120 × 600 / 1,000 = 72.00 kg/h。出鹽量：1.08 + 64.00 = 65.08 kg/h。差 <b>6.92 kg/h</b>，即 9.6 %。</li>
+<li>先查鹽量。濃縮水帶走 65.08 kg/h 中的 64.00 kg/h，所以先看它的流量和 2,000 mg/L。</li>
+</ul></li>
+<li><b>開放題。</b>沒有唯一答案。好的回答會畫出流股，標明每條是量測、計算還是假設，並選出影響最大的那一個量測。在回流迴路中，通常是回流流量或它的導電度。</li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi con số dưới đây đã được tính lại bằng Python với cùng các phương trình cân bằng của bài 6.</p>
+<ol>
+<li><b>Một cấp.</b> Nước cấp 60 m³/h ở 1,200 mg/L, thu hồi 80 %, độ loại bỏ 97 %.
+<ul>
+<li>Nước sản phẩm <b>48 m³/h</b> ở 0.03 × 1,200 = <b>36 mg/L</b>.</li>
+<li>Nước cô đặc <b>12 m³/h</b> ở <b>5,856 mg/L</b>.</li>
+<li>Muối vào 72.00 kg/h. Nước sản phẩm 1.73 kg/h cộng nước cô đặc 70.27 kg/h bằng 72.00 kg/h, nên muối khép kín.</li>
+</ul></li>
+<li><b>Tính từ sản phẩm.</b> Nước cấp = 50 / 0.75 = <b>66.7 m³/h</b>. Nước cô đặc = 66.7 − 50 = <b>16.7 m³/h</b>.</li>
+<li><b>Đổi dòng tuần hoàn.</b> Với thu hồi cấp 2 là 85 %:
+<ul>
+<li>Lưu lượng nước mới <b>139.2 m³/h</b>, dòng tuần hoàn <b>17.6 m³/h</b>, nước cấp vào cấp 1 là 156.9 m³/h.</li>
+<li>Thu hồi chung = 100 / 139.2 = <b>71.8 %</b>, thấp hơn mức 73.0 % trước đó.</li>
+<li>Cấp 2 giờ thải 15 % lượng nước cấp của nó thay vì 10 %, nên nhiều nước quay về cấp 1 hơn.</li>
+<li>Cấp 1 phải xử lý nhiều nước hơn, và nước cô đặc của nó tăng từ 37.0 lên 39.2 m³/h. Toàn bộ lượng đó rời khỏi hệ.</li>
+</ul></li>
+<li><b>Tìm lỗi.</b> Với ví dụ 1 nó cho 800 × 100 / 25 = <b>3,200 mg/L</b>.
+<ul>
+<li>Nó giả định không có muối đi theo nước sản phẩm, tức là độ loại bỏ 100 %.</li>
+<li>Giá trị đúng là 3,152 mg/L, nên cách tắt này cao hơn 1.5 %.</li>
+</ul></li>
+<li><b>Khép kín.</b>
+<ul>
+<li>Lưu lượng: 120 − 90 − 32 = <b>−2 m³/h</b>, bằng 1.7 % nước cấp.</li>
+<li>Muối vào: 120 × 600 / 1,000 = 72.00 kg/h. Muối ra: 1.08 + 64.00 = 65.08 kg/h. Chênh lệch <b>6.92 kg/h</b>, tức 9.6 %.</li>
+<li>Kiểm tra muối trước. Nước cô đặc mang 64.00 trong 65.08 kg/h, nên xem lưu lượng của nó và giá trị 2,000 mg/L.</li>
+</ul></li>
+<li><b>Mở.</b> Không có đáp án duy nhất. Một câu trả lời tốt vẽ các dòng, ghi từng dòng là đo, tính hay giả định, và chọn phép đo có tác dụng lớn nhất. Trong vòng tuần hoàn, thường đó là lưu lượng dòng tuần hoàn hoặc độ dẫn của nó.</li>
+</ol>
+</div></section><div data-l="en"><h2>What this note covers</h2>
+<p>You have a flow, a pipe and a pump. You want the head the system needs and the flow the pump will deliver.</p>
+<p>The file layout is the one from <a href="ai-05-python-units.html">note 5</a>: inputs, calculation, checks, output. The flows come from the balance in <a href="ai-06-mass-balance.html">note 6</a>.</p>
+
+<h2>The equations</h2>
+<ol>
+<li>Velocity: v = Q / A, with A = π D² / 4.</li>
+<li>Reynolds number: Re = ρ v D / μ. Above about 4,000 the flow is turbulent.</li>
+<li>Friction factor f from Re and the relative roughness ε / D.</li>
+<li>Head loss, Darcy-Weisbach: h = (f L / D + ΣK) × v² / (2 g).</li>
+<li>System head: H = static lift + h.</li>
+<li>Shaft power: P = ρ g Q H / η.</li>
+</ol>
+<p>The ΣK term adds up the fittings. Each elbow, valve and entrance has a K value from a table.</p>
+<p>For f, this note uses the Swamee-Jain equation: f = 0.25 / [log<sub>10</sub>(ε / (3.7 D) + 5.74 / Re<sup>0.9</sup>)]². It avoids the iteration that the Colebrook equation needs. Here it agrees with an exact Colebrook solution to 0.5 %.</p>
+<p>Hazen-Williams is the other common formula. It takes a C-factor and no viscosity, so it suits water near room temperature and little else. The EPANET manual lists both.</p>
+
+<h2>Example: one line and one pump</h2>
+<p>Water at 20 °C, 40 m³/h, DN100 steel line 120 m long, 12 m static lift. The fitting K total and the pump curve are placeholders for this example.</p>
+<pre data-notranslate><code>import math
+from pint import UnitRegistry
+from scipy.optimize import brentq
+u = UnitRegistry()
+Q = u.Quantity
+
+# Inputs (illustrative numbers, not from a project)
+design = Q(40, "m**3/hour")      # flow you need
+D = Q(100, "mm")                 # inside diameter (assumed)
+L = Q(120, "m")                  # straight pipe length
+eps = Q(0.045, "mm")             # roughness, commercial steel (textbook value)
+K = 6.5                          # sum of fitting K values (assumed)
+static = Q(12, "m")              # static lift, tank level to outlet
+rho = Q(998, "kg/m**3")          # water at 20 C
+mu = Q(1.0e-3, "Pa*s")           # viscosity at 20 C
+g = Q(9.81, "m/s**2")
+eta = 0.70                       # pump efficiency at the duty point (assumed)
+H0, a = 30.0, 0.0066             # pump curve H = H0 - a*Q^2, H in m, Q in m3/h (assumed)
+
+# Calculation
+def friction_head(q):
+    v = (q / (math.pi * D**2 / 4)).to("m/s")
+    Re = (rho * v * D / mu).to("").magnitude
+    f = 0.25 / math.log10((eps / (3.7 * D)).to("").magnitude + 5.74 / Re**0.9) ** 2
+    h = ((f * (L / D).to("").magnitude + K) * v**2 / (2 * g)).to("m")
+    return v, Re, f, h
+
+def system(q): return static + friction_head(q)[3]
+def pump(q): return Q(H0 - a * q.to("m**3/hour").magnitude ** 2, "m")
+
+v, Re, f, h = friction_head(design)
+H_design = static + h
+qd = Q(brentq(lambda x: (system(Q(x, "m**3/hour")) - pump(Q(x, "m**3/hour"))).magnitude, 1, 100), "m**3/hour")
+Hd = system(qd)
+P_shaft = (rho * g * qd * Hd / eta).to("kW")
+
+# Checks
+assert abs(system(qd) - pump(qd)) &lt; Q(1e-6, "m")
+assert 0.5 &lt; v.magnitude &lt; 3.0        # usual velocity range, my rule of thumb
+assert 4000 &lt; Re                      # turbulent, so the friction equation applies
+
+# Output
+print(f"At {design:.0f~P}: v {v:.2f~P}, Re {Re:,.0f}, f {f:.4f}")
+print(f"Friction {h:.2f~P}, system head {H_design:.2f~P}")
+print(f"Pump delivers {qd:.1f~P} at {Hd:.1f~P}; shaft {P_shaft:.2f~P}")</code></pre>
+<p>It prints:</p>
+<pre data-notranslate><code>At 40 m³/h: v 1.41 m/s, Re 141,188, f 0.0194
+Friction 3.03 m, system head 15.03 m
+Pump delivers 46.1 m³/h at 16.0 m; shaft 2.86 kW</code></pre>
+<p>Four things to read from this:</p>
+<ul>
+<li>The velocity is 1.41 m/s and Re is 141,188, so the flow is turbulent and the friction equation applies.</li>
+<li>The pipe costs 2.37 m and the fittings 0.66 m. The 12 m of static lift is most of the head.</li>
+<li>The pump delivers 46.1 m³/h, which is 15 % more than you asked for.</li>
+<li>A quick hand check: friction scales with Q², so 3.03 × (46.1 / 40)² = 4.02 m. Then 12 + 4.02 = 16.0 m, and the pump curve gives 30 − 0.0066 × 46.1² = 15.97 m.</li>
+</ul>
+
+<h2>Getting back to 40 m³/h</h2>
+<p>At 40 m³/h the pump would give 30 − 0.0066 × 40² = 19.44 m and the system needs 15.03 m. A valve has to burn the 4.41 m difference, which is 22.7 % of the pump head.</p>
+<p>A drive that lowers the speed does it without the valve. By the affinity laws the speed ratio is √((15.03 + 0.0066 × 40²) / 30) = 0.924, about 92 % speed.</p>
+<p>At the same assumed efficiency, the shaft power at 40 m³/h is 2.34 kW with the drive and 3.02 kW with the valve. Real efficiency changes with speed, so this comparison is a first estimate only.</p>
+
+<h2>Where the formulas disagree</h2>
+<p>The pipe alone loses 2.37 m by Darcy-Weisbach. Hazen-Williams with C = 140 gives 2.42 m, and with C = 120 it gives 3.22 m.</p>
+<p>The C-factor you pick moves the answer by a third. Write the formula and the coefficient next to every result.</p>
+
+<h2>Mistakes that AI makes here</h2>
+<ul>
+<li>Uses radius where the equation wants diameter, or leaves out the 4 in the area.</li>
+<li>Takes Q in m³/h straight into a formula that wants m³/s.</li>
+<li>Applies a turbulent friction equation to a laminar flow.</li>
+<li>Quotes a K value or a roughness with no source.</li>
+<li>Reports a duty point without saying where the pump curve came from.</li>
+</ul>
+
+<h2>Checklist for a hydraulic calculation</h2>
+<ol>
+<li>State the fluid, its temperature, density and viscosity.</li>
+<li>List the flow cases: minimum, normal and maximum.</li>
+<li>Give the actual inside diameter and the roughness with its source.</li>
+<li>List every fitting with its K and where the K came from.</li>
+<li>Print the velocity and Re for each case.</li>
+<li>Solve the duty point, and keep the vendor curve next to the result.</li>
+<li>Compare one case with a hand calculation or a second tool.</li>
+</ol>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>Write a Python script using Pint for the head loss of one water line.
+Inputs in one block with units: flow, inside diameter, length,
+roughness, fitting K values, static lift, temperature.
+Use Darcy-Weisbach with the Swamee-Jain friction factor.
+Print velocity, Reynolds number, friction factor and head loss.
+Then find the duty point against a pump curve H = H0 - a*Q^2
+with SciPy brentq, and assert that both curves agree there.
+List every equation and every assumed value.</code></pre>
+<p>Run it with the numbers above. If the friction head is not 3.03 m, read its equation list before anything else.</p>
+
+<h2>Next step</h2>
+<p>Take one water line you know and its pump datasheet. Run the code with your own numbers and compare the duty point with the vendor's. Note 8 does the same for membrane projections.</p>
+</div><div data-l="zh-TW"><h2>這一篇的範圍</h2>
+<p>你有一個流量、一條管路和一台泵浦。你要知道系統需要的揚程，以及泵浦實際送出的流量。</p>
+<p>檔案結構沿用<a href="ai-05-python-units.html">第 5 篇</a>：輸入、計算、檢查、輸出。流量來自<a href="ai-06-mass-balance.html">第 6 篇</a>的平衡。</p>
+
+<h2>公式</h2>
+<ol>
+<li>流速：v = Q / A，A = π D² / 4。</li>
+<li>雷諾數：Re = ρ v D / μ。大約 4,000 以上就是紊流。</li>
+<li>摩擦係數 f，由 Re 與相對粗糙度 ε / D 求得。</li>
+<li>揚程損失，Darcy-Weisbach：h = (f L / D + ΣK) × v² / (2 g)。</li>
+<li>系統揚程：H = 靜揚程 + h。</li>
+<li>軸功率：P = ρ g Q H / η。</li>
+</ol>
+<p>ΣK 是所有管件的總和。每個彎頭、閥和入口都有表列的 K 值。</p>
+<p>f 這裡用 Swamee-Jain 公式：f = 0.25 / [log<sub>10</sub>(ε / (3.7 D) + 5.74 / Re<sup>0.9</sup>)]²。它免去了 Colebrook 方程式需要的疊代。在這個例子裡，它與 Colebrook 的精確解相差 0.5 %。</p>
+<p>Hazen-Williams 是另一個常見公式。它用 C 值，不含黏度，所以只適合室溫附近的水。EPANET 手冊兩者都有列出。</p>
+
+<h2>範例：一條管線和一台泵浦</h2>
+<p>20 °C 的水，40 m³/h，DN100 鋼管長 120 m，靜揚程 12 m。管件 K 值總和與泵浦曲線在這個範例中只是假設值。</p>
+<pre data-notranslate><code>import math
+from pint import UnitRegistry
+from scipy.optimize import brentq
+u = UnitRegistry()
+Q = u.Quantity
+
+# Inputs (illustrative numbers, not from a project)
+design = Q(40, "m**3/hour")      # flow you need
+D = Q(100, "mm")                 # inside diameter (assumed)
+L = Q(120, "m")                  # straight pipe length
+eps = Q(0.045, "mm")             # roughness, commercial steel (textbook value)
+K = 6.5                          # sum of fitting K values (assumed)
+static = Q(12, "m")              # static lift, tank level to outlet
+rho = Q(998, "kg/m**3")          # water at 20 C
+mu = Q(1.0e-3, "Pa*s")           # viscosity at 20 C
+g = Q(9.81, "m/s**2")
+eta = 0.70                       # pump efficiency at the duty point (assumed)
+H0, a = 30.0, 0.0066             # pump curve H = H0 - a*Q^2, H in m, Q in m3/h (assumed)
+
+# Calculation
+def friction_head(q):
+    v = (q / (math.pi * D**2 / 4)).to("m/s")
+    Re = (rho * v * D / mu).to("").magnitude
+    f = 0.25 / math.log10((eps / (3.7 * D)).to("").magnitude + 5.74 / Re**0.9) ** 2
+    h = ((f * (L / D).to("").magnitude + K) * v**2 / (2 * g)).to("m")
+    return v, Re, f, h
+
+def system(q): return static + friction_head(q)[3]
+def pump(q): return Q(H0 - a * q.to("m**3/hour").magnitude ** 2, "m")
+
+v, Re, f, h = friction_head(design)
+H_design = static + h
+qd = Q(brentq(lambda x: (system(Q(x, "m**3/hour")) - pump(Q(x, "m**3/hour"))).magnitude, 1, 100), "m**3/hour")
+Hd = system(qd)
+P_shaft = (rho * g * qd * Hd / eta).to("kW")
+
+# Checks
+assert abs(system(qd) - pump(qd)) &lt; Q(1e-6, "m")
+assert 0.5 &lt; v.magnitude &lt; 3.0        # usual velocity range, my rule of thumb
+assert 4000 &lt; Re                      # turbulent, so the friction equation applies
+
+# Output
+print(f"At {design:.0f~P}: v {v:.2f~P}, Re {Re:,.0f}, f {f:.4f}")
+print(f"Friction {h:.2f~P}, system head {H_design:.2f~P}")
+print(f"Pump delivers {qd:.1f~P} at {Hd:.1f~P}; shaft {P_shaft:.2f~P}")</code></pre>
+<p>輸出如下：</p>
+<pre data-notranslate><code>At 40 m³/h: v 1.41 m/s, Re 141,188, f 0.0194
+Friction 3.03 m, system head 15.03 m
+Pump delivers 46.1 m³/h at 16.0 m; shaft 2.86 kW</code></pre>
+<p>從結果可以讀出四件事：</p>
+<ul>
+<li>流速 1.41 m/s，Re 為 141,188，所以是紊流，摩擦公式適用。</li>
+<li>管子損失 2.37 m，管件 0.66 m。12 m 的靜揚程佔了大部分揚程。</li>
+<li>泵浦實際送出 46.1 m³/h，比你要求的多 15 %。</li>
+<li>手算檢查：摩擦損失與 Q² 成正比，所以 3.03 × (46.1 / 40)² = 4.02 m。再加上 12 得 16.0 m，而泵浦曲線給出 30 − 0.0066 × 46.1² = 15.97 m。</li>
+</ul>
+
+<h2>回到 40 m³/h</h2>
+<p>在 40 m³/h 時泵浦能給 30 − 0.0066 × 40² = 19.44 m，系統只需要 15.03 m。閥門必須消耗 4.41 m 的差額，佔泵浦揚程的 22.7 %。</p>
+<p>用變頻器降低轉速，就不需要閥門。依相似定律，轉速比是 √((15.03 + 0.0066 × 40²) / 30) = 0.924，約 92 % 轉速。</p>
+<p>假設效率相同，40 m³/h 時的軸功率，用變頻器是 2.34 kW，用閥門是 3.02 kW。實際效率會隨轉速改變，所以這個比較只是初步估計。</p>
+
+<h2>公式之間的差異</h2>
+<p>單看管子，Darcy-Weisbach 算出損失 2.37 m。Hazen-Williams 取 C = 140 得 2.42 m，取 C = 120 得 3.22 m。</p>
+<p>你選的 C 值會讓答案差三分之一。每個結果旁邊都要寫明公式和係數。</p>
+
+<h2>AI 在這裡常犯的錯</h2>
+<ul>
+<li>公式要直徑卻用了半徑，或是面積漏掉 4。</li>
+<li>把 m³/h 的 Q 直接代入需要 m³/s 的公式。</li>
+<li>把紊流的摩擦公式用在層流。</li>
+<li>引用 K 值或粗糙度卻沒有出處。</li>
+<li>報告工作點，卻沒說泵浦曲線從哪來。</li>
+</ul>
+
+<h2>水力計算的檢查清單</h2>
+<ol>
+<li>寫明流體、溫度、密度和黏度。</li>
+<li>列出流量情況：最小、正常和最大。</li>
+<li>給出實際內徑，以及粗糙度和它的出處。</li>
+<li>列出每個管件的 K 值和 K 值的出處。</li>
+<li>每種情況都印出流速和 Re。</li>
+<li>解出工作點，並把廠商曲線放在結果旁邊。</li>
+<li>挑一種情況，用手算或第二個工具比對。</li>
+</ol>
+
+<h2>可以當起點的提示詞</h2>
+<pre data-notranslate><code>Write a Python script using Pint for the head loss of one water line.
+Inputs in one block with units: flow, inside diameter, length,
+roughness, fitting K values, static lift, temperature.
+Use Darcy-Weisbach with the Swamee-Jain friction factor.
+Print velocity, Reynolds number, friction factor and head loss.
+Then find the duty point against a pump curve H = H0 - a*Q^2
+with SciPy brentq, and assert that both curves agree there.
+List every equation and every assumed value.</code></pre>
+<p>用上面的數字執行。如果摩擦揚程不是 3.03 m，先讀它列出的公式。</p>
+
+<h2>下一步</h2>
+<p>選一條你熟悉的水管線和它的泵浦資料表。用你自己的數字跑這段程式碼，把工作點和廠商的比對。第 8 篇對薄膜的試算結果做同樣的事。</p>
+</div><div data-l="vi"><h2>Bài này nói về gì</h2>
+<p>Bạn có một lưu lượng, một đường ống và một bơm. Bạn cần biết cột áp hệ thống đòi hỏi và lưu lượng bơm thật sự cấp.</p>
+<p>Bố cục tệp dùng lại của <a href="ai-05-python-units.html">bài 5</a>: đầu vào, tính toán, kiểm tra, đầu ra. Các lưu lượng lấy từ cân bằng ở <a href="ai-06-mass-balance.html">bài 6</a>.</p>
+
+<h2>Các phương trình</h2>
+<ol>
+<li>Vận tốc: v = Q / A, với A = π D² / 4.</li>
+<li>Số Reynolds: Re = ρ v D / μ. Trên khoảng 4,000 là dòng chảy rối.</li>
+<li>Hệ số ma sát f tính từ Re và độ nhám tương đối ε / D.</li>
+<li>Tổn thất cột áp, Darcy-Weisbach: h = (f L / D + ΣK) × v² / (2 g).</li>
+<li>Cột áp hệ thống: H = chênh cao hình học + h.</li>
+<li>Công suất trục: P = ρ g Q H / η.</li>
+</ol>
+<p>Số hạng ΣK cộng tất cả phụ kiện. Mỗi cút, van và cửa vào có một giá trị K trong bảng tra.</p>
+<p>Với f, bài này dùng công thức Swamee-Jain: f = 0.25 / [log<sub>10</sub>(ε / (3.7 D) + 5.74 / Re<sup>0.9</sup>)]². Nó tránh được phép lặp mà phương trình Colebrook cần. Ở đây nó khớp với nghiệm Colebrook chính xác trong phạm vi 0.5 %.</p>
+<p>Hazen-Williams là công thức phổ biến còn lại. Nó dùng hệ số C và không có độ nhớt, nên chỉ hợp với nước ở nhiệt độ gần nhiệt độ phòng. Sổ tay EPANET liệt kê cả hai.</p>
+
+<h2>Ví dụ: một đường ống và một bơm</h2>
+<p>Nước ở 20 °C, 40 m³/h, ống thép DN100 dài 120 m, chênh cao hình học 12 m. Tổng K của phụ kiện và đường đặc tính bơm chỉ là giá trị tạm cho ví dụ.</p>
+<pre data-notranslate><code>import math
+from pint import UnitRegistry
+from scipy.optimize import brentq
+u = UnitRegistry()
+Q = u.Quantity
+
+# Inputs (illustrative numbers, not from a project)
+design = Q(40, "m**3/hour")      # flow you need
+D = Q(100, "mm")                 # inside diameter (assumed)
+L = Q(120, "m")                  # straight pipe length
+eps = Q(0.045, "mm")             # roughness, commercial steel (textbook value)
+K = 6.5                          # sum of fitting K values (assumed)
+static = Q(12, "m")              # static lift, tank level to outlet
+rho = Q(998, "kg/m**3")          # water at 20 C
+mu = Q(1.0e-3, "Pa*s")           # viscosity at 20 C
+g = Q(9.81, "m/s**2")
+eta = 0.70                       # pump efficiency at the duty point (assumed)
+H0, a = 30.0, 0.0066             # pump curve H = H0 - a*Q^2, H in m, Q in m3/h (assumed)
+
+# Calculation
+def friction_head(q):
+    v = (q / (math.pi * D**2 / 4)).to("m/s")
+    Re = (rho * v * D / mu).to("").magnitude
+    f = 0.25 / math.log10((eps / (3.7 * D)).to("").magnitude + 5.74 / Re**0.9) ** 2
+    h = ((f * (L / D).to("").magnitude + K) * v**2 / (2 * g)).to("m")
+    return v, Re, f, h
+
+def system(q): return static + friction_head(q)[3]
+def pump(q): return Q(H0 - a * q.to("m**3/hour").magnitude ** 2, "m")
+
+v, Re, f, h = friction_head(design)
+H_design = static + h
+qd = Q(brentq(lambda x: (system(Q(x, "m**3/hour")) - pump(Q(x, "m**3/hour"))).magnitude, 1, 100), "m**3/hour")
+Hd = system(qd)
+P_shaft = (rho * g * qd * Hd / eta).to("kW")
+
+# Checks
+assert abs(system(qd) - pump(qd)) &lt; Q(1e-6, "m")
+assert 0.5 &lt; v.magnitude &lt; 3.0        # usual velocity range, my rule of thumb
+assert 4000 &lt; Re                      # turbulent, so the friction equation applies
+
+# Output
+print(f"At {design:.0f~P}: v {v:.2f~P}, Re {Re:,.0f}, f {f:.4f}")
+print(f"Friction {h:.2f~P}, system head {H_design:.2f~P}")
+print(f"Pump delivers {qd:.1f~P} at {Hd:.1f~P}; shaft {P_shaft:.2f~P}")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>At 40 m³/h: v 1.41 m/s, Re 141,188, f 0.0194
+Friction 3.03 m, system head 15.03 m
+Pump delivers 46.1 m³/h at 16.0 m; shaft 2.86 kW</code></pre>
+<p>Bốn điều rút ra từ kết quả:</p>
+<ul>
+<li>Vận tốc 1.41 m/s và Re là 141,188, nên dòng chảy rối và công thức ma sát áp dụng được.</li>
+<li>Ống mất 2.37 m và phụ kiện 0.66 m. Chênh cao hình học 12 m chiếm phần lớn cột áp.</li>
+<li>Bơm cấp 46.1 m³/h, nhiều hơn yêu cầu 15 %.</li>
+<li>Kiểm tra nhanh bằng tay: tổn thất ma sát tỷ lệ với Q², nên 3.03 × (46.1 / 40)² = 4.02 m. Cộng 12 được 16.0 m, và đường đặc tính bơm cho 30 − 0.0066 × 46.1² = 15.97 m.</li>
+</ul>
+
+<h2>Đưa về 40 m³/h</h2>
+<p>Ở 40 m³/h bơm sẽ cho 30 − 0.0066 × 40² = 19.44 m còn hệ thống cần 15.03 m. Van phải tiêu hao phần chênh 4.41 m, bằng 22.7 % cột áp bơm.</p>
+<p>Biến tần giảm tốc độ làm được việc này mà không cần van. Theo định luật tương đồng, tỷ số tốc độ là √((15.03 + 0.0066 × 40²) / 30) = 0.924, khoảng 92 % tốc độ.</p>
+<p>Với cùng hiệu suất giả định, công suất trục ở 40 m³/h là 2.34 kW khi dùng biến tần và 3.02 kW khi dùng van. Hiệu suất thực thay đổi theo tốc độ, nên phép so sánh này chỉ là ước tính ban đầu.</p>
+
+<h2>Khi các công thức cho kết quả khác nhau</h2>
+<p>Riêng đường ống mất 2.37 m theo Darcy-Weisbach. Hazen-Williams với C = 140 cho 2.42 m, và với C = 120 cho 3.22 m.</p>
+<p>Hệ số C bạn chọn làm đáp án lệch một phần ba. Ghi công thức và hệ số bên cạnh mọi kết quả.</p>
+
+<h2>Những lỗi AI hay mắc ở đây</h2>
+<ul>
+<li>Dùng bán kính ở chỗ phương trình cần đường kính, hoặc bỏ số 4 trong diện tích.</li>
+<li>Đưa Q theo m³/h thẳng vào công thức cần m³/s.</li>
+<li>Áp công thức ma sát của dòng rối cho dòng chảy tầng.</li>
+<li>Trích giá trị K hoặc độ nhám mà không có nguồn.</li>
+<li>Báo cáo điểm làm việc mà không nói đường đặc tính bơm lấy từ đâu.</li>
+</ul>
+
+<h2>Danh sách kiểm tra cho một phép tính thủy lực</h2>
+<ol>
+<li>Nêu chất lỏng, nhiệt độ, khối lượng riêng và độ nhớt.</li>
+<li>Liệt kê các trường hợp lưu lượng: nhỏ nhất, bình thường và lớn nhất.</li>
+<li>Cho đường kính trong thực tế và độ nhám kèm nguồn.</li>
+<li>Liệt kê từng phụ kiện với K và nguồn của K.</li>
+<li>In vận tốc và Re cho mỗi trường hợp.</li>
+<li>Giải điểm làm việc, và để đường đặc tính của nhà cung cấp cạnh kết quả.</li>
+<li>So sánh một trường hợp với tính tay hoặc một công cụ thứ hai.</li>
+</ol>
+
+<h2>Một lời nhắc để bắt đầu</h2>
+<pre data-notranslate><code>Write a Python script using Pint for the head loss of one water line.
+Inputs in one block with units: flow, inside diameter, length,
+roughness, fitting K values, static lift, temperature.
+Use Darcy-Weisbach with the Swamee-Jain friction factor.
+Print velocity, Reynolds number, friction factor and head loss.
+Then find the duty point against a pump curve H = H0 - a*Q^2
+with SciPy brentq, and assert that both curves agree there.
+List every equation and every assumed value.</code></pre>
+<p>Chạy với các số ở trên. Nếu tổn thất ma sát không phải 3.03 m, hãy đọc danh sách phương trình của nó trước tiên.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Lấy một đường ống nước bạn biết và bảng dữ liệu bơm của nó. Chạy mã với số liệu của bạn và so điểm làm việc với điểm của nhà cung cấp. Bài 8 làm việc tương tự cho kết quả tính toán màng.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 8, not yet published.</span><span data-l="zh-TW">解答在第 8 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 8 (chưa đăng).</span></p><ol data-l="en"><li><b>Velocity and friction.</b> Water at 20 °C (ρ = 998 kg/m³, μ = 1.0 mPa·s) flows at 25 m³/h in a steel pipe of 80 mm inside diameter, roughness 0.045 mm. Find the velocity, the Reynolds number, the friction factor and the friction loss per 100 m of straight pipe.</li><li><b>Power.</b> A pump delivers 60 m³/h at 32 m head with 68 % efficiency. Find the hydraulic power and the shaft power in kW.</li><li><b>Smaller pipe.</b> Repeat the example with an 80 mm inside diameter and everything else unchanged. Find the velocity at 40 m³/h, the system head at 40 m³/h, and the duty point. Say whether the pump still delivers 40 m³/h.</li><li><b>Find the bug.</b> An assistant computes the velocity as <code>v = flow / (pi * D**2)</code>. By what factor is the velocity wrong, and by what factor is the friction loss wrong?</li><li><b>Read the curves.</b> A pump has the curve H = 30 − 0.0066 Q² (H in m, Q in m³/h). The system has 15 m static lift and friction of 0.0040 Q². Find the duty point. The process needs 45 m³/h: does this pump do it?</li><li><b>Open-ended.</b> Ask an AI tool to size a water line for a flow you know. List the five checks from this note you would run on its answer, and say which one you expect to catch the most errors.</li></ol><ol data-l="zh-TW"><li><b>流速與摩擦。</b>20 °C 的水（ρ = 998 kg/m³，μ = 1.0 mPa·s）以 25 m³/h 流過內徑 80 mm、粗糙度 0.045 mm 的鋼管。求流速、雷諾數、摩擦係數，以及每 100 m 直管的摩擦損失。</li><li><b>功率。</b>一台泵浦在 32 m 揚程下送出 60 m³/h，效率 68 %。求水力功率與軸功率（kW）。</li><li><b>較小的管。</b>範例其他條件不變，內徑改為 80 mm。求 40 m³/h 時的流速、40 m³/h 時的系統揚程，以及工作點。說明泵浦是否仍能送出 40 m³/h。</li><li><b>找出錯誤。</b>一個助手把流速算成 <code>v = flow / (pi * D**2)</code>。流速錯了幾倍？摩擦損失又錯了幾倍？</li><li><b>讀曲線。</b>一台泵浦的曲線是 H = 30 − 0.0066 Q²（H 單位 m，Q 單位 m³/h）。系統靜揚程 15 m，摩擦損失為 0.0040 Q²。求工作點。製程需要 45 m³/h：這台泵浦做得到嗎？</li><li><b>開放題。</b>請一個 AI 工具為你知道的流量選定一條水管的尺寸。列出你會對它的答案做的五項檢查（取自本篇），並說明你預期哪一項能抓到最多錯誤。</li></ol><ol data-l="vi"><li><b>Vận tốc và ma sát.</b> Nước ở 20 °C (ρ = 998 kg/m³, μ = 1.0 mPa·s) chảy 25 m³/h trong ống thép đường kính trong 80 mm, độ nhám 0.045 mm. Tìm vận tốc, số Reynolds, hệ số ma sát và tổn thất ma sát trên 100 m ống thẳng.</li><li><b>Công suất.</b> Một bơm cấp 60 m³/h ở cột áp 32 m với hiệu suất 68 %. Tìm công suất thủy lực và công suất trục theo kW.</li><li><b>Ống nhỏ hơn.</b> Lặp lại ví dụ với đường kính trong 80 mm và mọi thứ khác giữ nguyên. Tìm vận tốc ở 40 m³/h, cột áp hệ thống ở 40 m³/h và điểm làm việc. Cho biết bơm còn cấp được 40 m³/h không.</li><li><b>Tìm lỗi.</b> Một trợ lý tính vận tốc là <code>v = flow / (pi * D**2)</code>. Vận tốc sai bao nhiêu lần, và tổn thất ma sát sai bao nhiêu lần?</li><li><b>Đọc các đường đặc tính.</b> Một bơm có đường đặc tính H = 30 − 0.0066 Q² (H tính bằng m, Q bằng m³/h). Hệ thống có chênh cao hình học 15 m và tổn thất ma sát 0.0040 Q². Tìm điểm làm việc. Quy trình cần 45 m³/h: bơm này có đáp ứng được không?</li><li><b>Mở.</b> Nhờ một công cụ AI chọn kích thước một đường ống nước cho lưu lượng bạn biết. Liệt kê năm phép kiểm tra trong bài này mà bạn sẽ chạy trên đáp án của nó, và nói phép nào bạn nghĩ bắt được nhiều lỗi nhất.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://doi.org/10.1061/jyceaj.0004542" rel="noopener" target="_blank">Swamee and Jain (1976), Explicit equations for pipe-flow problems, Journal of the Hydraulics Division, ASCE 102(5), 657-664</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summaries were read (the closed-form friction factor equation, bibliographic details, DOI). The paper is behind a paywall and was not opened. The accuracy range of the equation was not verified. The equation in this note was compared with an exact Colebrook solution by running code: 0.5 % apart for the example.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://pypi.org/project/fluids/" rel="noopener" target="_blank">fluids: Python library for fluid dynamics (Caleb Bell), PyPI</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed version 1.3.1 and called fluids.friction.Colebrook to check the Swamee-Jain value (0.01926 against 0.01935). Licence read from the installed package metadata: MIT. The documentation host was not reachable from the build environment, so the docs were known only from a search summary.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html" rel="noopener" target="_blank">SciPy: scipy.optimize.brentq (reference page)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed SciPy 1.18.1 and ran brentq for the duty point. Licence text in the package metadata begins with a BSD-style notice; bundled libraries carry their own licences. The reference page itself was not opened because the host is not reachable from the build environment.</small></li><li><span class="k official"><span data-l="en">Official docs</span><span data-l="zh-TW">官方文件</span><span data-l="vi">Tài liệu chính thức</span></span> <a href="https://www.epa.gov/system/files/documents/2021-07/epanet_users_manual_2.2.0-1.pdf" rel="noopener" target="_blank">EPANET 2.2 User Manual (US EPA)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read (three head loss formulas: Hazen-Williams, Darcy-Weisbach and Chezy-Manning, with Hazen-Williams as the default). The PDF was not opened because the host is not reachable from the build environment. The C-factor comparison in this note is my own calculation with assumed C values.</small></li></ul><p class="pager"><a href="ai-06-mass-balance.html">← <span data-l="en">Note 6: previous</span><span data-l="zh-TW">第 6 篇：上一篇</span><span data-l="vi">Bài 6: bài trước</span></a><span class="off"><span data-l="en">Note 8: pending</span><span data-l="zh-TW">第 8 篇：待發布</span><span data-l="vi">Bài 8: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-7" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
