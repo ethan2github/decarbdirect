@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 13 of 24</span><span data-l="zh-TW">第 13 篇，共 24 篇</span><span data-l="vi">Bài 13 / 24</span></p><h1><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></h1><p class="lead"><span data-l="en">AI reads text on a drawing far better than it reads lines. Take the tags out of the file as data, check them with code, and keep the connections for your own eyes. Includes the answers to note 12.</span><span data-l="zh-TW">AI 讀圖面上的文字，遠比讀線條準確。把標籤當成資料從檔案取出，用程式碼檢查，連線則留給自己的眼睛。內含第 12 篇的解答。</span><span data-l="vi">AI đọc chữ trên bản vẽ chính xác hơn nhiều so với đọc đường nét. Hãy lấy tag ra khỏi tệp dưới dạng dữ liệu, kiểm tra bằng mã, và giữ phần đấu nối cho mắt của bạn. Có đáp án của bài 12.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><a href="ai-05-python-units.html"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></a></li><li><a href="ai-06-mass-balance.html"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></a></li><li><a href="ai-07-hydraulics.html"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></a></li><li><a href="ai-08-membrane-projections.html"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></a></li><li><a href="ai-09-watertap-idaes.html"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></a></li><li><a href="ai-10-qsdsan-biology.html"><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></a></li><li><a href="ai-11-networks-stormwater.html"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></a></li><li><a href="ai-12-process-simulators.html"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></a></li><li><strong><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></strong></li><li><span class="off"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>The vendor of one model says its spatial reasoning is limited and its counts of small objects are approximate.</li>
+<li>So take the tags out of the DXF or PDF as text, and check them with code.</li>
+<li>A 28-line script finds wrong formats, repeated tags and mismatches with the equipment list.</li>
+<li>Connections, flow direction and valve positions stay with you.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>某個模型的供應商自己說，它的空間推理有限，對小物件的計數也只是近似值。</li>
+<li>所以要把標籤當成文字從 DXF 或 PDF 取出，再用程式碼檢查。</li>
+<li>一支 28 行的程式可以找出格式錯誤、重複的標籤，以及與設備清單不符之處。</li>
+<li>連線、流向與閥位仍然由你負責。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>Nhà cung cấp của một mô hình tự nói rằng khả năng suy luận không gian của nó còn hạn chế và số đếm các vật nhỏ chỉ là gần đúng.</li>
+<li>Vì vậy hãy lấy tag ra khỏi DXF hoặc PDF dưới dạng văn bản, rồi kiểm tra bằng mã.</li>
+<li>Một đoạn mã 28 dòng tìm ra định dạng sai, tag bị lặp và chỗ không khớp với danh sách thiết bị.</li>
+<li>Đấu nối, chiều dòng chảy và vị trí van vẫn là việc của bạn.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-12-process-simulators.html"><span data-l="en">note 12</span><span data-l="zh-TW">第 12 篇</span><span data-l="vi">bài 12</span></a></h2><div data-l="en">
+<p>All numbers below were recomputed in Python with the formulas of note 12.</p>
+<ol>
+<li><b>Air ratio.</b> The least air is 0.95 / 0.000680 = <b>1,397 m³/m³</b>.
+<ul>
+<li>At 2,500 m³/m³, S = 0.000680 × 2,500 = 1.70. The removal factor is 1 / (1 − 0.95) = 20.</li>
+<li>Kremser gives N = ln(20 × (1 − 1/1.7) + 1/1.7) / ln 1.7 = <b>4.10 theoretical stages</b>.</li>
+<li>Build 5 whole stages. Four stages remove 94.7 % and five remove 97.0 %.</li>
+</ul></li>
+<li><b>pH.</b> The free share at pH 10 is 1 / (1 + 10<sup>−0.75</sup>) = <b>0.849</b>.
+<ul>
+<li>H<sub>eff</sub> = 0.849 × 0.000684 = 0.000581.</li>
+<li>The least air for 90 % is 0.9 / 0.000581 = <b>1,550 m³/m³</b>. That is 17 % more than the 1,324 at pH 11.5.</li>
+</ul></li>
+<li><b>Cold water.</b> 2,681 / 1,324 = <b>2.02</b>. The water at 10 °C needs about twice the air.</li>
+<li><b>Find the bug.</b> 0.9 / 0.59 = <b>1.53 m³/m³</b>.
+<ul>
+<li>The 0.59 is a solubility in mol/(m³ Pa). It went into the formula as if it were the dimensionless gas to water ratio.</li>
+<li>The right answer is 1,324 m³/m³, so the bug makes the air about 870 times too small.</li>
+<li>A tower built on 1.53 m³/m³ would take almost no ammonia out.</li>
+</ul></li>
+<li><b>Evaporation.</b> Dry air is 3,000 × 1.17 = 3,510 kg per m³ of water.
+<ul>
+<li>The humidity ratio at 25 °C and 50 % RH is 0.01000 kg/kg. Saturated at 19.9 °C it is 0.01454 kg/kg.</li>
+<li>The air picks up 3,510 × (0.01454 − 0.01000) = <b>15.9 kg of water per m³</b>, which is 1.6 % of the flow.</li>
+<li>Note 12 said about 15.8. That figure used the unrounded outlet temperature of 19.85 °C.</li>
+</ul></li>
+<li><b>Open-ended.</b> No single answer. A reasonable list:
+<ul>
+<li>The feed: flow, temperature, composition, pH and units.</li>
+<li>The property package, and whether it suits a non-ideal solvent such as IPA.</li>
+<li>Mass closure for the solvent, and the outlet temperature against an energy balance.</li>
+<li>Your own hand value of the least air. The vendor's flow should be above it.</li>
+<li>One input changed, to see that the result moves the way the hand model says.</li>
+</ul></li>
+</ol>
+</div><div data-l="zh-TW">
+<p>以下所有數字都用第 12 篇的公式在 Python 中重算過。</p>
+<ol>
+<li><b>空氣比。</b>最少空氣量是 0.95 / 0.000680 = <b>1,397 m³/m³</b>。
+<ul>
+<li>在 2,500 m³/m³ 時，S = 0.000680 × 2,500 = 1.70。去除係數是 1 / (1 − 0.95) = 20。</li>
+<li>Kremser 公式得 N = ln(20 × (1 − 1/1.7) + 1/1.7) / ln 1.7 = <b>4.10 個理論級</b>。</li>
+<li>實際建 5 個整級。4 級去除 94.7 %，5 級去除 97.0 %。</li>
+</ul></li>
+<li><b>pH。</b>pH 10 時的游離比例是 1 / (1 + 10<sup>−0.75</sup>) = <b>0.849</b>。
+<ul>
+<li>H<sub>eff</sub> = 0.849 × 0.000684 = 0.000581。</li>
+<li>去除 90 % 的最少空氣量是 0.9 / 0.000581 = <b>1,550 m³/m³</b>。比 pH 11.5 的 1,324 多 17 %。</li>
+</ul></li>
+<li><b>冷水。</b>2,681 / 1,324 = <b>2.02</b>。10 °C 的水需要約兩倍的空氣。</li>
+<li><b>找出錯誤。</b>0.9 / 0.59 = <b>1.53 m³/m³</b>。
+<ul>
+<li>0.59 是以 mol/(m³ Pa) 表示的溶解度，卻被當成無因次的氣水比代入公式。</li>
+<li>正確答案是 1,324 m³/m³，所以這個錯誤讓空氣量小了約 870 倍。</li>
+<li>按 1.53 m³/m³ 蓋出來的塔，幾乎帶不走氨。</li>
+</ul></li>
+<li><b>蒸發。</b>每 m³ 水對應的乾空氣是 3,000 × 1.17 = 3,510 kg。
+<ul>
+<li>25 °C、相對濕度 50 % 時的濕度比是 0.01000 kg/kg。19.9 °C 飽和時是 0.01454 kg/kg。</li>
+<li>空氣帶走 3,510 × (0.01454 − 0.01000) = <b>每 m³ 水 15.9 kg</b>，占流量的 1.6 %。</li>
+<li>第 12 篇寫的是約 15.8，那個數字用的是未四捨五入的出口溫度 19.85 °C。</li>
+</ul></li>
+<li><b>開放題。</b>沒有唯一答案。合理的清單如下：
+<ul>
+<li>進料：流量、溫度、組成、pH 與單位。</li>
+<li>物性套件，以及它是否適用於 IPA 這類非理想溶劑。</li>
+<li>溶劑的質量是否閉合，以及出口溫度與能量平衡是否吻合。</li>
+<li>你自己算的最少空氣量。廠商的風量應該高於它。</li>
+<li>改變一個輸入，看結果是否如手算模型所示的方向移動。</li>
+</ul></li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi con số dưới đây đều được tính lại bằng Python với các công thức của bài 12.</p>
+<ol>
+<li><b>Tỷ lệ khí.</b> Lượng khí tối thiểu là 0.95 / 0.000680 = <b>1,397 m³/m³</b>.
+<ul>
+<li>Ở 2,500 m³/m³, S = 0.000680 × 2,500 = 1.70. Hệ số loại bỏ là 1 / (1 − 0.95) = 20.</li>
+<li>Công thức Kremser cho N = ln(20 × (1 − 1/1.7) + 1/1.7) / ln 1.7 = <b>4.10 bậc lý thuyết</b>.</li>
+<li>Xây 5 bậc nguyên. 4 bậc loại bỏ 94.7 % và 5 bậc loại bỏ 97.0 %.</li>
+</ul></li>
+<li><b>pH.</b> Tỷ lệ tự do ở pH 10 là 1 / (1 + 10<sup>−0.75</sup>) = <b>0.849</b>.
+<ul>
+<li>H<sub>eff</sub> = 0.849 × 0.000684 = 0.000581.</li>
+<li>Lượng khí tối thiểu cho 90 % là 0.9 / 0.000581 = <b>1,550 m³/m³</b>. Nhiều hơn 17 % so với 1,324 ở pH 11.5.</li>
+</ul></li>
+<li><b>Nước lạnh.</b> 2,681 / 1,324 = <b>2.02</b>. Nước ở 10 °C cần khoảng gấp đôi lượng khí.</li>
+<li><b>Tìm lỗi.</b> 0.9 / 0.59 = <b>1.53 m³/m³</b>.
+<ul>
+<li>Số 0.59 là độ hòa tan tính bằng mol/(m³ Pa). Nó bị đưa vào công thức như thể là tỷ lệ khí trên nước không thứ nguyên.</li>
+<li>Đáp án đúng là 1,324 m³/m³, nên lỗi này làm lượng khí nhỏ hơn khoảng 870 lần.</li>
+<li>Một tháp xây theo 1.53 m³/m³ gần như không lấy được amoniac ra.</li>
+</ul></li>
+<li><b>Bay hơi.</b> Lượng không khí khô trên mỗi m³ nước là 3,000 × 1.17 = 3,510 kg.
+<ul>
+<li>Độ ẩm tuyệt đối ở 25 °C và độ ẩm 50 % là 0.01000 kg/kg. Bão hòa ở 19.9 °C là 0.01454 kg/kg.</li>
+<li>Không khí mang đi 3,510 × (0.01454 − 0.01000) = <b>15.9 kg nước trên mỗi m³</b>, tức 1.6 % lưu lượng.</li>
+<li>Bài 12 ghi khoảng 15.8. Con số đó dùng nhiệt độ ra chưa làm tròn là 19.85 °C.</li>
+</ul></li>
+<li><b>Câu mở.</b> Không có đáp án duy nhất. Một danh sách hợp lý:
+<ul>
+<li>Dòng vào: lưu lượng, nhiệt độ, thành phần, pH và đơn vị.</li>
+<li>Gói tính chất, và nó có phù hợp với dung môi không lý tưởng như IPA hay không.</li>
+<li>Cân bằng khối lượng của dung môi, và nhiệt độ ra so với cân bằng năng lượng.</li>
+<li>Giá trị khí tối thiểu bạn tự tính tay. Lưu lượng khí của nhà cung cấp phải cao hơn nó.</li>
+<li>Đổi một đầu vào, để xem kết quả có di chuyển đúng hướng mà mô hình tính tay cho biết không.</li>
+</ul></li>
+</ol>
+</div></section><div data-l="en"><h2>What this note covers</h2>
+<p>Note 3 gave you habits for checking an answer. This note applies them to a drawing.</p>
+<p>The example is a tag check on a made-up drawing of ten tags. No client data is in it.</p>
+
+<h2>What AI can read from a drawing</h2>
+<ul>
+<li>Anthropic's vision guide lists limits. Accuracy drops with low-quality, rotated or very small images.</li>
+<li>The same guide says spatial reasoning is limited and counts of many small objects are approximate.</li>
+<li>A P&amp;ID has thin lines, small text and many repeated symbols. That is the case the guide warns about.</li>
+<li>My view, not tested here: a tag in clear type is read well, and the line it belongs to is read wrongly more often.</li>
+</ul>
+<p>I did not send a real P&amp;ID to a model in this session. The guide's wording comes from a search summary, because the site was not reachable.</p>
+
+<h2>Three ways into a drawing</h2>
+<ol>
+<li>Send the image or PDF page to the model. This is the quickest and the least reliable for connections.</li>
+<li>Read the file. A DXF holds text as strings, and a PDF exported from CAD usually does too. A library returns each tag exactly as typed.</li>
+<li>Use the data the CAD already holds. DEXPI is a neutral exchange format for P&amp;IDs. Its summary says it covers the graphics, the topology and the attributes of components.</li>
+</ol>
+
+<h2>The tools</h2>
+<ul>
+<li>ezdxf: a Python package that reads and writes DXF files. The package metadata I installed lists the MIT licence.</li>
+<li>pyDEXPI: a Python package that loads a DEXPI Proteus XML export into classes. Its metadata lists AGPL-3.0.</li>
+<li>DEXPI: the exchange specification. The OPC Foundation publishes a companion specification that maps it onto OPC UA.</li>
+<li>Digitize-PID (TCS Research, arXiv 2109.03794): a pipeline that detects pipes, symbols and text in scanned P&amp;IDs and checks the result against domain knowledge.</li>
+<li>ISA-5.1: the paid standard for instrument symbols and tag identification. The 2024 edition is titled Instrumentation and Control Symbols and Identification.</li>
+</ul>
+<p>I ran ezdxf here. I downloaded pyDEXPI and read its metadata without running it. For DEXPI, Digitize-PID, the vision guide and ISA-5.1 I read search summaries only.</p>
+
+<h2>Example: a tag check by code</h2>
+<p>The script below writes a small DXF, reads it back, and compares the tags with a list. The list is made up.</p>
+<pre data-notranslate><code>import re
+import ezdxf
+
+# 1. Build a small test drawing. In real work you open the DXF your CAD tool exports.
+doc = ezdxf.new("R2010")
+msp = doc.modelspace()
+tags = ["P-101", "P-102", "T-101", "FIT-101", "PIT-101", "PIT-101", "FCV-102", "XV-103", "LT-101", "PSV-1O1"]
+for i, t in enumerate(tags):
+    msp.add_text(t, dxfattribs={"insert": (10 * i, 0), "height": 2.5})
+doc.saveas("demo.dxf")
+
+# 2. Read it back and pull every text string.
+doc = ezdxf.readfile("demo.dxf")
+found = [e.dxf.text for e in doc.modelspace().query("TEXT")]
+
+# 3. The equipment and instrument list the drawing should match (made-up data).
+listed = {"P-101", "P-102", "T-101", "FIT-101", "PIT-101", "FCV-102", "XV-103", "LT-101", "LT-102", "PSV-101"}
+
+tag_re = re.compile(r"^[A-Z]{1,4}-\d{1,4}$")
+bad_format = [t for t in found if not tag_re.match(t)]
+dups = sorted({t for t in found if found.count(t) > 1})
+not_listed = sorted(set(found) - listed)
+not_drawn = sorted(listed - set(found))
+print("tags read:", len(found))
+print("format fails:", bad_format)
+print("repeated:", dups)
+print("on drawing, not in list:", not_listed)
+print("in list, not on drawing:", not_drawn)</code></pre>
+<p>It printed:</p>
+<pre data-notranslate><code>tags read: 10
+format fails: ['PSV-1O1']
+repeated: ['PIT-101']
+on drawing, not in list: ['PSV-1O1']
+in list, not on drawing: ['LT-102', 'PSV-101']</code></pre>
+<ul>
+<li>PSV-1O1 has the letter O where a zero belongs. The format rule catches it. Eyes often skip it.</li>
+<li>PIT-101 appears twice. It may be one instrument labelled twice, or a copy error. The script cannot tell which.</li>
+<li>LT-102 is in the list and not on the drawing. Either the drawing lacks it or the list is ahead. Ask the drafter.</li>
+<li>PSV-1O1 and PSV-101 are one fault that shows up in two lines of output.</li>
+</ul>
+<p>Four lines of output gave three faults. The run takes under a second.</p>
+
+<h2>What the script cannot see</h2>
+<ul>
+<li>Two valid tags swapped, such as P-101 and P-102. Both are in the list.</li>
+<li>Whether FIT-101 sits on the line it measures.</li>
+<li>Line size, valve position and flow direction.</li>
+<li>A file with no text. A scan holds no strings, and a DXF with exploded text returns none.</li>
+</ul>
+<p>So look at the first line of output. If it says 0 tags read, the file has no text. That does not mean the drawing is clean.</p>
+
+<h2>Review checklist</h2>
+<ol>
+<li>Get the best source you can: DEXPI, then DXF, then a PDF with a text layer, then a scan.</li>
+<li>Read the tags as strings and count them.</li>
+<li>Run the format, repeat and list checks.</li>
+<li>Ask the model to explain each finding and to draft the query to the drafter.</li>
+<li>Trace one line per unit by eye, from source to destination.</li>
+<li>Write the result in a table with the drawing revision and the date.</li>
+</ol>
+
+<h2>Datasheet extraction</h2>
+<ul>
+<li>Ask for one row per value: item, parameter, value, unit and page.</li>
+<li>Check every value that sizes equipment against the page. A sample is not enough.</li>
+<li>Keep the page number, so each check takes seconds.</li>
+<li>Check the unit before the number.</li>
+</ul>
+<p>I did not run an extraction in this session. This list is my working practice.</p>
+<p>Client drawings are usually confidential. <a href="ai-04-own-documents.html">Note 4</a> covers what to strip and where to run the model.</p>
+
+<h2>Mistakes to expect</h2>
+<p>These come from background knowledge and not from a source.</p>
+<ul>
+<li>Tag text in CAD often sits in block attributes. A query for TEXT alone finds none of it.</li>
+<li>A tag can be split into two strings, such as FIT and -101.</li>
+<li>A letter O for a zero, or a letter I for a one.</li>
+<li>The same tag on two sheets can be correct, for an instrument drawn on both. Treat a repeat as a question.</li>
+<li>A regex that checks the shape of a tag does not check its letters. The letter table is in ISA-5.1.</li>
+</ul>
+
+<h2>Open and licensed tools</h2>
+<p>ezdxf and pyDEXPI are free and their source is public. The AGPL licence on pyDEXPI has conditions if you offer it as a service, so read it before you build on it.</p>
+<p>ISA-5.1 is a paid standard. Commercial P&amp;ID software has its own checks. I did not open any of it, so I say nothing about what it does.</p>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>Write a Python script that uses ezdxf. It reads the DXF file named on the command line and collects every TEXT and MTEXT string.
+Keep the strings that look like tags: one to four capital letters, a hyphen, and one to four digits.
+First print how many strings it read in total. Then print the tags that repeat, the strings that nearly match
+(a letter O or I where a digit should be), the tags on the drawing that are not in tags.csv, and the tags in tags.csv that are not on the drawing.
+Show me each rule, and keep the script short enough for me to read in one go.</code></pre>
+<p>Run its script on the demo file from the example. If it reads 10 strings and flags PSV-1O1, its rules work.</p>
+
+<h2>Next step</h2>
+<p>Export one P&amp;ID sheet of your own as DXF, with no client data, and run the script. Look at the count on the first line before anything else. Note 14 moves to tables: <a href="ai-14-lists-boq-quotes.html">equipment lists, BOQ and vendor quote comparison</a>.</p>
+</div><div data-l="zh-TW"><h2>本篇內容</h2>
+<p>第 3 篇給了你檢查答案的習慣。本篇把它們用在圖面上。</p>
+<p>範例是對一張虛構圖面的 10 個標籤做檢查。裡面沒有任何客戶資料。</p>
+
+<h2>AI 能從圖面讀出什麼</h2>
+<ul>
+<li>Anthropic 的視覺指南列出了限制。影像品質差、旋轉或非常小時，準確度會下降。</li>
+<li>同一份指南說，空間推理能力有限，對大量小物件的計數也只是近似值。</li>
+<li>P&amp;ID 有細線、小字和大量重複的符號。這正是指南警告的情況。</li>
+<li>我的看法，這裡沒有測試過：清晰字體的標籤讀得不錯，而它所屬的那條線則比較常讀錯。</li>
+</ul>
+<p>我在這次作業中沒有把真實的 P&amp;ID 送給模型。指南的措辭來自搜尋摘要，因為網站當時連不上。</p>
+
+<h2>進入圖面的三種方式</h2>
+<ol>
+<li>把影像或 PDF 頁面送給模型。這最快，但對連線最不可靠。</li>
+<li>讀檔案。DXF 以字串保存文字，從 CAD 輸出的 PDF 通常也是。函式庫會把每個標籤原樣傳回。</li>
+<li>使用 CAD 已經有的資料。DEXPI 是 P&amp;ID 的中立交換格式。它的摘要說涵蓋圖形、拓撲與元件屬性。</li>
+</ol>
+
+<h2>工具</h2>
+<ul>
+<li>ezdxf：讀寫 DXF 檔的 Python 套件。我安裝的套件中繼資料列出 MIT 授權。</li>
+<li>pyDEXPI：把 DEXPI Proteus XML 匯出檔載入成類別的 Python 套件。它的中繼資料列出 AGPL-3.0。</li>
+<li>DEXPI：交換規格。OPC Foundation 發布了一份把它對應到 OPC UA 的配套規格。</li>
+<li>Digitize-PID（TCS Research，arXiv 2109.03794）：一條流程，偵測掃描 P&amp;ID 中的管線、符號與文字，並用領域知識檢查結果。</li>
+<li>ISA-5.1：儀器符號與標籤識別的付費標準。2024 版的標題是 Instrumentation and Control Symbols and Identification。</li>
+</ul>
+<p>我在這裡執行了 ezdxf。pyDEXPI 我下載後讀了它的中繼資料，沒有執行。DEXPI、Digitize-PID、視覺指南與 ISA-5.1 我只讀了搜尋摘要。</p>
+
+<h2>範例：用程式碼檢查標籤</h2>
+<p>下面的程式會寫出一個小 DXF，再讀回來，把標籤與一份清單比對。清單是虛構的。</p>
+<pre data-notranslate><code>import re
+import ezdxf
+
+# 1. Build a small test drawing. In real work you open the DXF your CAD tool exports.
+doc = ezdxf.new("R2010")
+msp = doc.modelspace()
+tags = ["P-101", "P-102", "T-101", "FIT-101", "PIT-101", "PIT-101", "FCV-102", "XV-103", "LT-101", "PSV-1O1"]
+for i, t in enumerate(tags):
+    msp.add_text(t, dxfattribs={"insert": (10 * i, 0), "height": 2.5})
+doc.saveas("demo.dxf")
+
+# 2. Read it back and pull every text string.
+doc = ezdxf.readfile("demo.dxf")
+found = [e.dxf.text for e in doc.modelspace().query("TEXT")]
+
+# 3. The equipment and instrument list the drawing should match (made-up data).
+listed = {"P-101", "P-102", "T-101", "FIT-101", "PIT-101", "FCV-102", "XV-103", "LT-101", "LT-102", "PSV-101"}
+
+tag_re = re.compile(r"^[A-Z]{1,4}-\d{1,4}$")
+bad_format = [t for t in found if not tag_re.match(t)]
+dups = sorted({t for t in found if found.count(t) > 1})
+not_listed = sorted(set(found) - listed)
+not_drawn = sorted(listed - set(found))
+print("tags read:", len(found))
+print("format fails:", bad_format)
+print("repeated:", dups)
+print("on drawing, not in list:", not_listed)
+print("in list, not on drawing:", not_drawn)</code></pre>
+<p>它印出：</p>
+<pre data-notranslate><code>tags read: 10
+format fails: ['PSV-1O1']
+repeated: ['PIT-101']
+on drawing, not in list: ['PSV-1O1']
+in list, not on drawing: ['LT-102', 'PSV-101']</code></pre>
+<ul>
+<li>PSV-1O1 在該是零的地方用了字母 O。格式規則抓得到它，眼睛常常會略過。</li>
+<li>PIT-101 出現了兩次。可能是一台儀器標了兩次，也可能是複製錯誤。程式無法分辨。</li>
+<li>LT-102 在清單裡，圖面上沒有。不是圖面漏畫，就是清單走在前面。去問繪圖人員。</li>
+<li>PSV-1O1 與 PSV-101 是同一個錯誤，在兩行輸出中各出現一次。</li>
+</ul>
+<p>四行輸出找出三個錯誤。執行時間不到 1 秒。</p>
+
+<h2>程式看不到的東西</h2>
+<ul>
+<li>兩個有效標籤對調，例如 P-101 與 P-102。兩者都在清單裡。</li>
+<li>FIT-101 是否真的裝在它所量測的管線上。</li>
+<li>管徑、閥位與流向。</li>
+<li>沒有文字的檔案。掃描檔沒有字串，文字被炸開的 DXF 也讀不到。</li>
+</ul>
+<p>所以先看輸出的第一行。如果寫著讀到 0 個標籤，就表示檔案裡沒有文字。這不代表圖面沒有問題。</p>
+
+<h2>審查檢核表</h2>
+<ol>
+<li>取得你能拿到的最好來源：DEXPI，其次是 DXF，其次是有文字層的 PDF，最後才是掃描檔。</li>
+<li>把標籤當字串讀出來並計數。</li>
+<li>執行格式、重複與清單比對檢查。</li>
+<li>請模型解釋每一項發現，並草擬給繪圖人員的查詢。</li>
+<li>每個單元用眼睛追一條管線，從來源追到目的地。</li>
+<li>把結果寫成表格，附上圖面版次與日期。</li>
+</ol>
+
+<h2>型錄資料擷取</h2>
+<ul>
+<li>要求每個值一列：項目、參數、數值、單位與頁碼。</li>
+<li>凡是決定設備大小的值，都要逐一對照頁面。抽查不夠。</li>
+<li>保留頁碼，讓每次檢查只要幾秒。</li>
+<li>先檢查單位，再檢查數字。</li>
+</ul>
+<p>我在這次作業中沒有執行擷取。這份清單是我自己的工作做法。</p>
+<p>客戶的圖面通常是機密。<a href="ai-04-own-documents.html">第 4 篇</a>說明要刪掉什麼，以及在哪裡執行模型。</p>
+
+<h2>預期會犯的錯</h2>
+<p>這些來自背景知識，不是來自某個資料來源。</p>
+<ul>
+<li>CAD 裡的標籤文字常放在區塊屬性中。只查 TEXT 會一個都找不到。</li>
+<li>一個標籤可能被拆成兩個字串，例如 FIT 和 -101。</li>
+<li>用字母 O 代替零，或用字母 I 代替一。</li>
+<li>同一個標籤出現在兩張圖上可能是正確的，例如兩張圖都畫了該儀器。把重複當成一個問題來問。</li>
+<li>檢查標籤形狀的正規表示式，不會檢查它的字母。字母表在 ISA-5.1 裡。</li>
+</ul>
+
+<h2>開源與授權工具</h2>
+<p>ezdxf 與 pyDEXPI 免費，原始碼公開。pyDEXPI 的 AGPL 授權在你把它當成服務提供時有條件，所以在它上面開發之前先讀過。</p>
+<p>ISA-5.1 是付費標準。商用 P&amp;ID 軟體有自己的檢查功能。我沒有打開任何一套，所以不評論它們的功能。</p>
+
+<h2>起手的提示詞</h2>
+<pre data-notranslate><code>Write a Python script that uses ezdxf. It reads the DXF file named on the command line and collects every TEXT and MTEXT string.
+Keep the strings that look like tags: one to four capital letters, a hyphen, and one to four digits.
+First print how many strings it read in total. Then print the tags that repeat, the strings that nearly match
+(a letter O or I where a digit should be), the tags on the drawing that are not in tags.csv, and the tags in tags.csv that are not on the drawing.
+Show me each rule, and keep the script short enough for me to read in one go.</code></pre>
+<p>用範例中的示範檔執行它給的程式。如果它讀到 10 個字串，並標出 PSV-1O1，代表它的規則有效。</p>
+
+<h2>下一步</h2>
+<p>把你自己的一張 P&amp;ID 輸出成 DXF，不含客戶資料，然後執行程式。先看第一行的計數。第 14 篇轉向表格：<a href="ai-14-lists-boq-quotes.html">設備清單、BOQ 與廠商報價比較</a>。</p>
+</div><div data-l="vi"><h2>Bài này nói về gì</h2>
+<p>Bài 3 cho bạn các thói quen để kiểm tra một câu trả lời. Bài này áp dụng chúng vào một bản vẽ.</p>
+<p>Ví dụ là kiểm tra 10 tag trên một bản vẽ tự nghĩ ra. Không có dữ liệu khách hàng trong đó.</p>
+
+<h2>AI đọc được gì từ bản vẽ</h2>
+<ul>
+<li>Hướng dẫn về thị giác của Anthropic nêu các giới hạn. Độ chính xác giảm với ảnh chất lượng thấp, bị xoay hoặc rất nhỏ.</li>
+<li>Cùng hướng dẫn đó nói rằng suy luận không gian còn hạn chế và số đếm nhiều vật nhỏ chỉ là gần đúng.</li>
+<li>P&amp;ID có nét mảnh, chữ nhỏ và nhiều ký hiệu lặp lại. Đó chính là trường hợp hướng dẫn cảnh báo.</li>
+<li>Quan điểm của tôi, chưa kiểm tra ở đây: tag in rõ được đọc khá tốt, còn đường ống mà nó thuộc về thì hay bị đọc sai hơn.</li>
+</ul>
+<p>Tôi đã không gửi một P&amp;ID thật cho mô hình trong phiên này. Lời trong hướng dẫn lấy từ bản tóm tắt tìm kiếm, vì trang web không truy cập được.</p>
+
+<h2>Ba cách vào một bản vẽ</h2>
+<ol>
+<li>Gửi ảnh hoặc trang PDF cho mô hình. Nhanh nhất, nhưng kém tin cậy nhất với phần đấu nối.</li>
+<li>Đọc tệp. DXF lưu chữ dưới dạng chuỗi, và PDF xuất từ CAD thường cũng vậy. Thư viện trả về từng tag đúng như đã gõ.</li>
+<li>Dùng dữ liệu mà CAD đã có. DEXPI là định dạng trao đổi trung lập cho P&amp;ID. Bản tóm tắt nói nó bao gồm đồ họa, cấu trúc nối và thuộc tính của thành phần.</li>
+</ol>
+
+<h2>Các công cụ</h2>
+<ul>
+<li>ezdxf: gói Python đọc và ghi tệp DXF. Siêu dữ liệu của gói tôi cài ghi giấy phép MIT.</li>
+<li>pyDEXPI: gói Python nạp tệp xuất DEXPI Proteus XML thành các lớp. Siêu dữ liệu của nó ghi AGPL-3.0.</li>
+<li>DEXPI: đặc tả trao đổi. OPC Foundation công bố một đặc tả đi kèm ánh xạ nó sang OPC UA.</li>
+<li>Digitize-PID (TCS Research, arXiv 2109.03794): một quy trình phát hiện đường ống, ký hiệu và chữ trong P&amp;ID quét, rồi kiểm tra kết quả bằng kiến thức chuyên ngành.</li>
+<li>ISA-5.1: tiêu chuẩn trả phí về ký hiệu thiết bị đo và nhận dạng tag. Bản 2024 có tên Instrumentation and Control Symbols and Identification.</li>
+</ul>
+<p>Tôi đã chạy ezdxf ở đây. Tôi đã tải pyDEXPI và đọc siêu dữ liệu của nó mà không chạy. Với DEXPI, Digitize-PID, hướng dẫn thị giác và ISA-5.1, tôi chỉ đọc bản tóm tắt tìm kiếm.</p>
+
+<h2>Ví dụ: kiểm tra tag bằng mã</h2>
+<p>Đoạn mã dưới đây ghi một DXF nhỏ, đọc lại, rồi so tag với một danh sách. Danh sách này là tự nghĩ ra.</p>
+<pre data-notranslate><code>import re
+import ezdxf
+
+# 1. Build a small test drawing. In real work you open the DXF your CAD tool exports.
+doc = ezdxf.new("R2010")
+msp = doc.modelspace()
+tags = ["P-101", "P-102", "T-101", "FIT-101", "PIT-101", "PIT-101", "FCV-102", "XV-103", "LT-101", "PSV-1O1"]
+for i, t in enumerate(tags):
+    msp.add_text(t, dxfattribs={"insert": (10 * i, 0), "height": 2.5})
+doc.saveas("demo.dxf")
+
+# 2. Read it back and pull every text string.
+doc = ezdxf.readfile("demo.dxf")
+found = [e.dxf.text for e in doc.modelspace().query("TEXT")]
+
+# 3. The equipment and instrument list the drawing should match (made-up data).
+listed = {"P-101", "P-102", "T-101", "FIT-101", "PIT-101", "FCV-102", "XV-103", "LT-101", "LT-102", "PSV-101"}
+
+tag_re = re.compile(r"^[A-Z]{1,4}-\d{1,4}$")
+bad_format = [t for t in found if not tag_re.match(t)]
+dups = sorted({t for t in found if found.count(t) > 1})
+not_listed = sorted(set(found) - listed)
+not_drawn = sorted(listed - set(found))
+print("tags read:", len(found))
+print("format fails:", bad_format)
+print("repeated:", dups)
+print("on drawing, not in list:", not_listed)
+print("in list, not on drawing:", not_drawn)</code></pre>
+<p>Nó in ra:</p>
+<pre data-notranslate><code>tags read: 10
+format fails: ['PSV-1O1']
+repeated: ['PIT-101']
+on drawing, not in list: ['PSV-1O1']
+in list, not on drawing: ['LT-102', 'PSV-101']</code></pre>
+<ul>
+<li>PSV-1O1 dùng chữ O ở chỗ đáng lẽ là số 0. Quy tắc định dạng bắt được nó. Mắt thường bỏ sót.</li>
+<li>PIT-101 xuất hiện hai lần. Có thể một thiết bị được ghi hai lần, hoặc là lỗi sao chép. Đoạn mã không phân biệt được.</li>
+<li>LT-102 có trong danh sách mà không có trên bản vẽ. Hoặc bản vẽ thiếu, hoặc danh sách đi trước. Hãy hỏi người vẽ.</li>
+<li>PSV-1O1 và PSV-101 là cùng một lỗi, hiện ra ở hai dòng kết quả.</li>
+</ul>
+<p>Bốn dòng kết quả cho ba lỗi. Lần chạy mất chưa tới 1 giây.</p>
+
+<h2>Những gì đoạn mã không thấy</h2>
+<ul>
+<li>Hai tag hợp lệ bị hoán đổi, như P-101 và P-102. Cả hai đều có trong danh sách.</li>
+<li>FIT-101 có nằm trên đường ống mà nó đo hay không.</li>
+<li>Cỡ ống, vị trí van và chiều dòng chảy.</li>
+<li>Một tệp không có chữ. Bản quét không chứa chuỗi nào, và DXF có chữ đã bị phá rời cũng không trả về gì.</li>
+</ul>
+<p>Vì vậy hãy nhìn dòng kết quả đầu tiên. Nếu ghi đọc được 0 tag, tệp không có chữ. Điều đó không có nghĩa bản vẽ sạch.</p>
+
+<h2>Danh mục kiểm tra khi rà soát</h2>
+<ol>
+<li>Lấy nguồn tốt nhất có thể: DEXPI, rồi DXF, rồi PDF có lớp chữ, cuối cùng mới là bản quét.</li>
+<li>Đọc các tag dưới dạng chuỗi và đếm chúng.</li>
+<li>Chạy các kiểm tra định dạng, lặp và so với danh sách.</li>
+<li>Nhờ mô hình giải thích từng phát hiện và soạn câu hỏi gửi người vẽ.</li>
+<li>Theo dõi bằng mắt một đường ống cho mỗi đơn vị, từ nguồn đến đích.</li>
+<li>Ghi kết quả vào bảng cùng với lần sửa đổi của bản vẽ và ngày.</li>
+</ol>
+
+<h2>Trích xuất datasheet</h2>
+<ul>
+<li>Yêu cầu mỗi giá trị một hàng: hạng mục, thông số, giá trị, đơn vị và số trang.</li>
+<li>Kiểm tra mọi giá trị quyết định kích thước thiết bị với trang gốc. Kiểm tra mẫu là chưa đủ.</li>
+<li>Giữ số trang, để mỗi lần kiểm tra chỉ mất vài giây.</li>
+<li>Kiểm tra đơn vị trước con số.</li>
+</ul>
+<p>Tôi không chạy một lần trích xuất nào trong phiên này. Danh sách này là cách làm việc của tôi.</p>
+<p>Bản vẽ của khách hàng thường là bí mật. <a href="ai-04-own-documents.html">Bài 4</a> nói về việc cần xóa gì và chạy mô hình ở đâu.</p>
+
+<h2>Những lỗi nên chờ trước</h2>
+<p>Những điều này đến từ kiến thức nền, không phải từ một nguồn.</p>
+<ul>
+<li>Chữ của tag trong CAD thường nằm trong thuộc tính khối. Chỉ truy vấn TEXT sẽ không tìm thấy gì.</li>
+<li>Một tag có thể bị tách thành hai chuỗi, như FIT và -101.</li>
+<li>Chữ O thay cho số không, hoặc chữ I thay cho số một.</li>
+<li>Cùng một tag trên hai tờ có thể đúng, khi thiết bị được vẽ trên cả hai. Hãy coi chỗ lặp là một câu hỏi.</li>
+<li>Một biểu thức chính quy kiểm tra hình dạng của tag không kiểm tra các chữ cái của nó. Bảng chữ cái nằm trong ISA-5.1.</li>
+</ul>
+
+<h2>Công cụ mở và công cụ có giấy phép</h2>
+<p>ezdxf và pyDEXPI miễn phí và mã nguồn công khai. Giấy phép AGPL của pyDEXPI có điều kiện nếu bạn cung cấp nó như một dịch vụ, nên hãy đọc trước khi xây dựng trên nó.</p>
+<p>ISA-5.1 là tiêu chuẩn trả phí. Phần mềm P&amp;ID thương mại có các kiểm tra riêng. Tôi chưa mở phần mềm nào, nên tôi không nói gì về chức năng của chúng.</p>
+
+<h2>Một lời nhắc để bắt đầu</h2>
+<pre data-notranslate><code>Write a Python script that uses ezdxf. It reads the DXF file named on the command line and collects every TEXT and MTEXT string.
+Keep the strings that look like tags: one to four capital letters, a hyphen, and one to four digits.
+First print how many strings it read in total. Then print the tags that repeat, the strings that nearly match
+(a letter O or I where a digit should be), the tags on the drawing that are not in tags.csv, and the tags in tags.csv that are not on the drawing.
+Show me each rule, and keep the script short enough for me to read in one go.</code></pre>
+<p>Chạy đoạn mã nó đưa ra trên tệp mẫu của ví dụ. Nếu nó đọc được 10 chuỗi và đánh dấu PSV-1O1, các quy tắc của nó hoạt động.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Xuất một tờ P&amp;ID của riêng bạn ra DXF, không có dữ liệu khách hàng, rồi chạy đoạn mã. Xem số đếm ở dòng đầu tiên trước tiên. Bài 14 chuyển sang bảng biểu: <a href="ai-14-lists-boq-quotes.html">danh sách thiết bị, BOQ và so sánh báo giá nhà cung cấp</a>.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 14, not yet published.</span><span data-l="zh-TW">解答在第 14 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 14 (chưa đăng).</span></p><ol data-l="en"><li><b>Run the checker.</b> A drawing has these tags: P-201, P-202, T-201, FIT-201, FIT-201, PIT-2O2, LT-201, LCV-201, XV-203, PSV-201, PSV-2010, TT-201. Using the note's rule (one to four capital letters, a hyphen, one to four digits), which tags fail the format and which repeat? Name one fault the rule lets through.</li><li><b>Write the rule.</b> Write a regular expression for one to four capital letters, a hyphen, exactly three digits and an optional capital letter at the end. Say which of these it accepts: FT-101, FT-101A, FT101, ft-101, PDIT-1201, P-101, LSHH-305, FCV-12.</li><li><b>Text size.</b> A sheet is 841 mm wide and its text is 2.5 mm high. You send it to a model as an image reduced to 2,000 pixels wide. How many pixels high is the text, and what does that suggest for a sheet of tags?</li><li><b>Find the bug.</b> You give an assistant a photo of a P&amp;ID and a list of 37 instrument tags. It answers: "All 37 instruments on the drawing are in the list." What is wrong with that answer, and what do you do instead?</li><li><b>Reconcile.</b> A checker reports 48 unique tags on the drawing and 45 in the list, with 43 in both. How many tags are on the drawing only, and how many are in the list only? What do you ask the drafter?</li><li><b>Open-ended.</b> List five things on a P&amp;ID that a tag check cannot find, and how you would check each one.</li></ol><ol data-l="zh-TW"><li><b>執行檢查程式。</b>一張圖面有這些標籤：P-201、P-202、T-201、FIT-201、FIT-201、PIT-2O2、LT-201、LCV-201、XV-203、PSV-201、PSV-2010、TT-201。用本篇的規則（一到四個大寫字母、連字號、一到四位數字），哪些標籤格式不符，哪些重複？說出一個規則放過的錯誤。</li><li><b>寫出規則。</b>寫一個正規表示式：一到四個大寫字母、連字號、剛好三位數字，結尾可有一個大寫字母。說出它接受下列哪些：FT-101、FT-101A、FT101、ft-101、PDIT-1201、P-101、LSHH-305、FCV-12。</li><li><b>文字大小。</b>一張圖紙寬 841 mm，文字高 2.5 mm。你把它縮成 2,000 像素寬的影像送給模型。文字有多少像素高？這對一張滿是標籤的圖紙意味著什麼？</li><li><b>找出錯誤。</b>你給助手一張 P&amp;ID 的照片和 37 個儀器標籤的清單。它回答：「圖面上的 37 台儀器都在清單裡。」這個回答哪裡有問題？你改怎麼做？</li><li><b>對帳。</b>檢查程式回報圖面上有 48 個不重複的標籤，清單有 45 個，兩邊都有的是 43 個。只在圖面上的有幾個，只在清單裡的有幾個？你要問繪圖人員什麼？</li><li><b>開放題。</b>列出五件 P&amp;ID 上標籤檢查找不出來的事，以及你如何檢查每一件。</li></ol><ol data-l="vi"><li><b>Chạy bộ kiểm tra.</b> Một bản vẽ có các tag sau: P-201, P-202, T-201, FIT-201, FIT-201, PIT-2O2, LT-201, LCV-201, XV-203, PSV-201, PSV-2010, TT-201. Dùng quy tắc của bài (một đến bốn chữ hoa, dấu gạch nối, một đến bốn chữ số), tag nào sai định dạng và tag nào bị lặp? Nêu một lỗi mà quy tắc bỏ lọt.</li><li><b>Viết quy tắc.</b> Viết một biểu thức chính quy cho một đến bốn chữ hoa, dấu gạch nối, đúng ba chữ số và một chữ hoa tùy chọn ở cuối. Cho biết nó chấp nhận chuỗi nào trong số: FT-101, FT-101A, FT101, ft-101, PDIT-1201, P-101, LSHH-305, FCV-12.</li><li><b>Cỡ chữ.</b> Một tờ giấy rộng 841 mm và chữ cao 2.5 mm. Bạn gửi nó cho mô hình dưới dạng ảnh thu nhỏ còn rộng 2,000 pixel. Chữ cao bao nhiêu pixel, và điều đó gợi ý gì cho một tờ đầy tag?</li><li><b>Tìm lỗi.</b> Bạn đưa cho một trợ lý ảnh chụp P&amp;ID và danh sách 37 tag thiết bị đo. Nó trả lời: "Cả 37 thiết bị trên bản vẽ đều có trong danh sách." Câu trả lời này sai ở đâu, và bạn làm gì thay vào đó?</li><li><b>Đối chiếu.</b> Một bộ kiểm tra báo có 48 tag không trùng trên bản vẽ và 45 trong danh sách, với 43 tag có ở cả hai. Có bao nhiêu tag chỉ trên bản vẽ, và bao nhiêu chỉ trong danh sách? Bạn hỏi người vẽ điều gì?</li><li><b>Câu mở.</b> Liệt kê năm điều trên P&amp;ID mà phép kiểm tra tag không tìm ra, và cách bạn kiểm tra từng điều.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://ezdxf.readthedocs.io/" rel="noopener" target="_blank">ezdxf, a Python package for DXF files</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Installed ezdxf 1.4.5 from PyPI. Its metadata lists the MIT licence, Python 3.10 or newer, and the dependencies fonttools, numpy, pyparsing and typing_extensions. I used it to write and read the demo file. I could not open the documentation site from this session.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/process-intelligence-research/pyDEXPI" rel="noopener" target="_blank">pyDEXPI, a Python framework for DEXPI P&amp;ID models (GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Downloaded pydexpi 2.4.0 from PyPI and read its metadata: AGPL-3.0 licence classifier, Python 3.12 or newer, a toolkit for loading, analysing, validating, visualising and exporting DEXPI models. I did not run it and did not open the GitHub page.</small></li><li><span class="k official"><span data-l="en">Official docs</span><span data-l="zh-TW">官方文件</span><span data-l="vi">Tài liệu chính thức</span></span> <a href="https://reference.opcfoundation.org/specs/OPC-30250/5.1" rel="noopener" target="_blank">DEXPI introduction in the OPC UA companion specification (OPC-30250)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Search summary only: DEXPI is a vendor-neutral exchange of P&amp;ID data, its first phase covers graphics, topology and component attributes, and Proteus XML is one implementation format. The page was not reachable from this session, so I did not read the specification.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://arxiv.org/abs/2109.03794" rel="noopener" target="_blank">Digitize-PID: Automatic Digitization of Piping and Instrumentation Diagrams (arXiv 2109.03794)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Search summary of the abstract only. The arXiv host was not reachable from this session, so I did not read the paper, its dataset or its results.</small></li><li><span class="k official"><span data-l="en">Official docs</span><span data-l="zh-TW">官方文件</span><span data-l="vi">Tài liệu chính thức</span></span> <a href="https://platform.claude.com/docs/en/build-with-claude/vision" rel="noopener" target="_blank">Anthropic vision guide</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Search summary only: the limits on low-quality, rotated and very small images, limited spatial reasoning, and approximate counts. I did not open the page. Check the current wording before you rely on it.</small></li><li><span class="k licensed"><span data-l="en">Licensed</span><span data-l="zh-TW">商用授權</span><span data-l="vi">Có bản quyền</span></span> <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-5-1" rel="noopener" target="_blank">ISA-5.1 Instrumentation and Control Symbols and Identification</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Search summary only: the 2024 edition and its scope. I did not open the standard or its table of identification letters, and I did not check the tag rule in the example against it.</small></li></ul><p class="pager"><a href="ai-12-process-simulators.html">← <span data-l="en">Note 12: previous</span><span data-l="zh-TW">第 12 篇：上一篇</span><span data-l="vi">Bài 12: bài trước</span></a><span class="off"><span data-l="en">Note 14: pending</span><span data-l="zh-TW">第 14 篇：待發布</span><span data-l="vi">Bài 14: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-13" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
