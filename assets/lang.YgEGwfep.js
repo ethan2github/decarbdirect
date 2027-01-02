@@ -1,0 +1,1 @@
+function e(){let e;try{e=localStorage.getItem(`lang`)}catch{}let t=[new URLSearchParams(location.search).get(`lang`),e,`en`].find(e=>[`en`,`zh-TW`,`vi`].includes(e));document.documentElement.dataset.ail=t}export{e as t};
