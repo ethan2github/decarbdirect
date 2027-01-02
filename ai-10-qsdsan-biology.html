@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up | AI Design | WATEE</title><link rel="icon" href="favicon.ico?v=2" sizes="48x48"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="description" content="Key steps, quick estimates and product selectors for water treatment pumps, tanks, membranes, valves, piping and analyzers."><meta name="viewport" content="width=device-width, initial-scale=1"><style>svg.art{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.art .n{stroke-width:.75}
+svg.art .c{stroke-width:.6;stroke-dasharray:9 2.5 1.5 2.5;stroke-linecap:butt}
+svg.art .d{stroke-width:.9;stroke-dasharray:4 2.5;stroke-linecap:butt}
+svg.art .t{fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+svg.art .s{fill:var(--accent);stroke:none}
+svg.art .w{stroke:#2a8fd6;stroke-width:2}
+svg.art .ws{fill:#2a8fd6;stroke:none}
+svg.art .wo{stroke:#2a8fd6;stroke-width:1}
+svg.art .l{stroke:#2a8fd6;stroke-width:1.1}
+svg.art .h{stroke:#d9822b;stroke-width:1.2}</style><style>#notes-open{z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:99px;font-weight:600;position:fixed;bottom:16px;right:16px;box-shadow:0 6px 18px #10232f40}#notes-panel{z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:8px;width:min(360px,100vw - 32px);max-height:calc(100vh - 32px);padding:12px;display:flex;position:fixed;bottom:16px;right:16px;overflow:auto;box-shadow:0 12px 36px #10232f38}#notes-panel .head{justify-content:space-between;align-items:start;gap:8px;display:flex}#notes-panel .head span{flex:none;gap:4px;display:flex}#notes-panel .head button{padding:2px 9px}#notes-panel.min>:not(.head){display:none}#notes-panel.min .head{align-items:center}#notes-panel.min strong{cursor:pointer;white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden}#notes-panel textarea{border:1px solid var(--line);width:100%;height:min(220px,30vh);font:inherit;color:inherit;resize:vertical;border-radius:8px;flex:none;padding:10px}#notes-panel .status{color:var(--muted);margin:0;font-size:12px}#notes-panel .acts{flex-wrap:wrap;gap:6px;margin:0;display:flex}#notes-panel .acts button{padding:5px 10px;font-size:13px}#notes-panel summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600}#notes-panel ul{margin:6px 0;padding:0;list-style:none}#notes-panel li{border-top:1px solid var(--line);overflow-wrap:anywhere;padding:6px 0;font-size:13px}#notes-panel li a{color:var(--ink);font-weight:600}#notes-panel li span{color:var(--muted);display:block}#notes-panel details p{margin:6px 0;font-size:13px}#notes-panel .tips{padding-left:18px;list-style:outside}#notes-panel .tips li{border:0;padding:2px 0}#notes-print{white-space:pre-wrap;display:none}body:has(#notes-open){padding-bottom:72px}@media (pointer:coarse){#notes-panel textarea{font-size:16px}}@media (width<=600px){#notes-panel{border-radius:14px 14px 0 0;width:100%;max-height:75vh;bottom:0;right:0}#notes-panel textarea{height:22vh}}@media print{#notes-open,#notes-panel{display:none!important}body:has(#notes-open){padding-bottom:0}body.print-notes>:not(#notes-print){display:none!important}body.print-notes #notes-print{display:block}}:root{--ink:#10232f;--muted:#5d707c;--line:#e2e9ec;--bg:#fff;--panel:#fff;--accent:#0b6e75;--soft:#e3f2f2}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.5 system-ui,sans-serif}header{background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:10px 32px;padding:14px max(24px,50% - 520px);display:flex}.logo{color:var(--ink);align-items:center;gap:8px;text-decoration:none;display:flex}.logo svg{width:32px;height:32px;fill:var(--accent)}.logo .w{fill:none;stroke:#fff;stroke-width:2.2px}.logo span{line-height:1.15;display:grid}.logo strong{letter-spacing:1px;font-size:25px}.logo b{color:var(--accent)}.logo .art{font-style:normal}.logo .art i{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.logo .art svg{vertical-align:baseline;width:.73em;height:.73em;margin-right:1px;overflow:visible}.logo .a svg{height:.76em}.logo .ee svg{fill:none;stroke:var(--accent);stroke-width:3.4px}.logo .ee path{opacity:.9;mix-blend-mode:multiply}.logo .ee .front{stroke:#2aa5c9}.logo small{color:var(--muted);font-size:10.5px}nav{gap:clamp(12px,2vw,24px);font-size:clamp(14px,.5rem + .7vw,17px);font-weight:600;display:flex}nav a{color:var(--ink);border-bottom:2px solid #0000;padding:6px 0;text-decoration:none}nav a.on{color:var(--accent);border-bottom-color:var(--accent)}#lang{gap:4px;margin-left:auto;display:flex}#lang button{color:var(--muted);padding:4px 9px;font-size:13px}#lang button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:600}main{max-width:1088px;margin:0 auto;padding:24px}h1{letter-spacing:-.3px;margin:16px 0 4px;font-size:30px}footer p{flex-wrap:wrap;gap:4px 20px;margin:0 0 8px;display:flex}footer a{color:var(--accent)}.headline{text-wrap:balance;margin:32px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.15}.sub{color:var(--muted);margin:0 0 20px;font-size:17px}.doors{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;display:grid}.door{border:1px solid var(--line);color:var(--ink);border-radius:16px;gap:4px;padding:24px;text-decoration:none;display:grid}.door strong{font-size:22px}.door span{color:var(--muted)}.door em{color:var(--accent);margin-top:12px;font-style:normal;font-weight:600}.door.soft{background:var(--soft);border-color:var(--soft)}.label{justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 10px;display:flex}.label h2{text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0;font-size:13px}.label a{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.purpose{color:var(--muted);margin:-4px 0 10px;font-size:13px}.entry{border-top:1px solid var(--line);color:var(--ink);grid-template-columns:96px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none;display:grid}.entry:hover strong{color:var(--accent)}.entry time{color:var(--muted);font-size:13px}.entry strong{font-size:17px;display:block}.entry p{color:var(--muted);margin:2px 0 0}.new{color:#fff;white-space:nowrap;vertical-align:2px;background:#e8590c;border-radius:99px;margin-left:8px;padding:2px 8px;font-size:11px;font-style:normal}.tag{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 10px;font-size:12px}.train{grid-template-columns:repeat(auto-fill,minmax(min(150px,50% - 6px),1fr));gap:12px;display:grid}@media (width>=800px){.train{grid-template-columns:repeat(4,minmax(0,1fr))}}.step{border:1px solid var(--line);color:var(--ink);border-radius:12px;align-content:start;gap:2px;padding:16px;text-decoration:none;display:grid}.step:hover,.door:hover{border-color:var(--accent)}.step small{color:var(--accent);font-weight:700}.step span{color:var(--muted);font-size:13px}.stage{scroll-margin-top:12px}.chips{flex-wrap:wrap;gap:8px;display:flex}.chips a{border:1px solid var(--line);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:13px;text-decoration:none}@media (width<=600px){.entry{grid-template-columns:minmax(0,1fr);gap:2px}.tag{justify-self:start}}footer{max-width:1088px;color:var(--muted);border-top:1px solid var(--line);margin:0 auto;padding:24px;font-size:13px}input,select,button{font:inherit;color:inherit}input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--panel);border-radius:6px;width:100%;padding:8px 10px}button{border:1px solid var(--line);background:var(--panel);cursor:pointer;border-radius:6px;padding:7px 14px}[hidden]{display:none!important}@media (pointer:coarse){input:not([type=checkbox]),select{min-height:44px;font-size:16px}button,summary{min-height:44px}summary{line-height:44px}nav a{padding:10px 4px}input[type=checkbox]{vertical-align:-5px;width:20px;height:20px}.check,.pick{padding:6px 0}}@media (width<=1000px){header{gap:10px 18px;padding:10px 16px}}@media (width<=600px){main{padding:16px}}
+html:not([data-ail]) [data-l]:not([data-l~=en]),html[data-ail=en] [data-l]:not([data-l~=en]),html[data-ail=zh-TW] [data-l]:not([data-l~=zh-TW]),html[data-ail=vi] [data-l]:not([data-l~=vi]){display:none!important}.aidoc{max-width:760px;margin:0 auto}.aidoc .lead,.aidoc .crumb,.aidoc .note,.aidoc small{color:var(--muted)}.aidoc a{color:var(--accent)}.aidoc h2{margin:24px 0 8px;font-size:19px}.aidoc h3{margin:14px 0 6px;font-size:15px}.aidoc li{margin:6px 0}.aidoc .scroll{overflow-x:auto}.aidoc table{border-collapse:collapse;width:100%;font-size:14px}.aidoc th,.aidoc td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}.aidoc .course{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:10px 14px;font-size:14px}.aidoc .course summary{cursor:pointer}.aidoc .course ol{margin:8px 0 0;padding-left:22px}.aidoc .course li{margin:2px 0}.aidoc .course .off{color:var(--muted)}.aidoc .calc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.aidoc .est-in{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:end;gap:10px;display:grid}.aidoc .est-in label{font-size:12px;font-weight:600}.aidoc dl{flex-wrap:wrap;gap:8px 24px;margin:14px 0 0;display:flex}.aidoc dl div{display:grid}.aidoc dt{color:var(--muted);font-size:12px}.aidoc dd{color:var(--accent);margin:0;font-size:20px;font-weight:700}.aidoc .tldr{background:var(--soft);border-radius:10px;margin:14px 0;padding:8px 16px}.aidoc .tldr ul{margin:4px 0;padding-left:20px}.aidoc .pager{justify-content:space-between;gap:12px;margin-top:28px;display:flex}.aidoc .k{border:1px solid var(--line);color:var(--muted);white-space:nowrap;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.aidoc .k.open{color:#17642f;background:#e3f5e8;border-color:#b9e0c4}.aidoc .k.licensed{color:#8a4a06;background:#fdeede;border-color:#f0cfa8}.aidoc .k.official{background:var(--soft);color:var(--accent);border-color:#bfe0e0}.aidoc .k.paper{color:#3d3d8a;background:#ececf8;border-color:#cfcfe8}.aidoc .answers{background:var(--soft);border-radius:10px;padding:4px 16px 10px}.aidoc .problems{border:1px solid var(--accent);border-radius:10px;margin-top:28px;padding:4px 16px 10px}.aidoc .srcs{padding-left:18px}.aidoc .srcs small,.aidoc .pager .off{color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2Z"></path><path class="w" d="M10 19l3 7 3-6 3 6 3-7"></path></svg><span><strong>W<i class="art a"><i>A</i><svg viewBox="-.5 -1.7 21 22" aria-hidden="true"><path fill-rule="evenodd" d="M10-1C8 3 0 13 0 20h5c.5-2 1.5-3 5-3s4.5 1 5 3h5C20 13 12 3 10-1ZM10 6c0 0-4 5-4 7.5a4 3.5 0 0 0 8 0C14 11 10 6 10 6Z"></path></svg></i>T<i class="art ee"><i>EE</i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12-.2H1.8V16.2H12M1.8 8H10.5"></path><path class="front" d="M18 4.8H7.8V21.2H18M7.8 13H16.5"></path></svg></i></strong><small>Water Equipment Experts</small></span></a><nav><a href="equipment.html" class>Equipment</a><a href="study.html" class>Study</a><a href="ai.html" class="on">AI Design</a><a href="contact.html" class>Contact</a></nav><div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="zh-TW" lang="zh-TW">繁體中文</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button></div></header><main><article class="lesson aidoc"><p class="crumb"><a href="ai.html">AI Design</a> › <span data-l="en">Note 10 of 24</span><span data-l="zh-TW">第 10 篇，共 24 篇</span><span data-l="vi">Bài 10 / 24</span></p><h1><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></h1><p class="lead"><span data-l="en">Run an activated sludge model in Python with QSDsan, check one tank against a hand calculation, then look at the BSM1 benchmark plant. Includes the answers to note 9.</span><span data-l="zh-TW">用 QSDsan 在 Python 中執行活性汙泥模型，把一個槽體與手算對照，再看 BSM1 基準廠。內含第 9 篇的解答。</span><span data-l="vi">Chạy mô hình bùn hoạt tính bằng Python với QSDsan, đối chiếu một bể với phép tính tay, rồi xem nhà máy chuẩn BSM1. Có đáp án của bài 9.</span></p><details class="course"><summary><b data-l="en">Series</b><b data-l="zh-TW">系列</b><b data-l="vi">Loạt bài</b> <span data-l="en">AI for water and wastewater design: all 24 notes</span><span data-l="zh-TW">AI 於水與廢水設計之應用：共 24 篇</span><span data-l="vi">AI trong thiết kế xử lý nước và nước thải: 24 bài</span></summary><ol><li><a href="ai-01-map.html"><span data-l="en">Where AI fits in a design job, and where it does not</span><span data-l="zh-TW">AI 在設計工作中的定位：能做什麼、不能做什麼</span><span data-l="vi">AI nằm ở đâu trong công việc thiết kế, và không nằm ở đâu</span></a></li><li><a href="ai-02-prompting.html"><span data-l="en">Prompting for engineering: inputs, units, assumptions, output format</span><span data-l="zh-TW">工程提示詞：輸入、單位、假設與輸出格式</span><span data-l="vi">Viết yêu cầu cho AI: đầu vào, đơn vị, giả định, định dạng kết quả</span></a></li><li><a href="ai-03-verification.html"><span data-l="en">Verification habits: closure, units, order of magnitude, independent reproduction</span><span data-l="zh-TW">驗證習慣：守恆、單位、數量級與獨立重算</span><span data-l="vi">Thói quen kiểm chứng: cân bằng, đơn vị, bậc độ lớn, tính lại độc lập</span></a></li><li><a href="ai-04-own-documents.html"><span data-l="en">Working from your own documents: specifications, datasheets, P&amp;IDs, confidentiality</span><span data-l="zh-TW">使用自己的文件：規範、型錄、P&amp;ID 與保密</span><span data-l="vi">Làm việc với tài liệu của mình: đặc tả, datasheet, P&amp;ID và bảo mật</span></a></li><li><a href="ai-05-python-units.html"><span data-l="en">Python for the design engineer: notebooks, units and reproducible calculations</span><span data-l="zh-TW">設計工程師的 Python：筆記本、單位與可重現計算</span><span data-l="vi">Python cho kỹ sư thiết kế: notebook, đơn vị và tính toán tái lập được</span></a></li><li><a href="ai-06-mass-balance.html"><span data-l="en">Mass balances with AI and code: flows, concentrations and recycle loops</span><span data-l="zh-TW">用 AI 與程式做物料平衡：流量、濃度與回流</span><span data-l="vi">Cân bằng vật chất bằng AI và mã lệnh: lưu lượng, nồng độ và dòng tuần hoàn</span></a></li><li><a href="ai-07-hydraulics.html"><span data-l="en">Hydraulics: pipe sizing and pump duty, written by AI and checked by you</span><span data-l="zh-TW">水力：管徑與泵浦操作條件，AI 撰寫、你查核</span><span data-l="vi">Thủy lực: chọn đường kính ống và điểm làm việc của bơm, AI viết, bạn kiểm</span></a></li><li><a href="ai-08-membrane-projections.html"><span data-l="en">Membrane systems: vendor projections and AI cross-checks</span><span data-l="zh-TW">薄膜系統：廠商模擬計算與 AI 交叉檢查</span><span data-l="vi">Hệ màng: bản tính của nhà cung cấp và kiểm chéo bằng AI</span></a></li><li><a href="ai-09-watertap-idaes.html"><span data-l="en">Open-source process models: WaterTAP and IDAES</span><span data-l="zh-TW">開源製程模型：WaterTAP 與 IDAES</span><span data-l="vi">Mô hình quy trình mã nguồn mở: WaterTAP và IDAES</span></a></li><li><strong><span data-l="en">Wastewater biology: QSDsan, benchmark plant models and AI-assisted set-up</span><span data-l="zh-TW">廢水生物處理：QSDsan、基準廠模型與 AI 輔助設定</span><span data-l="vi">Sinh học nước thải: QSDsan, mô hình nhà máy chuẩn và AI hỗ trợ thiết lập</span></strong></li><li><span class="off"><span data-l="en">Networks and stormwater: EPANET, WNTR and SWMM scripting</span><span data-l="zh-TW">管網與雨水：EPANET、WNTR 與 SWMM 腳本</span><span data-l="vi">Mạng lưới và nước mưa: viết kịch bản cho EPANET, WNTR và SWMM</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">General process simulators: DWSIM for stripping, degassing and gas-liquid duty</span><span data-l="zh-TW">通用製程模擬器：以 DWSIM 處理汽提、脫氣與氣液操作</span><span data-l="vi">Phần mềm mô phỏng quy trình tổng quát: DWSIM cho tách khí, khử khí và tải khí-lỏng</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">P&amp;ID and drawing review: tag consistency, checklists, datasheet extraction</span><span data-l="zh-TW">P&amp;ID 與圖面審查：標籤一致性、檢核表、型錄資料擷取</span><span data-l="vi">Rà soát P&amp;ID và bản vẽ: nhất quán tag, danh mục kiểm tra, trích xuất datasheet</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Equipment lists, BOQ and vendor quote comparison</span><span data-l="zh-TW">設備清單、BOQ 與廠商報價比較</span><span data-l="vi">Danh mục thiết bị, BOQ và so sánh báo giá nhà cung cấp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Sequence of operation, control narratives and I/O lists</span><span data-l="zh-TW">操作程序、控制說明與 I/O 清單</span><span data-l="vi">Trình tự vận hành, thuyết minh điều khiển và danh sách I/O</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Codes, standards and regulations: finding the clause without inventing one</span><span data-l="zh-TW">法規與標準：找到條文而不捏造條文</span><span data-l="vi">Quy chuẩn, tiêu chuẩn và quy định: tìm đúng điều khoản mà không bịa</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Optimisation: objective, constraints, cost models and life-cycle cost</span><span data-l="zh-TW">最佳化：目標、限制、成本模型與生命週期成本</span><span data-l="vi">Tối ưu hóa: mục tiêu, ràng buộc, mô hình chi phí và chi phí vòng đời</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Technoeconomic and life-cycle assessment with open tools</span><span data-l="zh-TW">以開源工具做技術經濟與生命週期評估</span><span data-l="vi">Đánh giá kỹ thuật - kinh tế và vòng đời bằng công cụ mã nguồn mở</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Process data and machine learning: soft sensors, fouling, anomaly detection</span><span data-l="zh-TW">製程數據與機器學習：軟感測、積垢、異常偵測</span><span data-l="vi">Dữ liệu vận hành và học máy: cảm biến mềm, tắc nghẽn màng, phát hiện bất thường</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Digital twins, historians and model-predictive control: what is proven</span><span data-l="zh-TW">數位分身、歷史資料庫與模型預測控制：哪些已被證實</span><span data-l="vi">Bản sao số, historian và điều khiển dự báo mô hình: điều gì đã được chứng minh</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Agents and tool use: code execution, documents and guardrails</span><span data-l="zh-TW">代理與工具呼叫：程式執行、文件與護欄</span><span data-l="vi">Tác tử và gọi công cụ: chạy mã, tài liệu và rào chắn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Evaluating AI on your own design checks</span><span data-l="zh-TW">用你自己的設計檢查來評估 AI</span><span data-l="vi">Đánh giá AI bằng chính các phép kiểm tra thiết kế của bạn</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Risk, liability, confidentiality and professional responsibility</span><span data-l="zh-TW">風險、責任、保密與專業責任</span><span data-l="vi">Rủi ro, trách nhiệm, bảo mật và trách nhiệm nghề nghiệp</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li><li><span class="off"><span data-l="en">Capstone: an AI-assisted design of a UPW reclaim train, start to finish</span><span data-l="zh-TW">總結實作：AI 輔助設計超純水回收流程，從頭到尾</span><span data-l="vi">Đồ án tổng kết: thiết kế dây chuyền tái sử dụng nước siêu tinh khiết với AI từ đầu đến cuối</span></span> <small><span data-l="en">pending</span><span data-l="zh-TW">待發布</span><span data-l="vi">sắp có</span></small></li></ol></details><div data-l="en">
+<div class="tldr"><b>In short</b><ul>
+<li>QSDsan is an open-source Python package that runs activated sludge models such as ASM1.</li>
+<li>You describe tanks, flows and a process model, and it solves the concentrations over time.</li>
+<li>A model that runs can still be wrong. Check it against one hand calculation first.</li>
+</ul></div>
+</div><div data-l="zh-TW">
+<div class="tldr"><b>重點</b><ul>
+<li>QSDsan 是開源的 Python 套件，能執行 ASM1 這類活性汙泥模型。</li>
+<li>你描述槽體、流量與程序模型，它隨時間解出各濃度。</li>
+<li>跑得動的模型仍可能是錯的。先拿一個手算值對照。</li>
+</ul></div>
+</div><div data-l="vi">
+<div class="tldr"><b>Tóm tắt</b><ul>
+<li>QSDsan là gói Python mã nguồn mở chạy các mô hình bùn hoạt tính như ASM1.</li>
+<li>Bạn mô tả bể, lưu lượng và mô hình quá trình, nó giải nồng độ theo thời gian.</li>
+<li>Mô hình chạy được vẫn có thể sai. Hãy đối chiếu với một phép tính tay trước.</li>
+</ul></div>
+</div><section class="answers"><h2><span data-l="en">Answers to the practice problems of</span><span data-l="zh-TW">上一篇練習題解答：</span><span data-l="vi">Đáp án bài tập của</span> <a href="ai-09-watertap-idaes.html"><span data-l="en">note 9</span><span data-l="zh-TW">第 9 篇</span><span data-l="vi">bài 9</span></a></h2><div data-l="en">
+<p>All numbers below were recomputed in Python. The osmotic pressure is the van't Hoff form from note 8, at 20 °C.</p>
+<ol>
+<li><b>Units.</b> 1 L/m²/h is 0.001 m/3,600 s.
+<ul>
+<li>A = 3.0 × 0.001 / 3,600 / 100,000 = <b>8.33 × 10⁻¹² m/s/Pa</b>.</li>
+<li>B = 0.05 × 0.001 / 3,600 = <b>1.39 × 10⁻⁸ m/s</b>.</li>
+<li>1.8 bar = <b>180,000 Pa</b>.</li>
+</ul></li>
+<li><b>Degrees of freedom.</b> The nine fixed values are the H₂O flow, the NaCl flow, feed pressure, temperature, pressure drop, membrane area, A, B and permeate pressure.
+<ul>
+<li>Without B, one variable stays free, so the degrees of freedom are <b>1</b>.</li>
+<li>The solver needs zero. I did not run this case, so I cannot say which message you would get. Expect the degrees-of-freedom check or the initialization to complain.</li>
+</ul></li>
+<li><b>Salt closure.</b> Salt in = 50 × 3,000 / 1,000 = 150 kg/h.
+<ul>
+<li>Salt out = 35 × 27 / 1,000 + 15 × 9,800 / 1,000 = 0.945 + 147 = 147.945 kg/h.</li>
+<li>The gap is <b>−2.06 kg/h, or −1.4 %</b>.</li>
+<li>The concentrate that closes it is (150 − 0.945) / 15 × 1,000 = <b>9,937 mg/L</b>.</li>
+</ul></li>
+<li><b>Hand check.</b> The osmotic pressure is 1.67 bar at 2,000 mg/L and 6.67 bar at 8,000 mg/L.
+<ul>
+<li>Driving force = 14 − 1.5 / 2 − (1.67 + 6.67) / 2 = <b>9.08 bar</b>.</li>
+<li>Flux = 2.25 × 9.08 = <b>20.4 L/m²/h</b>.</li>
+<li>Permeate = 20.4 × 2,000 / 1,000 = <b>40.9 m³/h</b>.</li>
+</ul></li>
+<li><b>Find the bug.</b> The model wants 6.25 × 10⁻¹² for this A. The assistant gave 2.25.
+<ul>
+<li>The value is <b>3.6 × 10¹¹ times too large</b>.</li>
+<li>The membrane would pass almost any amount of water. By the hand formula, recovery would run toward the osmotic limit, about 90 % at 15 bar and 3,000 mg/L. The solver could also fail. I did not run this case.</li>
+</ul></li>
+<li><b>Open-ended.</b> No single answer. A good order: read the termination status, check the units of every fixed value, go back to the last working case, check the scaling factors, then ask what the case means physically. Units come first because most failures are a unit slip.</li>
+</ol>
+</div><div data-l="zh-TW">
+<p>以下所有數字都用 Python 重算過。滲透壓用第 8 篇的 van't Hoff 式，20 °C。</p>
+<ol>
+<li><b>單位。</b>1 L/m²/h 等於 0.001 m/3,600 s。
+<ul>
+<li>A = 3.0 × 0.001 / 3,600 / 100,000 = <b>8.33 × 10⁻¹² m/s/Pa</b>。</li>
+<li>B = 0.05 × 0.001 / 3,600 = <b>1.39 × 10⁻⁸ m/s</b>。</li>
+<li>1.8 bar = <b>180,000 Pa</b>。</li>
+</ul></li>
+<li><b>自由度。</b>九個固定值是 H₂O 流量、NaCl 流量、進水壓力、溫度、壓降、膜面積、A、B 與產水壓力。
+<ul>
+<li>少了 B，就有一個變數仍是自由的，自由度為 <b>1</b>。</li>
+<li>求解器要求零。我沒有跑這個案例，無法說會得到哪個訊息。預期自由度檢查或初始化會出錯。</li>
+</ul></li>
+<li><b>鹽量閉合。</b>進鹽量 = 50 × 3,000 / 1,000 = 150 kg/h。
+<ul>
+<li>出鹽量 = 35 × 27 / 1,000 + 15 × 9,800 / 1,000 = 0.945 + 147 = 147.945 kg/h。</li>
+<li>差額 <b>−2.06 kg/h，即 −1.4 %</b>。</li>
+<li>使之閉合的濃縮水濃度 = (150 − 0.945) / 15 × 1,000 = <b>9,937 mg/L</b>。</li>
+</ul></li>
+<li><b>手算檢查。</b>2,000 mg/L 的滲透壓是 1.67 bar，8,000 mg/L 是 6.67 bar。
+<ul>
+<li>驅動力 = 14 − 1.5 / 2 − (1.67 + 6.67) / 2 = <b>9.08 bar</b>。</li>
+<li>通量 = 2.25 × 9.08 = <b>20.4 L/m²/h</b>。</li>
+<li>產水 = 20.4 × 2,000 / 1,000 = <b>40.9 m³/h</b>。</li>
+</ul></li>
+<li><b>找出錯誤。</b>這個 A 在模型中應是 6.25 × 10⁻¹²，助理給的是 2.25。
+<ul>
+<li>數值 <b>大了 3.6 × 10¹¹ 倍</b>。</li>
+<li>膜幾乎能讓任何水量通過。依手算公式，回收率會趨向滲透壓極限，在 15 bar、3,000 mg/L 下約 90 %。求解器也可能失敗。我沒有跑這個案例。</li>
+</ul></li>
+<li><b>開放題。</b>沒有唯一答案。較好的順序：讀終止狀態，檢查每個固定值的單位，回到最後一個能跑的案例，檢查縮放係數，再問這個案例在物理上代表什麼。單位排第一，因為多數失敗是單位弄錯。</li>
+</ol>
+</div><div data-l="vi">
+<p>Mọi số dưới đây đã được tính lại bằng Python. Áp suất thẩm thấu dùng dạng van't Hoff của bài 8, ở 20 °C.</p>
+<ol>
+<li><b>Đơn vị.</b> 1 L/m²/h bằng 0.001 m/3,600 s.
+<ul>
+<li>A = 3.0 × 0.001 / 3,600 / 100,000 = <b>8.33 × 10⁻¹² m/s/Pa</b>.</li>
+<li>B = 0.05 × 0.001 / 3,600 = <b>1.39 × 10⁻⁸ m/s</b>.</li>
+<li>1.8 bar = <b>180,000 Pa</b>.</li>
+</ul></li>
+<li><b>Bậc tự do.</b> Chín giá trị cố định là lưu lượng H₂O, lưu lượng NaCl, áp suất cấp, nhiệt độ, tổn thất áp suất, diện tích màng, A, B và áp suất nước thấm.
+<ul>
+<li>Thiếu B thì còn một biến tự do, nên bậc tự do là <b>1</b>.</li>
+<li>Bộ giải cần bằng không. Tôi chưa chạy trường hợp này nên không nói được thông báo nào sẽ hiện. Dự kiến bước kiểm tra bậc tự do hoặc khởi tạo sẽ báo lỗi.</li>
+</ul></li>
+<li><b>Cân bằng muối.</b> Muối vào = 50 × 3,000 / 1,000 = 150 kg/h.
+<ul>
+<li>Muối ra = 35 × 27 / 1,000 + 15 × 9,800 / 1,000 = 0.945 + 147 = 147.945 kg/h.</li>
+<li>Chênh lệch là <b>−2.06 kg/h, tức −1.4 %</b>.</li>
+<li>Nước cô đặc làm cân bằng khép kín là (150 − 0.945) / 15 × 1,000 = <b>9,937 mg/L</b>.</li>
+</ul></li>
+<li><b>Kiểm tra bằng tay.</b> Áp suất thẩm thấu là 1.67 bar ở 2,000 mg/L và 6.67 bar ở 8,000 mg/L.
+<ul>
+<li>Động lực = 14 − 1.5 / 2 − (1.67 + 6.67) / 2 = <b>9.08 bar</b>.</li>
+<li>Thông lượng = 2.25 × 9.08 = <b>20.4 L/m²/h</b>.</li>
+<li>Nước thấm = 20.4 × 2,000 / 1,000 = <b>40.9 m³/h</b>.</li>
+</ul></li>
+<li><b>Tìm lỗi.</b> Với A này, mô hình cần 6.25 × 10⁻¹². Trợ lý đưa 2.25.
+<ul>
+<li>Giá trị <b>lớn hơn 3.6 × 10¹¹ lần</b>.</li>
+<li>Màng sẽ cho gần như mọi lượng nước đi qua. Theo công thức tay, hiệu suất thu hồi tiến tới giới hạn thẩm thấu, khoảng 90 % ở 15 bar và 3,000 mg/L. Bộ giải cũng có thể thất bại. Tôi chưa chạy trường hợp này.</li>
+</ul></li>
+<li><b>Mở.</b> Không có đáp án duy nhất. Thứ tự tốt: đọc trạng thái kết thúc, kiểm tra đơn vị của mọi giá trị cố định, quay lại ca chạy được gần nhất, kiểm tra hệ số tỷ lệ, rồi hỏi ca đó có ý nghĩa vật lý gì. Đơn vị đứng đầu vì phần lớn lỗi là nhầm đơn vị.</li>
+</ol>
+</div></section><div data-l="en"><h2>What this note covers</h2>
+<p>Note 9 built one RO unit. This note builds a biological tank, then opens a full benchmark plant.</p>
+<p>The same habit applies: fix the inputs, solve, then audit the result before you use it.</p>
+
+<h2>What QSDsan is</h2>
+<p>The GitHub page calls QSDsan an open-source, community-led Python platform for the design of sanitation and resource recovery systems. It builds on BioSTEAM. The Quantitative Sustainable Design Group and contributors develop it.</p>
+<p>The licence is the University of Illinois/NCSA Open Source License. I opened the top of the licence file and did not read the rest.</p>
+<p>The example plants live in a second package, EXPOsan. I installed QSDsan 1.5.5 and EXPOsan 1.5.5 from PyPI on Python 3.13.</p>
+
+<h2>What ASM1 looks like inside</h2>
+<p>ASM1 is the Activated Sludge Model No. 1. In the installed package it has:</p>
+<ul>
+<li>15 component IDs. Thirteen are the ASM1 set, plus S_N2 for nitrogen gas and H2O.</li>
+<li>8 processes, from aerobic growth of heterotrophs to hydrolysis of organic nitrogen.</li>
+<li>17 parameters, such as mu_A (0.5 per day) and b_A (0.05 per day), with default values.</li>
+</ul>
+<p>The EXPOsan README says S_N2 was added so the model conserves nitrogen.</p>
+<p>Some components use odd units. S_ALK is measured as carbon, so 1 mol/m³ of alkalinity is 12 mg C/L. The benchmark code writes it as 7 × 12.</p>
+
+<h2>Example: one aerated tank, checked by hand</h2>
+<p>The tank has no recycle, so the sludge age equals the hydraulic retention time. That gives a closed-form answer for the ammonium you should see.</p>
+<p>At steady state the nitrifiers must grow as fast as they leave and die. The growth rate is mu_A × S_O / (K_O_A + S_O) × S_NH / (K_NH + S_NH). It has to equal 1 / HRT + b_A. Solve for S_NH.</p>
+<p>The script runs five tanks and prints the simulated and hand values together. The numbers are illustrative, not from a project.</p>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import qsdsan as qs
+from qsdsan import processes as pc, sanunits as su, WasteStream
+
+cmps = pc.create_asm1_cmps()
+qs.set_thermo(cmps)
+asm1 = pc.ASM1(components=cmps)            # package defaults, read them before you trust them
+p = asm1.parameters
+print({k: p[k] for k in ("mu_A", "K_NH", "K_O_A", "b_A")})
+
+Q = 1000.0                                 # m3/d, illustrative numbers, not from a project
+
+def run(V, DO, tag):
+    inf = WasteStream("inf" + tag)
+    inf.set_flow_by_concentration(Q, units=("m3/d", "mg/L"), concentrations=dict(
+        S_I=30, S_S=100, X_I=25, X_S=75, X_BH=30, S_NH=30, S_ND=5, X_ND=8,
+        S_ALK=7 * 12))                     # S_ALK is in mg C/L: 1 mol/m3 = 12
+    R = su.CSTR("R" + tag, ins=inf, outs="eff" + tag, V_max=V, aeration=DO,
+                DO_ID="S_O", suspended_growth_model=asm1)   # default DO_ID is S_O2
+    R.set_init_conc(S_S=5, S_NH=5, S_O=DO, X_BH=1000, X_BA=100, S_ALK=7 * 12)   # nitrifier seed
+    s = qs.System("sys" + tag, path=(R,))
+    s.set_dynamic_tracker(R.outs[0])
+    s.simulate(state_reset_hook="reset_cache", t_span=(0, 150), method="BDF")
+    return R.outs[0], inf
+
+print("V m3  DO    sim NH4   hand NH4   X_BA   NO3   alk mol/m3")
+for V, DO in ((2000, 2.0), (3000, 2.0), (4000, 2.0), (4000, 1.0), (4000, 0.5)):
+    eff, inf = run(V, DO, f"{V}_{DO}")
+    theta = V / Q                                           # no recycle: SRT = HRT
+    mu = p["mu_A"] * DO / (p["K_O_A"] + DO)                 # oxygen-limited growth rate, 1/d
+    need = 1 / theta + p["b_A"]                             # growth needed to hold the biomass
+    hand = p["K_NH"] * need / (mu - need) if mu > need else float("nan")
+    c = eff.iconc
+    print(f"{V:5d} {DO:4.1f} {c['S_NH']:9.2f} {hand:10.2f} {c['X_BA']:6.2f} {c['S_NO']:6.2f} {c['S_ALK'] / 12:8.2f}")</code></pre>
+<p>It printed:</p>
+<pre data-notranslate><code>{'mu_A': 0.5, 'K_NH': 1.0, 'K_O_A': 0.4, 'b_A': 0.05}
+V m3  DO    sim NH4   hand NH4   X_BA   NO3   alk mol/m3
+ 2000  2.0     34.01        nan   0.00   0.00     7.29
+ 3000  2.0     11.50      11.50   4.81  20.86     4.19
+ 4000  2.0      2.57       2.57   6.51  30.16     2.88
+ 4000  1.0      5.25       5.25   5.98  25.47     3.41
+ 4000  0.5     35.21        nan   0.08   0.02     7.37</code></pre>
+<p>Read it in this order:</p>
+<ul>
+<li>At 3 and 4 days and at DO 1 and 2 mg/L, simulation and hand value agree to two decimals.</li>
+<li>At 2 days the nitrifiers wash out. Ammonium leaves above the influent value, because ammonification adds more.</li>
+<li>At 4 days and DO 0.5 mg/L they are still dying out at day 150. The hand formula has no solution there.</li>
+<li>Alkalinity falls by about 4.1 mol/m³ when 30 mg/L of nitrate forms. Textbooks give roughly 0.14 mol per gram of nitrogen nitrified (background knowledge, not from a source I read).</li>
+</ul>
+<p>The hand formula ignores everything except the nitrifiers. That is why it works as a check: a wrong unit or a wrong component changes the result at once.</p>
+
+<h2>Mistakes I made, and AI makes too</h2>
+<ul>
+<li>The CSTR unit looks for oxygen under the ID S_O2. ASM1 calls it S_O. The run stopped with an undefined component error until I set DO_ID.</li>
+<li>I first entered alkalinity as 7. It is 7 mol/m³, which is 84 mg C/L, so the tank ran out of alkalinity.</li>
+<li>With no nitrifiers in the starting state, the first run washed them out. Ammonium left at 35.7 mg/L and the model gave no warning.</li>
+<li>Default parameters are fixed numbers. Temperature and plant-specific values are yours to set. I did not look for a temperature correction.</li>
+<li>Models write code for an older release. Check every class and argument against the installed package.</li>
+</ul>
+
+<h2>The BSM1 benchmark plant</h2>
+<p>BSM1 is a standard test plant from the IWA task group on benchmarking. The EXPOsan README describes it as two anoxic tanks, three aerobic tanks and a secondary clarifier, with ASM1 in the tanks and a 10-layer settling model.</p>
+<p>The README says the code was verified against the task group's MATLAB/Simulink implementation. I did not run that comparison myself.</p>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+from exposan import bsm1
+
+bsm1.load()                                     # ASM1, 5 tanks, 10-layer clarifier, fixed aeration
+sys, u, s = bsm1.sys, bsm1.sys.flowsheet.unit, bsm1.sys.flowsheet.stream
+sys.simulate(t_span=(0, 100), method="BDF")     # constant influent, 100 days
+
+inf, eff, was = s.wastewater, s.effluent, s.WAS
+d = lambda st: st.F_vol * 24                    # m3/d
+nitrogen = lambda st: (st.TN + st.iconc["S_N2"]) * d(st) / 1000   # kg N/d, S_N2 is the model's N2
+print(f"flow in {d(inf):.0f}, out {d(eff) + d(was):.0f} m3/d (waste sludge {d(was):.0f})")
+print(f"N in {nitrogen(inf):.1f}, out {nitrogen(eff) + nitrogen(was):.1f} kg/d")
+print("S_NO in tank A2:", round(u.A2.outs[0].iconc["S_NO"], 3), "g N/m3")
+print(f"effluent: NH4-N {eff.iconc['S_NH']:.2f}, NO3-N {eff.iconc['S_NO']:.2f}, "
+      f"TN {eff.TN:.2f}, COD {eff.COD:.1f}, BOD5 {eff.BOD5:.2f}, TSS {eff.get_TSS():.2f} mg/L")</code></pre>
+<p>It printed:</p>
+<pre data-notranslate><code>flow in 18446, out 18446 m3/d (waste sludge 385)
+N in 1003.9, out 1003.9 kg/d
+S_NO in tank A2: 3.636 g N/m3
+effluent: NH4-N 1.74, NO3-N 10.39, TN 14.02, COD 47.6, BOD5 6.61, TSS 12.50 mg/L</code></pre>
+<ul>
+<li>Flow closes exactly: 18,446 m³/d in, 18,061 m³/d effluent plus 385 m³/d waste sludge out.</li>
+<li>Nitrogen closes only because the S_N2 gas is counted. About half of the nitrogen leaves as gas.</li>
+<li>S_NO in tank A2 is 3.636 g N/m³. The README gives the same number for its default settings.</li>
+<li>The README says the default constants differ from the rounded BSM1 report values by up to 0.7 %. It gives an option, bsm1_stoichiometry=True, to match the report.</li>
+<li>Whether 14.02 mg/L total nitrogen meets your permit is a separate question. I did not check it against the BSM1 report.</li>
+</ul>
+
+<h2>Open source and licensed simulators</h2>
+<p>Commercial plant simulators such as GPS-X, SUMO and BioWin are licensed products. The EXPOsan README mentions GPS-X only as a reference for one modelling choice.</p>
+<p>This is my view, not a finding from a source: the licensed tools come with support, tested libraries and familiar reports. QSDsan gives you readable code, scripted batch runs and a free licence. Use a licensed tool where a client or regulator expects its output, and use QSDsan to explore and to cross-check.</p>
+
+<h2>Checklist for a first biological model</h2>
+<ol>
+<li>Make a fresh virtual environment and run <code>pip install qsdsan==1.5.5</code>.</li>
+<li>Run the tank example and confirm the table matches the one above.</li>
+<li>Change one input and predict the ammonium with the hand formula before you run.</li>
+<li>Set DO_ID and S_ALK units on every new model.</li>
+<li>Seed the starting state with every group of organisms you expect to survive.</li>
+<li>Check flow and nitrogen closure, counting the N2 the model keeps.</li>
+</ol>
+
+<h2>A prompt to start from</h2>
+<pre data-notranslate><code>Write a QSDsan script for one completely mixed aerated tank with ASM1.
+Pin these versions: qsdsan 1.5.5, Python 3.13.
+List every input with its unit. S_ALK is in mg C/L, so convert my mol/m3.
+Set DO_ID to the oxygen component of ASM1, and seed the initial state with nitrifiers.
+Print the effluent concentrations after the run reaches steady state.
+Add a hand check of effluent ammonium from the nitrifier growth rate, and print both.
+Tell me anything you are unsure of, and do not use a class or argument you cannot show me in the installed package.</code></pre>
+<p>Run the script on the example numbers first. If it does not give 2.57 mg/L at 4,000 m³ and 2 mg/L DO, read its set-up before you trust anything else.</p>
+
+<h2>Next step</h2>
+<p>Install QSDsan, run the tank example, then change the volume to 3,500 m³ and work out the ammonium by hand before you run it. Note 11 moves to networks and stormwater with EPANET, WNTR and SWMM.</p>
+</div><div data-l="zh-TW"><h2>本篇內容</h2>
+<p>第 9 篇建了一個 RO 單元。本篇建一個生物槽，再打開一座完整的基準廠。</p>
+<p>習慣相同：固定輸入、求解，使用結果前先稽核。</p>
+
+<h2>QSDsan 是什麼</h2>
+<p>GitHub 頁面稱 QSDsan 是開源、社群主導的 Python 平台，用於衛生與資源回收系統的設計。它建在 BioSTEAM 上，由 Quantitative Sustainable Design Group 與貢獻者開發。</p>
+<p>授權是 University of Illinois/NCSA Open Source License。我打開了授權檔的開頭，沒有讀完其餘部分。</p>
+<p>範例廠放在另一個套件 EXPOsan。我在 Python 3.13 上從 PyPI 安裝了 QSDsan 1.5.5 與 EXPOsan 1.5.5。</p>
+
+<h2>ASM1 裡面有什麼</h2>
+<p>ASM1 是活性汙泥模型第 1 號（Activated Sludge Model No. 1）。在已安裝的套件中它有：</p>
+<ul>
+<li>15 個組分 ID。十三個是 ASM1 原有的，另加氮氣 S_N2 與 H2O。</li>
+<li>8 個程序，從異營菌的好氧生長到有機氮的水解。</li>
+<li>17 個參數，例如 mu_A（每天 0.5）與 b_A（每天 0.05），都有預設值。</li>
+</ul>
+<p>EXPOsan 的 README 說，加入 S_N2 是為了讓模型的氮守恆。</p>
+<p>有些組分的單位很特別。S_ALK 以碳計，所以 1 mol/m³ 的鹼度是 12 mg C/L。基準廠的程式碼寫成 7 × 12。</p>
+
+<h2>範例：一個曝氣槽，用手算檢查</h2>
+<p>這個槽沒有回流，所以汙泥齡等於水力停留時間。這讓你能用封閉式算出應該看到的氨氮。</p>
+<p>穩態時，硝化菌的生長速度必須等於它流出與死亡的速度。生長速率是 mu_A × S_O / (K_O_A + S_O) × S_NH / (K_NH + S_NH)，要等於 1 / HRT + b_A。解出 S_NH。</p>
+<p>程式跑五個槽，並把模擬值與手算值一起印出。數字僅為示意，不是來自專案。</p>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import qsdsan as qs
+from qsdsan import processes as pc, sanunits as su, WasteStream
+
+cmps = pc.create_asm1_cmps()
+qs.set_thermo(cmps)
+asm1 = pc.ASM1(components=cmps)            # package defaults, read them before you trust them
+p = asm1.parameters
+print({k: p[k] for k in ("mu_A", "K_NH", "K_O_A", "b_A")})
+
+Q = 1000.0                                 # m3/d, illustrative numbers, not from a project
+
+def run(V, DO, tag):
+    inf = WasteStream("inf" + tag)
+    inf.set_flow_by_concentration(Q, units=("m3/d", "mg/L"), concentrations=dict(
+        S_I=30, S_S=100, X_I=25, X_S=75, X_BH=30, S_NH=30, S_ND=5, X_ND=8,
+        S_ALK=7 * 12))                     # S_ALK is in mg C/L: 1 mol/m3 = 12
+    R = su.CSTR("R" + tag, ins=inf, outs="eff" + tag, V_max=V, aeration=DO,
+                DO_ID="S_O", suspended_growth_model=asm1)   # default DO_ID is S_O2
+    R.set_init_conc(S_S=5, S_NH=5, S_O=DO, X_BH=1000, X_BA=100, S_ALK=7 * 12)   # nitrifier seed
+    s = qs.System("sys" + tag, path=(R,))
+    s.set_dynamic_tracker(R.outs[0])
+    s.simulate(state_reset_hook="reset_cache", t_span=(0, 150), method="BDF")
+    return R.outs[0], inf
+
+print("V m3  DO    sim NH4   hand NH4   X_BA   NO3   alk mol/m3")
+for V, DO in ((2000, 2.0), (3000, 2.0), (4000, 2.0), (4000, 1.0), (4000, 0.5)):
+    eff, inf = run(V, DO, f"{V}_{DO}")
+    theta = V / Q                                           # no recycle: SRT = HRT
+    mu = p["mu_A"] * DO / (p["K_O_A"] + DO)                 # oxygen-limited growth rate, 1/d
+    need = 1 / theta + p["b_A"]                             # growth needed to hold the biomass
+    hand = p["K_NH"] * need / (mu - need) if mu > need else float("nan")
+    c = eff.iconc
+    print(f"{V:5d} {DO:4.1f} {c['S_NH']:9.2f} {hand:10.2f} {c['X_BA']:6.2f} {c['S_NO']:6.2f} {c['S_ALK'] / 12:8.2f}")</code></pre>
+<p>輸出如下：</p>
+<pre data-notranslate><code>{'mu_A': 0.5, 'K_NH': 1.0, 'K_O_A': 0.4, 'b_A': 0.05}
+V m3  DO    sim NH4   hand NH4   X_BA   NO3   alk mol/m3
+ 2000  2.0     34.01        nan   0.00   0.00     7.29
+ 3000  2.0     11.50      11.50   4.81  20.86     4.19
+ 4000  2.0      2.57       2.57   6.51  30.16     2.88
+ 4000  1.0      5.25       5.25   5.98  25.47     3.41
+ 4000  0.5     35.21        nan   0.08   0.02     7.37</code></pre>
+<p>依這個順序閱讀：</p>
+<ul>
+<li>在 3 天與 4 天，DO 為 1 與 2 mg/L 時，模擬值與手算值吻合到小數第二位。</li>
+<li>在 2 天，硝化菌被沖出系統。氨氮出水高於進水值，因為氨化作用又產生了更多。</li>
+<li>在 4 天、DO 0.5 mg/L 時，到第 150 天它們仍在消亡。手算公式在那裡無解。</li>
+<li>形成 30 mg/L 硝酸鹽時，鹼度下降約 4.1 mol/m³。教科書的數字約為每克硝化的氮消耗 0.14 mol（背景知識，不是我讀過的來源）。</li>
+</ul>
+<p>手算公式忽略硝化菌以外的一切。這正是它能當檢查的原因：單位錯或組分錯，結果立刻改變。</p>
+
+<h2>我犯過、AI 也會犯的錯</h2>
+<ul>
+<li>CSTR 單元用 S_O2 這個 ID 找氧。ASM1 叫它 S_O。設定 DO_ID 之前，執行會因未定義的組分而中止。</li>
+<li>我一開始把鹼度輸入為 7。它是 7 mol/m³，也就是 84 mg C/L，所以槽內的鹼度用完了。</li>
+<li>起始狀態沒有硝化菌，第一次執行就把它們沖掉了。氨氮以 35.7 mg/L 流出，模型沒有任何警告。</li>
+<li>預設參數是固定數字。溫度與廠內專屬的值要由你設定。我沒有去找溫度修正。</li>
+<li>模型會寫出舊版本的程式碼。每個類別與參數都要對照已安裝的套件。</li>
+</ul>
+
+<h2>BSM1 基準廠</h2>
+<p>BSM1 是 IWA 基準化工作小組的標準測試廠。EXPOsan 的 README 描述它為兩個缺氧槽、三個好氧槽與一個二沉池，槽內用 ASM1，沉澱用 10 層模型。</p>
+<p>README 說程式碼已對照工作小組的 MATLAB/Simulink 實作驗證。我沒有自己做那個比對。</p>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+from exposan import bsm1
+
+bsm1.load()                                     # ASM1, 5 tanks, 10-layer clarifier, fixed aeration
+sys, u, s = bsm1.sys, bsm1.sys.flowsheet.unit, bsm1.sys.flowsheet.stream
+sys.simulate(t_span=(0, 100), method="BDF")     # constant influent, 100 days
+
+inf, eff, was = s.wastewater, s.effluent, s.WAS
+d = lambda st: st.F_vol * 24                    # m3/d
+nitrogen = lambda st: (st.TN + st.iconc["S_N2"]) * d(st) / 1000   # kg N/d, S_N2 is the model's N2
+print(f"flow in {d(inf):.0f}, out {d(eff) + d(was):.0f} m3/d (waste sludge {d(was):.0f})")
+print(f"N in {nitrogen(inf):.1f}, out {nitrogen(eff) + nitrogen(was):.1f} kg/d")
+print("S_NO in tank A2:", round(u.A2.outs[0].iconc["S_NO"], 3), "g N/m3")
+print(f"effluent: NH4-N {eff.iconc['S_NH']:.2f}, NO3-N {eff.iconc['S_NO']:.2f}, "
+      f"TN {eff.TN:.2f}, COD {eff.COD:.1f}, BOD5 {eff.BOD5:.2f}, TSS {eff.get_TSS():.2f} mg/L")</code></pre>
+<p>輸出如下：</p>
+<pre data-notranslate><code>flow in 18446, out 18446 m3/d (waste sludge 385)
+N in 1003.9, out 1003.9 kg/d
+S_NO in tank A2: 3.636 g N/m3
+effluent: NH4-N 1.74, NO3-N 10.39, TN 14.02, COD 47.6, BOD5 6.61, TSS 12.50 mg/L</code></pre>
+<ul>
+<li>流量完全閉合：進水 18,446 m³/d，出水 18,061 m³/d 加上廢棄汙泥 385 m³/d。</li>
+<li>氮只有在計入 S_N2 氣體時才閉合。約一半的氮以氣體離開。</li>
+<li>A2 槽的 S_NO 是 3.636 g N/m³。README 對預設設定給出相同的數字。</li>
+<li>README 說預設常數與 BSM1 報告的四捨五入值最多相差 0.7 %。它提供 bsm1_stoichiometry=True 選項來對齊報告。</li>
+<li>14.02 mg/L 的總氮是否符合你的許可，是另一個問題。我沒有拿它對照 BSM1 報告。</li>
+</ul>
+
+<h2>開源與商用模擬軟體</h2>
+<p>GPS-X、SUMO 與 BioWin 這類商用廠模擬軟體是授權產品。EXPOsan 的 README 只把 GPS-X 當作某個建模選擇的對照。</p>
+<p>這是我的看法，不是來源的結論：商用工具附帶支援、經過測試的模型庫與熟悉的報表。QSDsan 給你可讀的程式碼、可腳本化的批次執行與免費授權。客戶或主管機關預期某工具的輸出時，用商用工具；探索與交叉檢查時，用 QSDsan。</p>
+
+<h2>第一個生物模型的檢查清單</h2>
+<ol>
+<li>建立全新的虛擬環境，執行 <code>pip install qsdsan==1.5.5</code>。</li>
+<li>執行槽體範例，確認表格與上面的相同。</li>
+<li>改一個輸入，執行前先用手算公式預測氨氮。</li>
+<li>每個新模型都要設定 DO_ID 與 S_ALK 的單位。</li>
+<li>起始狀態要放入你預期能存活的每一類微生物。</li>
+<li>檢查流量與氮的閉合，並計入模型保留的 N2。</li>
+</ol>
+
+<h2>可以當起點的提示詞</h2>
+<pre data-notranslate><code>Write a QSDsan script for one completely mixed aerated tank with ASM1.
+Pin these versions: qsdsan 1.5.5, Python 3.13.
+List every input with its unit. S_ALK is in mg C/L, so convert my mol/m3.
+Set DO_ID to the oxygen component of ASM1, and seed the initial state with nitrifiers.
+Print the effluent concentrations after the run reaches steady state.
+Add a hand check of effluent ammonium from the nitrifier growth rate, and print both.
+Tell me anything you are unsure of, and do not use a class or argument you cannot show me in the installed package.</code></pre>
+<p>先用範例數字跑它給你的程式。若 4,000 m³、DO 2 mg/L 時沒有得到 2.57 mg/L，先讀它的設定，再相信其他結果。</p>
+
+<h2>下一步</h2>
+<p>安裝 QSDsan，執行槽體範例，再把體積改成 3,500 m³，執行前先手算氨氮。第 11 篇進入管網與雨水，使用 EPANET、WNTR 與 SWMM。</p>
+</div><div data-l="vi"><h2>Bài này nói về gì</h2>
+<p>Bài 9 xây một khối RO. Bài này xây một bể sinh học, rồi mở một nhà máy chuẩn đầy đủ.</p>
+<p>Thói quen vẫn vậy: cố định đầu vào, giải, rồi kiểm tra kết quả trước khi dùng.</p>
+
+<h2>QSDsan là gì</h2>
+<p>Trang GitHub gọi QSDsan là nền tảng Python mã nguồn mở, do cộng đồng dẫn dắt, để thiết kế hệ thống vệ sinh và thu hồi tài nguyên. Nó xây trên BioSTEAM và do Quantitative Sustainable Design Group cùng những người đóng góp phát triển.</p>
+<p>Giấy phép là University of Illinois/NCSA Open Source License. Tôi đã mở phần đầu tệp giấy phép và chưa đọc phần còn lại.</p>
+<p>Các nhà máy ví dụ nằm trong một gói khác, EXPOsan. Tôi cài QSDsan 1.5.5 và EXPOsan 1.5.5 từ PyPI trên Python 3.13.</p>
+
+<h2>Bên trong ASM1 có gì</h2>
+<p>ASM1 là Mô hình bùn hoạt tính số 1 (Activated Sludge Model No. 1). Trong gói đã cài, nó có:</p>
+<ul>
+<li>15 ID thành phần. Mười ba là bộ ASM1, thêm khí nitơ S_N2 và H2O.</li>
+<li>8 quá trình, từ sinh trưởng hiếu khí của vi khuẩn dị dưỡng đến thủy phân nitơ hữu cơ.</li>
+<li>17 tham số, như mu_A (0.5 mỗi ngày) và b_A (0.05 mỗi ngày), đều có giá trị mặc định.</li>
+</ul>
+<p>README của EXPOsan nói S_N2 được thêm vào để mô hình bảo toàn nitơ.</p>
+<p>Một số thành phần có đơn vị lạ. S_ALK tính theo cacbon, nên 1 mol/m³ độ kiềm là 12 mg C/L. Mã của nhà máy chuẩn viết là 7 × 12.</p>
+
+<h2>Ví dụ: một bể sục khí, kiểm tra bằng tay</h2>
+<p>Bể không có tuần hoàn, nên tuổi bùn bằng thời gian lưu thủy lực. Nhờ vậy có công thức đóng cho lượng amoni bạn phải thấy.</p>
+<p>Ở trạng thái ổn định, vi khuẩn nitrat hóa phải sinh trưởng nhanh bằng tốc độ chúng bị cuốn đi và chết đi. Tốc độ sinh trưởng là mu_A × S_O / (K_O_A + S_O) × S_NH / (K_NH + S_NH). Nó phải bằng 1 / HRT + b_A. Giải ra S_NH.</p>
+<p>Đoạn mã chạy năm bể và in giá trị mô phỏng cạnh giá trị tính tay. Các số chỉ để minh họa, không lấy từ dự án nào.</p>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+import qsdsan as qs
+from qsdsan import processes as pc, sanunits as su, WasteStream
+
+cmps = pc.create_asm1_cmps()
+qs.set_thermo(cmps)
+asm1 = pc.ASM1(components=cmps)            # package defaults, read them before you trust them
+p = asm1.parameters
+print({k: p[k] for k in ("mu_A", "K_NH", "K_O_A", "b_A")})
+
+Q = 1000.0                                 # m3/d, illustrative numbers, not from a project
+
+def run(V, DO, tag):
+    inf = WasteStream("inf" + tag)
+    inf.set_flow_by_concentration(Q, units=("m3/d", "mg/L"), concentrations=dict(
+        S_I=30, S_S=100, X_I=25, X_S=75, X_BH=30, S_NH=30, S_ND=5, X_ND=8,
+        S_ALK=7 * 12))                     # S_ALK is in mg C/L: 1 mol/m3 = 12
+    R = su.CSTR("R" + tag, ins=inf, outs="eff" + tag, V_max=V, aeration=DO,
+                DO_ID="S_O", suspended_growth_model=asm1)   # default DO_ID is S_O2
+    R.set_init_conc(S_S=5, S_NH=5, S_O=DO, X_BH=1000, X_BA=100, S_ALK=7 * 12)   # nitrifier seed
+    s = qs.System("sys" + tag, path=(R,))
+    s.set_dynamic_tracker(R.outs[0])
+    s.simulate(state_reset_hook="reset_cache", t_span=(0, 150), method="BDF")
+    return R.outs[0], inf
+
+print("V m3  DO    sim NH4   hand NH4   X_BA   NO3   alk mol/m3")
+for V, DO in ((2000, 2.0), (3000, 2.0), (4000, 2.0), (4000, 1.0), (4000, 0.5)):
+    eff, inf = run(V, DO, f"{V}_{DO}")
+    theta = V / Q                                           # no recycle: SRT = HRT
+    mu = p["mu_A"] * DO / (p["K_O_A"] + DO)                 # oxygen-limited growth rate, 1/d
+    need = 1 / theta + p["b_A"]                             # growth needed to hold the biomass
+    hand = p["K_NH"] * need / (mu - need) if mu > need else float("nan")
+    c = eff.iconc
+    print(f"{V:5d} {DO:4.1f} {c['S_NH']:9.2f} {hand:10.2f} {c['X_BA']:6.2f} {c['S_NO']:6.2f} {c['S_ALK'] / 12:8.2f}")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>{'mu_A': 0.5, 'K_NH': 1.0, 'K_O_A': 0.4, 'b_A': 0.05}
+V m3  DO    sim NH4   hand NH4   X_BA   NO3   alk mol/m3
+ 2000  2.0     34.01        nan   0.00   0.00     7.29
+ 3000  2.0     11.50      11.50   4.81  20.86     4.19
+ 4000  2.0      2.57       2.57   6.51  30.16     2.88
+ 4000  1.0      5.25       5.25   5.98  25.47     3.41
+ 4000  0.5     35.21        nan   0.08   0.02     7.37</code></pre>
+<p>Đọc theo thứ tự này:</p>
+<ul>
+<li>Ở 3 và 4 ngày, với DO 1 và 2 mg/L, mô phỏng và giá trị tay khớp đến hai chữ số thập phân.</li>
+<li>Ở 2 ngày, vi khuẩn nitrat hóa bị cuốn trôi. Amoni ra cao hơn giá trị đầu vào, vì amoni hóa tạo thêm.</li>
+<li>Ở 4 ngày và DO 0.5 mg/L, chúng vẫn đang chết dần đến ngày 150. Công thức tay không có nghiệm ở đó.</li>
+<li>Độ kiềm giảm khoảng 4.1 mol/m³ khi tạo 30 mg/L nitrat. Sách giáo khoa cho khoảng 0.14 mol trên mỗi gam nitơ được nitrat hóa (kiến thức nền, không phải nguồn tôi đã đọc).</li>
+</ul>
+<p>Công thức tay bỏ qua mọi thứ ngoài vi khuẩn nitrat hóa. Vì thế nó dùng làm phép kiểm tra được: sai đơn vị hay sai thành phần là kết quả đổi ngay.</p>
+
+<h2>Lỗi tôi đã mắc, và AI cũng mắc</h2>
+<ul>
+<li>Khối CSTR tìm oxy dưới ID S_O2. ASM1 gọi nó là S_O. Lần chạy dừng vì thành phần chưa định nghĩa cho đến khi tôi đặt DO_ID.</li>
+<li>Lúc đầu tôi nhập độ kiềm là 7. Nó là 7 mol/m³, tức 84 mg C/L, nên bể cạn độ kiềm.</li>
+<li>Trạng thái ban đầu không có vi khuẩn nitrat hóa nên lần chạy đầu đã cuốn chúng đi. Amoni ra 35.7 mg/L và mô hình không cảnh báo gì.</li>
+<li>Tham số mặc định là số cố định. Nhiệt độ và giá trị riêng của nhà máy do bạn đặt. Tôi chưa tìm hiệu chỉnh theo nhiệt độ.</li>
+<li>Mô hình viết mã cho bản cũ. Hãy đối chiếu mọi lớp và đối số với gói đã cài.</li>
+</ul>
+
+<h2>Nhà máy chuẩn BSM1</h2>
+<p>BSM1 là nhà máy thử chuẩn của nhóm công tác IWA về đánh giá chuẩn. README của EXPOsan mô tả nó gồm hai bể thiếu khí, ba bể hiếu khí và một bể lắng thứ cấp, dùng ASM1 trong các bể và mô hình lắng 10 lớp.</p>
+<p>README nói mã đã được kiểm chứng với bản MATLAB/Simulink của nhóm công tác. Tôi chưa tự làm phép so sánh đó.</p>
+<pre data-notranslate><code>import warnings; warnings.filterwarnings("ignore")
+from exposan import bsm1
+
+bsm1.load()                                     # ASM1, 5 tanks, 10-layer clarifier, fixed aeration
+sys, u, s = bsm1.sys, bsm1.sys.flowsheet.unit, bsm1.sys.flowsheet.stream
+sys.simulate(t_span=(0, 100), method="BDF")     # constant influent, 100 days
+
+inf, eff, was = s.wastewater, s.effluent, s.WAS
+d = lambda st: st.F_vol * 24                    # m3/d
+nitrogen = lambda st: (st.TN + st.iconc["S_N2"]) * d(st) / 1000   # kg N/d, S_N2 is the model's N2
+print(f"flow in {d(inf):.0f}, out {d(eff) + d(was):.0f} m3/d (waste sludge {d(was):.0f})")
+print(f"N in {nitrogen(inf):.1f}, out {nitrogen(eff) + nitrogen(was):.1f} kg/d")
+print("S_NO in tank A2:", round(u.A2.outs[0].iconc["S_NO"], 3), "g N/m3")
+print(f"effluent: NH4-N {eff.iconc['S_NH']:.2f}, NO3-N {eff.iconc['S_NO']:.2f}, "
+      f"TN {eff.TN:.2f}, COD {eff.COD:.1f}, BOD5 {eff.BOD5:.2f}, TSS {eff.get_TSS():.2f} mg/L")</code></pre>
+<p>Kết quả in ra:</p>
+<pre data-notranslate><code>flow in 18446, out 18446 m3/d (waste sludge 385)
+N in 1003.9, out 1003.9 kg/d
+S_NO in tank A2: 3.636 g N/m3
+effluent: NH4-N 1.74, NO3-N 10.39, TN 14.02, COD 47.6, BOD5 6.61, TSS 12.50 mg/L</code></pre>
+<ul>
+<li>Lưu lượng khép kín chính xác: vào 18,446 m³/d, ra 18,061 m³/d nước thải cộng 385 m³/d bùn thải.</li>
+<li>Nitơ chỉ khép kín khi tính cả khí S_N2. Khoảng một nửa nitơ rời đi dưới dạng khí.</li>
+<li>S_NO ở bể A2 là 3.636 g N/m³. README cho cùng số đó với cài đặt mặc định.</li>
+<li>README nói các hằng số mặc định lệch tới 0.7 % so với giá trị làm tròn của báo cáo BSM1. Nó có tùy chọn bsm1_stoichiometry=True để khớp báo cáo.</li>
+<li>Việc 14.02 mg/L nitơ tổng có đạt giấy phép của bạn hay không là chuyện khác. Tôi chưa đối chiếu với báo cáo BSM1.</li>
+</ul>
+
+<h2>Mã nguồn mở và phần mềm mô phỏng có bản quyền</h2>
+<p>Các phần mềm mô phỏng nhà máy thương mại như GPS-X, SUMO và BioWin là sản phẩm có bản quyền. README của EXPOsan chỉ nhắc GPS-X như một chuẩn tham chiếu cho một lựa chọn mô hình hóa.</p>
+<p>Đây là quan điểm của tôi, không phải kết luận từ nguồn: công cụ có bản quyền đi kèm hỗ trợ, thư viện đã kiểm thử và báo cáo quen thuộc. QSDsan cho bạn mã đọc được, chạy hàng loạt bằng tập lệnh và giấy phép miễn phí. Dùng công cụ có bản quyền khi khách hàng hoặc cơ quan quản lý mong đợi kết quả của nó, và dùng QSDsan để khám phá và kiểm tra chéo.</p>
+
+<h2>Danh sách kiểm tra cho mô hình sinh học đầu tiên</h2>
+<ol>
+<li>Tạo môi trường ảo mới và chạy <code>pip install qsdsan==1.5.5</code>.</li>
+<li>Chạy ví dụ bể và xác nhận bảng giống bảng ở trên.</li>
+<li>Đổi một đầu vào và dự đoán amoni bằng công thức tay trước khi chạy.</li>
+<li>Đặt DO_ID và đơn vị S_ALK cho mọi mô hình mới.</li>
+<li>Đặt vào trạng thái ban đầu mọi nhóm vi sinh vật bạn mong đợi sống sót.</li>
+<li>Kiểm tra cân bằng lưu lượng và nitơ, tính cả N2 mà mô hình giữ lại.</li>
+</ol>
+
+<h2>Một lời nhắc để bắt đầu</h2>
+<pre data-notranslate><code>Write a QSDsan script for one completely mixed aerated tank with ASM1.
+Pin these versions: qsdsan 1.5.5, Python 3.13.
+List every input with its unit. S_ALK is in mg C/L, so convert my mol/m3.
+Set DO_ID to the oxygen component of ASM1, and seed the initial state with nitrifiers.
+Print the effluent concentrations after the run reaches steady state.
+Add a hand check of effluent ammonium from the nitrifier growth rate, and print both.
+Tell me anything you are unsure of, and do not use a class or argument you cannot show me in the installed package.</code></pre>
+<p>Chạy đoạn mã nó đưa ra với số của ví dụ trước. Nếu không ra 2.57 mg/L ở 4,000 m³ và DO 2 mg/L, hãy đọc phần thiết lập của nó trước khi tin bất cứ điều gì khác.</p>
+
+<h2>Bước tiếp theo</h2>
+<p>Cài QSDsan, chạy ví dụ bể, rồi đổi thể tích thành 3,500 m³ và tính amoni bằng tay trước khi chạy. Bài 11 chuyển sang mạng lưới và nước mưa với EPANET, WNTR và SWMM.</p>
+</div><section class="problems"><h2><span data-l="en">Practice problems</span><span data-l="zh-TW">練習題</span><span data-l="vi">Bài tập</span></h2><p class="note"><span data-l="en">Try them before you read on.</span><span data-l="zh-TW">請先自己做，再往下讀。</span><span data-l="vi">Hãy tự làm trước khi đọc tiếp.</span> <span data-l="en">The answers are at the top of note 11, not yet published.</span><span data-l="zh-TW">解答在第 11 篇開頭（尚未發布）。</span><span data-l="vi">Đáp án nằm ở đầu bài 11 (chưa đăng).</span></p><ol data-l="en"><li><b>Alkalinity units.</b> An influent has 5 mol/m³ of alkalinity. What value do you enter for S_ALK in QSDsan? Nitrification uses about 0.14 mol/m³ of alkalinity per g/m³ of nitrogen. How much is left after 25 g/m³ of ammonium nitrogen is nitrified?</li><li><b>Hand check.</b> A tank has Q = 1,000 m³/d, V = 3,500 m³, DO = 2.0 mg/L, with mu_A = 0.5, K_NH = 1.0, K_O_A = 0.4 and b_A = 0.05. Use the nitrifier growth balance to find the steady-state ammonium. Then find the smallest volume at which nitrifiers survive.</li><li><b>Impossible target.</b> The same tank has V = 4,000 m³. Can you reach 1.0 mg/L of ammonium by raising the DO? If not, what is the lowest ammonium any DO can give?</li><li><b>Nitrogen closure.</b> A run reports influent 20,000 m³/d at 55 mg/L total nitrogen, effluent 19,600 m³/d at 14 mg/L and waste sludge 400 m³/d at 620 mg/L. Find the nitrogen leaving as N2 in kg/d and as a share of the influent nitrogen.</li><li><b>Find the bug.</b> An assistant writes <code>su.CSTR("R", ins=inf, outs="eff", V_max=V, aeration=2.0, suspended_growth_model=asm1)</code> with <code>S_ALK=7</code> in the influent. What happens at the start of the run, and what is wrong with the alkalinity?</li><li><b>Open-ended.</b> You want a first QSDsan model of your own plant. List what you would take from plant data, what you would leave at package defaults, and what you would ask a colleague to review.</li></ol><ol data-l="zh-TW"><li><b>鹼度單位。</b>某進水的鹼度是 5 mol/m³。在 QSDsan 中 S_ALK 要輸入多少？硝化每 g/m³ 的氮約消耗 0.14 mol/m³ 的鹼度。硝化 25 g/m³ 的氨氮後還剩多少？</li><li><b>手算檢查。</b>某槽 Q = 1,000 m³/d，V = 3,500 m³，DO = 2.0 mg/L，mu_A = 0.5，K_NH = 1.0，K_O_A = 0.4，b_A = 0.05。用硝化菌的生長平衡求穩態氨氮。再求硝化菌能存活的最小體積。</li><li><b>不可能的目標。</b>同一個槽，V = 4,000 m³。提高 DO 能達到 1.0 mg/L 的氨氮嗎？若不能，任何 DO 能給出的最低氨氮是多少？</li><li><b>氮閉合。</b>某次執行報告：進水 20,000 m³/d、總氮 55 mg/L，出水 19,600 m³/d、14 mg/L，廢棄汙泥 400 m³/d、620 mg/L。求以 N2 離開的氮（kg/d）以及占進水氮的比例。</li><li><b>找出錯誤。</b>助理寫了 <code>su.CSTR("R", ins=inf, outs="eff", V_max=V, aeration=2.0, suspended_growth_model=asm1)</code>，進水中 <code>S_ALK=7</code>。執行一開始會發生什麼？鹼度哪裡錯了？</li><li><b>開放題。</b>你要為自己的廠建第一個 QSDsan 模型。列出哪些從廠內資料取得、哪些留用套件預設值、哪些請同事審查。</li></ol><ol data-l="vi"><li><b>Đơn vị độ kiềm.</b> Nước cấp có độ kiềm 5 mol/m³. Bạn nhập giá trị nào cho S_ALK trong QSDsan? Nitrat hóa tiêu tốn khoảng 0.14 mol/m³ độ kiềm cho mỗi g/m³ nitơ. Còn lại bao nhiêu sau khi nitrat hóa 25 g/m³ nitơ amoni?</li><li><b>Kiểm tra bằng tay.</b> Một bể có Q = 1,000 m³/d, V = 3,500 m³, DO = 2.0 mg/L, mu_A = 0.5, K_NH = 1.0, K_O_A = 0.4 và b_A = 0.05. Dùng cân bằng sinh trưởng của vi khuẩn nitrat hóa để tìm amoni ở trạng thái ổn định. Sau đó tìm thể tích nhỏ nhất để vi khuẩn nitrat hóa còn sống.</li><li><b>Mục tiêu bất khả thi.</b> Cùng bể đó với V = 4,000 m³. Tăng DO có đạt được 1.0 mg/L amoni không? Nếu không, amoni thấp nhất mà mọi DO có thể cho là bao nhiêu?</li><li><b>Cân bằng nitơ.</b> Một lần chạy báo: nước vào 20,000 m³/d ở 55 mg/L nitơ tổng, nước ra 19,600 m³/d ở 14 mg/L và bùn thải 400 m³/d ở 620 mg/L. Tìm nitơ rời đi dưới dạng N2 theo kg/d và theo tỷ lệ so với nitơ đầu vào.</li><li><b>Tìm lỗi.</b> Một trợ lý viết <code>su.CSTR("R", ins=inf, outs="eff", V_max=V, aeration=2.0, suspended_growth_model=asm1)</code> với <code>S_ALK=7</code> trong nước vào. Chuyện gì xảy ra lúc bắt đầu chạy, và độ kiềm sai ở đâu?</li><li><b>Mở.</b> Bạn muốn có mô hình QSDsan đầu tiên cho nhà máy của mình. Liệt kê cái bạn lấy từ số liệu nhà máy, cái để mặc định của gói, và cái bạn nhờ đồng nghiệp xem lại.</li></ol></section><h2><span data-l="en">Sources</span><span data-l="zh-TW">資料來源</span><span data-l="vi">Nguồn</span></h2><ul class="srcs"><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/QSD-Group/QSDsan" rel="noopener" target="_blank">QSDsan repository (QSD-Group/QSDsan, GitHub)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Opened the repository page: an open-source, community-led Python platform for quantitative sustainable design of sanitation and resource recovery systems, built on BioSTEAM, installed with pip install qsdsan. Opened the top of LICENSE.txt: University of Illinois/NCSA Open Source License, copyright 2020 onward Quantitative Sustainable Design Group. I did not read the whole licence. Installed QSDsan 1.5.5 from PyPI and ran the ASM1 tank in this note.</small></li><li><span class="k open"><span data-l="en">Open</span><span data-l="zh-TW">開源</span><span data-l="vi">Mã nguồn mở</span></span> <a href="https://github.com/QSD-Group/EXPOsan" rel="noopener" target="_blank">EXPOsan repository (QSD-Group/EXPOsan, GitHub), bsm1 module</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Read the full README of the bsm1 module from the installed package (EXPOsan 1.5.5), not from the GitHub page: layout, verification against the MATLAB/Simulink implementation, the S_N2 addition, and the note on rounded BSM1 constants. Read the system.py file and ran it for 100 days. I did not compare the results with the MATLAB data files that ship with it.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://pubs.rsc.org/en/content/articlehtml/2022/ew/d2ew00455k" rel="noopener" target="_blank">QSDsan paper: Li et al., Environmental Science: Water Research &amp; Technology, 2022</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read (BSM1 used to validate process modelling and dynamic simulation, five-compartment reactor with ASM1, 10-layer clarifier). The page returned HTTP 403, so it was not opened. I did not confirm the author list.</small></li><li><span class="k paper"><span data-l="en">Paper</span><span data-l="zh-TW">論文</span><span data-l="vi">Bài báo</span></span> <a href="https://lup.lub.lu.se/record/4391579" rel="noopener" target="_blank">BSM1 report: Alex et al., IWA Task Group, Lund University report TEIE-7229 (2008)</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read: a 62-page report describing the plant layout, simulation model and evaluation of control strategies. The host was not reachable from this session, so the report was not opened and none of its numbers are used here.</small></li><li><span class="k official"><span data-l="en">Official docs</span><span data-l="zh-TW">官方文件</span><span data-l="vi">Tài liệu chính thức</span></span> <a href="https://qsdsan.readthedocs.io/en/latest/api/processes/ASM1.html" rel="noopener" target="_blank">QSDsan documentation: ASM1 API page</a><br><small><span data-l="en">How far read</span><span data-l="zh-TW">閱讀程度</span><span data-l="vi">Đã đọc đến đâu</span>: Located through a web search; only the search summary was read. The documentation host was not reachable from this session, so the page was not opened. The counts of components, processes and parameters in this note come from the installed package.</small></li></ul><p class="pager"><a href="ai-09-watertap-idaes.html">← <span data-l="en">Note 9: previous</span><span data-l="zh-TW">第 9 篇：上一篇</span><span data-l="vi">Bài 9: bài trước</span></a><span class="off"><span data-l="en">Note 11: pending</span><span data-l="zh-TW">第 11 篇：待發布</span><span data-l="vi">Bài 11: sắp có</span></span></p></article></main><footer><p><a href="suppliers.html">Taiwan suppliers</a><a href="contact.html">Contact</a><span id="visits" hidden><span>Visits</span>: <b data-notranslate></b></span></p>Specifications are taken from manufacturers' published documents (checked December 2026). Check the current datasheet before selecting equipment. This site is not affiliated with or endorsed by the brands shown; product names belong to their owners.</footer><script data-goatcounter="https://decarbdirect.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){const counter = "decarbdirect";
+
+      // Show the site total; stay hidden if the counter cannot be reached or is blocked.
+      fetch(`https://${counter}.goatcounter.com/counter/TOTAL.json`).then((r) => (r.ok ? r.json() : null)).then((data) => {
+        if (!data?.count) return;
+        const box = document.querySelector("#visits");
+        box.querySelector("b").textContent = data.count;
+        box.hidden = false;
+      }).catch(() => {});
+    })();</script><button type="button" id="notes-open" aria-expanded="false" aria-controls="notes-panel">✎ <span>My notes</span></button><aside id="notes-panel" data-key="ai-10" hidden><div class="head"><strong data-notranslate></strong><span><button type="button" data-do="min" aria-label="Minimize" aria-expanded="true">−</button><button type="button" data-do="close" aria-label="Close">✕</button></span></div><textarea placeholder="Write your notes here: key point, my question, how I'd use this." aria-label="My notes"></textarea><p class="status" aria-live="polite"><span>Saved on this device only.</span></p><p class="acts"><button type="button" data-do="quote">Add selected text</button><button type="button" data-do="download">Download</button><button type="button" data-do="print">Print / PDF</button><button type="button" data-do="delete">Delete this note</button></p><details><summary>How notes work</summary><p>Saved automatically as you type, in this browser on this device only. Nothing is sent to us.</p><p><b>To avoid losing notes:</b></p><ul class="tips"><li>Download them often. The file is your backup.</li><li>Do not use a private or incognito window.</li><li>Clearing browsing data deletes them. Some browsers also clear them after a long time without a visit.</li><li>Another phone, computer or browser will not show them.</li><li>On a shared computer, others can read them.</li></ul></details><details><summary>All my notes</summary><ul data-notranslate></ul><p class="acts"><button type="button" data-do="all">Download all</button></p></details></aside><div id="notes-print" data-notranslate></div><script type="module" src="assets/Notes.astro_astro_type_script_index_0_lang.By65yTNa.js"></script><script type="module" src="assets/Base.astro_astro_type_script_index_0_lang.DUNvXlEy.js"></script></body></html><script type="module" src="assets/ai-_slug_.astro_astro_type_script_index_0_lang.CQ_QExHE.js"></script>
